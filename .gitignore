@@ -1,6 +1,4 @@
-# Dados baixados e derivados: regeneráveis pelos scripts e potencialmente grandes
-dados_brutos/
-dados_processados/
+# Dados baixados e derivados: versionados (pequenos, cerca de 0,6 MB) para o professor e os colegas reproduzirem sem baixar das APIs
 resultados_econometricos/*.rds
 figuras_graficos/*.gif
 
