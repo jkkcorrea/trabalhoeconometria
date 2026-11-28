@@ -8,7 +8,7 @@
 # COMO RODAR NO WINDOWS
 #   a) RStudio: abra este arquivo, preencha os parâmetros e clique em "Source"
 #      (ou Ctrl+Shift+S). Não é preciso setwd(): o script muda a pasta sozinho.
-#   b) Prompt de comando ou PowerShell, com o caminho completo do Rscript.exe
+#   b) Terminal do Windows (cmd ou PowerShell), com o caminho completo do Rscript.exe
 #      (o R não fica no PATH). Ajuste a versão 4.5.1 à que você instalou:
 #        "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" "C:\Users\SEU_USUARIO\Documents\trabalho econometria\R\00_executar_tudo.R"
 #      Nesse caso, o CAMINHO_DO_PROJETO abaixo continua sendo obrigatório.

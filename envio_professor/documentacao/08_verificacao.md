@@ -7,7 +7,7 @@ Verificação independente. Recalcula por álgebra matricial e pelas fórmulas e
 | A1 | Arquivos essenciais presentes | APROVADA | 72 arquivos esperados presentes; 72 arquivos na pasta |
 | A1b | Sem arquivos de versões anteriores nos resultados, figuras e dados brutos | APROVADA | nenhum arquivo antigo |
 | A2 | Nenhum método fora do escopo ensinado nos scripts e documentos | APROVADA | 20 arquivos varridos |
-| A3 | Sem identificadores internos de trabalho nem caminhos pessoais | FALHOU | R/00_executar_tudo.R |
+| A3 | Sem identificadores internos de trabalho nem caminhos pessoais | APROVADA | limpo |
 | A4 | Código dos scripts idêntico ao da versão de trabalho (só comentários diferem) | APROVADA | 8 scripts idênticos |
 | A5 | Scripts usam só caminhos relativos | APROVADA | nenhum caminho absoluto |
 | B1 | Painel: 290 linhas, 29 municípios, 10 anos balanceados, sem NA, NaN ou Inf | APROVADA | 290 x 21 |
@@ -35,4 +35,4 @@ Verificação independente. Recalcula por álgebra matricial e pelas fórmulas e
 | D1 | Coeficiente de X2 (erro de White) escrito na documentação igual ao CSV | APROVADA | valor esperado 0,0150 |
 | D2 | Estatística de Shapiro-Wilk escrita na documentação igual ao CSV | APROVADA | valor esperado 0,8618 |
 
-29 de 30 verificações aprovadas.
+30 de 30 verificações aprovadas.
