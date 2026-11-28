@@ -28,7 +28,7 @@ Pasta `envio_professor/` regenerada e verificada (29 de 29). Modelo principal: M
 
 | Script | Função |
 |---|---|
-| `01_extracao_dados.R` | Coleta (SIDRA, Banco Central, IBGE, RAIS). Download de cerca de 3,5 GB. Só roda com `INCLUIR_EXTRACAO=sim`. |
+| `01_extracao_dados.R` | Coleta (SIDRA, Banco Central, IBGE, RAIS). Download de cerca de 3,5 GB. Só roda com `INCLUIR_EXTRACAO <- TRUE` na seção PARÂMETROS de `R/00_executar_tudo.R`. |
 | `01b_extracao_pam.R` | Produção agrícola (PAM). Não é mais usada no painel; fica no projeto como registro e não vai à pasta de envio. |
 | `02_tratamento_painel.R` | Painel e variáveis, com o Gini setorial como X4. |
 | `03_aede_visualizacoes.R` | Figuras, mapas numerados e animações (exige `gifski`, que exige Rust). |
