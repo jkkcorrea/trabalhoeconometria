@@ -61,6 +61,10 @@
 # -----------------------------------------------------------------------------
 # A biblioteca do usuário é colocada à frente em .libPaths(), como nas etapas
 # anteriores, porque os pacotes instalados ficam lá. Este script não instala nada.
+if (!dir.exists("R") || !dir.exists("dados_processados")) {
+  stop("O diretório de trabalho atual (", getwd(), ") não é a raiz do projeto. ",
+       "Use setwd() com a pasta do projeto ou abra o projeto no RStudio.", call. = FALSE)
+}
 biblioteca_usuario <- Sys.getenv("R_LIBS_USER")
 if (!nzchar(biblioteca_usuario)) {
   biblioteca_usuario <- file.path(

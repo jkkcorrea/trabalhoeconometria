@@ -5,7 +5,7 @@
 # O script 01 (coleta, cerca de 3,5 GB de download da RAIS) só roda se a variável
 # de ambiente INCLUIR_EXTRACAO for "sim".
 # =============================================================================
-
+# O diretório de trabalho deve ser a raiz do projeto (use setwd() ou abra o projeto no RStudio).
 if (!dir.exists("R") || !dir.exists("dados_brutos")) {
   stop("O diretório de trabalho atual (", getwd(), ") não é a raiz do projeto.", call. = FALSE)
 }
