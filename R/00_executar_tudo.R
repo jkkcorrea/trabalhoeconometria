@@ -5,7 +5,22 @@
 # O script 01 (coleta, cerca de 3,5 GB de download da RAIS) só roda se a variável
 # de ambiente INCLUIR_EXTRACAO for "sim".
 # =============================================================================
-# O diretório de trabalho deve ser a raiz do projeto (use setwd() ou abra o projeto no RStudio).
+# -----------------------------------------------------------------------------
+# ATENÇÃO (professor): antes de executar, troque o texto entre aspas abaixo pelo
+# caminho da pasta "trabalho econometria" no seu computador, com barras "/".
+# Exemplo no Windows:  "C:/Users/SEU_USUARIO/Documents/trabalho econometria"
+# Enquanto o texto for o de exemplo, o script para e não executa nada.
+# -----------------------------------------------------------------------------
+CAMINHO_DO_PROJETO <- "COLOQUE_AQUI_O_CAMINHO_DA_PASTA_DO_PROJETO"
+
+if (grepl("COLOQUE_AQUI", CAMINHO_DO_PROJETO, fixed = TRUE)) {
+  stop("Preencha CAMINHO_DO_PROJETO em R/00_executar_tudo.R com o caminho da pasta do projeto no seu computador.",
+       call. = FALSE)
+}
+if (!dir.exists(CAMINHO_DO_PROJETO)) {
+  stop("A pasta indicada em CAMINHO_DO_PROJETO não existe: ", CAMINHO_DO_PROJETO, call. = FALSE)
+}
+setwd(CAMINHO_DO_PROJETO)
 if (!dir.exists("R") || !dir.exists("dados_brutos")) {
   stop("O diretório de trabalho atual (", getwd(), ") não é a raiz do projeto.", call. = FALSE)
 }
