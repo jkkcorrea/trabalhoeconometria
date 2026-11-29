@@ -28,7 +28,7 @@ esperado <- c("LEIAME.md", paste0("R/", SCRIPTS, ".R"),
                                         "reespecificacao_forma_funcional.csv", "testes_heterocedasticidade_complementares.csv",
                                         "f_geral_robusto.csv", "maiores_residuos.csv",
                                         "autocorrelacao_heterogeneidade_municipios.csv", "autocorrelacao_heterogeneidade_resumo.csv",
-                                        "f_incremental_robusto.csv", "previsao_media_2021.csv", "previsao_media_ic_2021.csv", "previsao_ponto_medio_2021.csv",
+                                        "f_incremental_robusto.csv", "previsao_media_2021.csv", "previsao_ponto_medio_2021.csv", "autocorrelacao_newey_west.csv",
                                         "projecao_selic_m2.csv", "efeito_selic_m2.csv",
                                         "memorial_modelo_2.txt", "memorial_modelo_2_anova.csv",
                                         "memorial_modelo_2_coeficientes.csv", "memorial_modelo_2_determinacao_parcial.csv",
@@ -38,7 +38,7 @@ esperado <- c("LEIAME.md", paste0("R/", SCRIPTS, ".R"),
                                 "diag3_residuos_defasados.png", "diag5_normalidade_qq.png", "diag6_variaveis_no_tempo.png", "diag7_residuos_vs_regressores.png",
                                 "fig1_matriz_correlacao.png", "fig2_ridgeplot_salario_anos.png",
                                 "fig3_dispersao_capital_humano_industria.png", "legenda_municipios_rmc.png", "legenda_municipios_rmc_vertical.png",
-                                "mapa1_painel_espacial_rmc.png")),
+                                "mapa1_painel_espacial_rmc.png", "mapa1_painel_espacial_rmc_v2.png", "animacao1_mapa_renda_rmc_v2.gif", "animacao1_mapa_renda_rmc_v2_2021.png")),
   paste0("documentacao/", c("00_resumo.md", "01_dados_e_variaveis.md", "02_especificacao_e_metodos.md",
                             "03_resultados_modelos.md", "04_diagnosticos.md", "05_limitacoes.md",
                             "06_fontes.md", "07_criterios_da_disciplina.md")),
@@ -56,8 +56,8 @@ registrar("A1b", "Sem arquivos de versões anteriores nos resultados, figuras e 
 # Métodos fora do escopo ensinado (Econometria I): não podem aparecer nos scripts nem nos documentos.
 # Linhas que nomeiam um método só para dizer que ele não é usado são aceitas; blocos "removidos" também.
 proibidos <- c("mundlak", "hausman", "efeito fixo", "efeitos fixos", "efeito aleatório", "dummy", "dummies",
-               "variáveis binárias", "variável binária", "prais", "cochrane", "jarque", "carreiras", "cook",
-               "dfbeta", "bootstrap", "cluster", "newey", "smearing", "duan", "boxcox", "box-cox", "plm::",
+               "variáveis binárias", "variável binária", "prais", "cochrane", "carreiras", "cook",
+               "dfbeta", "bootstrap", "cluster", "smearing", "duan", "boxcox", "box-cox", "plm::",
                "vcovHAC", "within")
 arquivos_texto <- list.files(DIR, pattern = "\\.(R|md|csv|txt)$", recursive = TRUE, full.names = TRUE)
 arquivos_texto <- arquivos_texto[!grepl("08_verificacao.md$|/resultados_econometricos/.*\\.csv$|/dados_processados/", arquivos_texto)]

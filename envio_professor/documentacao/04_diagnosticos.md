@@ -8,7 +8,8 @@ Critério: rejeita-se H0 quando o p-valor é menor que 0,05.
 |---|---|---|---|---|---|
 | Breusch-Pagan-Godfrey (bptest, studentized) | H0: Var(u_t) = sigma^2 para todo t (homocedasticidade) | Ha: Var(u_t) depende de algum regressor (heterocedasticidade); BP ~ qui-quadrado com k - 1 gl | 11,90 | 0,0363 | rejeita H0 |
 | Goldfeld-Quandt (gqtest, ordenado por dist_curitiba_km, fração central 0,25) | H0: sigma_1^2 = sigma_2^2 (variância constante entre os dois segmentos) | Ha: sigma_2^2 > sigma_1^2 (variância maior no segmento de maior distância) | 1,16 | 0,2275 | não rejeita H0 |
-| Shapiro-Wilk (normalidade dos resíduos) | H0: os resíduos têm distribuição normal | Ha: os resíduos não têm distribuição normal | 0,8618 | < 0,0001 | rejeita H0 |
+| Shapiro-Wilk (shapiro.test) | H0: os resíduos têm distribuição normal | Ha: os resíduos não têm distribuição normal | 0,8618 | < 0,0001 | rejeita H0 |
+| Jarque-Bera (assimetria e curtose) | H0: assimetria igual a zero e curtose igual a 3 | Ha: assimetria ou curtose diferente do valor normal | 514,42 | < 0,0001 | rejeita H0 |
 | RESET de Ramsey (potências 2 e 3 dos ajustados) | H0: forma funcional correta (coeficientes de y^2 e y^3 iguais a zero) | Ha: forma funcional incorreta (algum coeficiente diferente de zero) | 14,49 | < 0,0001 | rejeita H0 |
 | LM para acréscimo de tendência linear (ano) | H0: coeficiente de ano = 0 (LM = n R^2 ~ qui-quadrado com 1 gl) | Ha: coeficiente de ano diferente de zero (tendência omitida) | 0,38 | 0,5393 | não rejeita H0 |
 | Chow, corte indicado pelo gráfico | H0: beta(primeiro período) = beta(segundo período) (sem quebra estrutural) | Ha: ao menos um coeficiente diferente entre os dois períodos (quebra estrutural) | 1,60 | 0,1463 | não rejeita H0 |
@@ -33,6 +34,17 @@ Os testes são aplicados à série de dez anos de cada município, com os resíd
 | Modelo | Municípios | DW mediano | ρ auxiliar mediano | DW rejeita ausência de autocorrelação positiva | DW inconclusivo | Breusch-Godfrey rejeita (5%) |
 |---|---|---|---|---|---|---|
 | Modelo 2 (principal) | 29 | 0,2504 | 0,7337 | 14 | 15 | 3 |
+
+| Variável | EP White | p White | EP Newey-West (lag 5) | p NW (lag 5) | p NW (lag 1) |
+|---|---|---|---|---|---|
+| (Intercept) | 0,1533 | < 0,0001 | 0,2450 | < 0,0001 | < 0,0001 |
+| prop_superior | 0,0015 | < 0,0001 | 0,0023 | < 0,0001 | < 0,0001 |
+| dom_industrial | 0,0007 | < 0,0001 | 0,0010 | < 0,0001 | < 0,0001 |
+| gini_setorial | 0,1678 | 0,0001 | 0,2914 | 0,0254 | 0,0026 |
+| selic_real | 0,0018 | 0,0003 | 0,0022 | 0,0035 | 0,0022 |
+| dist_curitiba_km | 0,0005 | 0,0033 | 0,0011 | 0,1434 | 0,0276 |
+
+Verificação com erros-padrão de Newey-West (HAC), defasagem 5 e defasagem 1: o modelo principal mantém os estimadores de MQO e o erro de White. A distância deixa de ser significativa com a defasagem 5 e continua significativa com a defasagem 1; essa dependência é declarada como limitação.
 
 A autocorrelação é declarada como limitação. Não há correção de painel no modelo principal.
 
@@ -126,7 +138,7 @@ A cauda positiva dos resíduos vem de Adrianópolis (2012 a 2016) e de Araucári
 | Selic de 2021 + 1 p.p. | -4,11 | [7,8273; 7,8867] | [7,8343; 7,8797] |
 | Selic de 2021 - 1 p.p. | -6,11 | [7,8070; 7,8809] | [7,8155; 7,8724] |
 
-Os intervalos acima são de ln(salário) para um município com os regressores nas médias de 2021. A média das 29 previsões municipais, em reais, tem intervalo de 95% de R$ 2555,42 a R$ 2688,53 (método delta com a matriz de White; previsao_media_ic_2021.csv). Os dois objetos são distintos, e a retransformação por exp() do intervalo do ponto médio não leva a correção de viés.
+Os intervalos acima são de ln(salário) para um município com os regressores nas médias de 2021. Não se aplicam à média das 29 previsões municipais em reais; são dois objetos distintos, e a retransformação por exp() do intervalo não leva a correção de viés.
 
 ## Reespecificação da forma funcional
 

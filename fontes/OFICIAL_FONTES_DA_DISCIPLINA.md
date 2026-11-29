@@ -98,3 +98,11 @@ Aceitos como fontes oficiais em 29/11/2026, por orientação do professor. Ficam
 | HASEGAWA, 2026e | `trabalho_final_se614_2026s2_.docx` (roteiro para o trabalho final) | Estrutura, grupo e critérios de entrega |
 
 Decisão registrada: o Breusch-Godfrey principal usa preenchimento zero; a versão com n − p fica como sensibilidade. O LM de acréscimo da tendência linear do ano é o teste LM para acréscimo de variáveis do slide `especificao_diagnostico` (cap. 13), e volta ao relatório (D-2026-11-29-11).
+
+## 6. Métodos dos materiais de 2026 incorporados (decisão D-2026-11-29-17)
+
+Os materiais de 2026 do professor ensinam, além dos métodos da seção 2 deste arquivo:
+- Jarque-Bera (assimetria e curtose dos resíduos), em `teste_normalidade/testes_normalidade.qmd`, usado como diagnóstico complementar do Shapiro-Wilk.
+- Erros-padrão de Newey-West (HAC), em `autocorrelacao/testes_autocorrelacao_html.qmd`, usados como verificação da autocorrelação no painel (`R/05`, `autocorrelacao_newey_west.csv`); o modelo principal mantém os erros de White.
+
+Não aplicados, com justificativa no artigo (Apêndice A): Prais-Winsten e Cochrane-Orcutt, que exigem regressores estritamente exógenos.

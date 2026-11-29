@@ -45,7 +45,7 @@ Cada ponto percentual a mais da Selic real está associado a um salário 0,66% m
 
 O Gini setorial tem correlação de -0,88 com o logaritmo dos vínculos ativos do município: ele acompanha o porte. Com esse controle, o coeficiente do Gini perde a significância e muda de sinal, e o da distância perde a significância. Sem as duas observações de Araucária com VAB da indústria negativo, o sinal e a significância do Gini se mantêm.
 
-A definição com as 87 divisões (zeros incluídos) é a usada no modelo principal. A versão só com as divisões que têm vínculo é apresentada como verificação; a definição final depende de orientação do professor.
+A definição com as 87 divisões (zeros incluídos) é a usada no modelo principal. A versão só com as divisões que têm vínculo é apresentada como verificação; a definição adotada é a da aula sobre medidas de desigualdade (HASEGAWA, 2020) e de Hoffmann (2006, cap. 17).
 
 Correlação entre o Gini e o número de divisões com vínculo: -0,9497.
 

@@ -1,2 +1,3 @@
 modelo,teste,hipotese_nula,hipotese_alternativa,estatistica,gl,p_valor,decisao_5pct,assimetria,curtose
 Modelo 2 (principal),Shapiro-Wilk (shapiro.test),H0: os resíduos têm distribuição normal,Ha: os resíduos não têm distribuição normal,0.8617768123304157,290,1.9695112332377235e-15,rejeita H0,1.73771236354681,8.52211346302846
+Modelo 2 (principal),Jarque-Bera (assimetria e curtose),H0: assimetria igual a zero e curtose igual a 3,Ha: assimetria ou curtose diferente do valor normal,514.4154624314016,2,1.9774323290763164e-112,rejeita H0,1.73771236354681,8.52211346302846

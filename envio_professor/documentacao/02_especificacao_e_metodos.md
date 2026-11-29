@@ -31,13 +31,13 @@ Critério: rejeita-se H0 no coeficiente quando p < 0,05.
 | Breusch-Pagan-Godfrey (versão estudentizada, n R²) | heterocedasticidade | cap. 11, pp. 439 e 440; a versão ESS/2 do livro dá 44,74, com a mesma decisão |
 | Goldfeld-Quandt | heterocedasticidade | cap. 11, pp. 436 a 440 |
 | Teste geral de White | heterocedasticidade | cap. 11 e aula de heterocedasticidade |
-| Shapiro-Wilk e gráfico Q-Q | normalidade dos resíduos | orientação do professor |
+| Shapiro-Wilk e gráfico Q-Q | normalidade dos resíduos | Shapiro-Wilk e Jarque-Bera (HASEGAWA, 2026a) |
 | RESET de Ramsey | forma funcional | cap. 13, pp. 549 a 552 |
 | Teste LM para tendência linear | variável omitida (ano) | cap. 13 |
 | Teste de Chow | quebra estrutural | cap. 8, pp. 303 a 309 |
 | Durbin-Watson (tabela D.5A) | autocorrelação, série de cada município | cap. 12, pp. 495 a 499; Apêndice D, p. 995 |
 | Breusch-Godfrey (ordem 1) | autocorrelação, série de cada município | cap. 12, p. 501 do PDF |
-| Retransformação do logaritmo | previsão em reais com correção exp(s²/2) | orientação do professor (explicar o ano da projeção e a correção do viés) |
+| Retransformação do logaritmo | previsão em reais com correção exp(s²/2) | Wooldridge (2020), seção 6-4 (correção do viés da retransformação) |
 
 ## Projeção
 

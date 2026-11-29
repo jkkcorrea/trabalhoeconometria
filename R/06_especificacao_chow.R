@@ -15,7 +15,7 @@
 # Lê:    ./dados_processados/dados_painel_rmc.rds; ./dados_brutos/rais.rds (checagem do Gini)
 # Grava: ./resultados_econometricos/especificacao_reset.csv, especificacao_lm_tendencia.csv,
 #        chow_quebra_periodo.csv, medida_gini_checagem.csv, robustez_x4_definicao_gini.csv, robustez_porte_e_negativos.csv, reespecificacao_forma_funcional.csv,
-#        projecao_selic_m2.csv, previsao_media_2021.csv, previsao_media_ic_2021.csv,
+#        projecao_selic_m2.csv, previsao_media_2021.csv,
 #        previsao_ponto_medio_2021.csv, efeito_selic_m2.csv
 #        ./figuras_graficos/diag6_variaveis_no_tempo.png
 # =============================================================================
@@ -274,24 +274,6 @@ previsao_media <- purrr::pmap_dfr(cenarios, function(cenario, selic) {
 })
 readr::write_csv(previsao_media, file.path(DIR_RESULTADOS, "previsao_media_2021.csv"))
 
-# IC de 95% da média das 29 previsões municipais: método delta com a matriz de White; a correção
-# exp(s2/2) entra como constante. Não é o intervalo do ponto médio, que está em outro objeto.
-ic_media <- purrr::map_dfr(seq_len(nrow(cenarios)), function(k) {
-  nd <- base_ref
-  nd$selic_real <- cenarios$selic[k]
-  x0 <- stats::model.matrix(stats::delete.response(stats::terms(modelo2)), data = nd)
-  xb <- as.vector(x0 %*% stats::coef(modelo2))
-  media <- mean(exp(xb)) * fator_viés
-  g <- fator_viés * colMeans(as.vector(exp(xb)) * x0)
-  ep <- sqrt(as.numeric(t(g) %*% V_white %*% g))
-  tibble::tibble(
-    cenario = cenarios$cenario[k], selic = cenarios$selic[k],
-    media_prevista_corrigida = media, erro_padrao_delta_white = ep,
-    ic95_inf = media - t_previsao * ep, ic95_sup = media + t_previsao * ep,
-    metodo = "média das 29 previsões; delta com matriz de White HC1; correção exp(s2/2) constante"
-  )
-})
-readr::write_csv(ic_media, file.path(DIR_RESULTADOS, "previsao_media_ic_2021.csv"))
 
 # Ponto médio: regressores nas médias de 2021 (um município com a média dos regressores). Intervalo
 # de 95% de ln(salário) com a matriz de White e com a matriz clássica; retransformação por exp().

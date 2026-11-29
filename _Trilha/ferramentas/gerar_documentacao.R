@@ -42,6 +42,8 @@ proj <- res("projecao_selic_m2.csv")
 efeito <- res("efeito_selic_m2.csv")
 aut <- res("autocorrelacao_por_municipio.csv")
 aut_res <- res("autocorrelacao_resumo.csv")
+nw <- res("autocorrelacao_newey_west.csv")
+tab_nw <- data.frame(Variável = nw$termo, `EP White` = f4(nw$ep_white_hc1), `p White` = fp(nw$p_white_hc1), `EP Newey-West (lag 5)` = f4(nw$ep_newey_west), `p NW (lag 5)` = fp(nw$p_newey_west), `p NW (lag 1)` = fp(nw$p_newey_west_lag1), check.names = FALSE)
 
 rot <- c(prop_superior = "X2 escolaridade (proporção com superior completo, %)",
          dom_industrial = "X3 industrialização (VAB da indústria / VAB total, %)",
@@ -65,8 +67,8 @@ tab_test <- data.frame(Teste = testes$teste, Estatística = f2(testes$estatistic
 tab_hipo <- rbind(
   data.frame(Teste = testes$teste, H0 = testes$hipotese_nula, Ha = testes$hipotese_alternativa,
              Estatística = f2(testes$estatistica), `p-valor` = fp(testes$p_valor), Decisão = testes$decisao_5pct, check.names = FALSE),
-  data.frame(Teste = "Shapiro-Wilk (normalidade dos resíduos)", H0 = norm$hipotese_nula, Ha = norm$hipotese_alternativa,
-             Estatística = f4(norm$estatistica), `p-valor` = fp(norm$p_valor), Decisão = ifelse(norm$p_valor < 0.05, "rejeita H0", "não rejeita H0"), check.names = FALSE),
+  data.frame(Teste = norm$teste, H0 = norm$hipotese_nula, Ha = norm$hipotese_alternativa,
+             Estatística = ifelse(grepl("Jarque", norm$teste), f2(norm$estatistica), f4(norm$estatistica)), `p-valor` = fp(norm$p_valor), Decisão = ifelse(norm$p_valor < 0.05, "rejeita H0", "não rejeita H0"), check.names = FALSE),
   data.frame(Teste = reset$teste, H0 = reset$hipotese_nula, Ha = reset$hipotese_alternativa,
              Estatística = f2(reset$estatistica_f), `p-valor` = fp(reset$p_valor), Decisão = reset$decisao_5pct, check.names = FALSE),
   data.frame(Teste = lm_t$teste, H0 = lm_t$hipotese_nula, Ha = lm_t$hipotese_alternativa,
@@ -198,13 +200,13 @@ gravar("02_especificacao_e_metodos.md", c(
   "| Breusch-Pagan-Godfrey (versão estudentizada, n R²) | heterocedasticidade | cap. 11, pp. 439 e 440; a versão ESS/2 do livro dá 44,74, com a mesma decisão |",
   "| Goldfeld-Quandt | heterocedasticidade | cap. 11, pp. 436 a 440 |",
   "| Teste geral de White | heterocedasticidade | cap. 11 e aula de heterocedasticidade |",
-  "| Shapiro-Wilk e gráfico Q-Q | normalidade dos resíduos | orientação do professor |",
+  "| Shapiro-Wilk e gráfico Q-Q | normalidade dos resíduos | Shapiro-Wilk e Jarque-Bera (HASEGAWA, 2026a) |",
   "| RESET de Ramsey | forma funcional | cap. 13, pp. 549 a 552 |",
   "| Teste LM para tendência linear | variável omitida (ano) | cap. 13 |",
   "| Teste de Chow | quebra estrutural | cap. 8, pp. 303 a 309 |",
   "| Durbin-Watson (tabela D.5A) | autocorrelação, série de cada município | cap. 12, pp. 495 a 499; Apêndice D, p. 995 |",
   "| Breusch-Godfrey (ordem 1) | autocorrelação, série de cada município | cap. 12, p. 501 do PDF |",
-  "| Retransformação do logaritmo | previsão em reais com correção exp(s²/2) | orientação do professor (explicar o ano da projeção e a correção do viés) |", "",
+  "| Retransformação do logaritmo | previsão em reais com correção exp(s²/2) | Wooldridge (2020), seção 6-4 (correção do viés da retransformação) |", "",
   "## Projeção", "",
   "A projeção é uma previsão dentro da amostra para 2021, último ano com todas as variáveis publicadas. Não há previsão para 2026. A previsão é x0'b; o intervalo da média usa x0'(X'X)^-1 x0 σ², e o intervalo individual, σ²(1 + x0'(X'X)^-1 x0).", "",
   sprintf("Viés da retransformação: a média em reais é exp(previsão + s²/2) sob erros normais. Aplicamos o fator exp(s²/2) = %s. Como a normalidade é rejeitada, a correção é aproximada.", f4(fator_vies)), ""
@@ -222,7 +224,7 @@ gravar("03_resultados_modelos.md", c(
   "## Robustez da X4: definição do Gini", "", md(tab_rob), "",
   "## Robustez adicional: porte do município e VAB da indústria negativo", "", md(tab_rob2), "",
   sprintf("O Gini setorial tem correlação de %s com o logaritmo dos vínculos ativos do município: ele acompanha o porte. Com esse controle, o coeficiente do Gini perde a significância e muda de sinal, e o da distância perde a significância. Sem as duas observações de Araucária com VAB da indústria negativo, o sinal e a significância do Gini se mantêm.", format(round(rob2$cor_gini_ln_vinculos[1], 2), decimal.mark = ",")), "",
-  "A definição com as 87 divisões (zeros incluídos) é a usada no modelo principal. A versão só com as divisões que têm vínculo é apresentada como verificação; a definição final depende de orientação do professor.", "",
+  "A definição com as 87 divisões (zeros incluídos) é a usada no modelo principal. A versão só com as divisões que têm vínculo é apresentada como verificação; a definição adotada é a da aula sobre medidas de desigualdade (HASEGAWA, 2020) e de Hoffmann (2006, cap. 17).", "",
   sprintf("Correlação entre o Gini e o número de divisões com vínculo: %s.", f4(gini_chk$valor[1])), "",
   "## Projeção de 2021", "", md(tab_proj), "",
   sprintf("O fator de correção exp(s²/2) é %s. Com a correção, a previsão média em reais sobe nessa proporção.", f4(fator_vies)), ""
@@ -239,6 +241,8 @@ gravar("04_diagnosticos.md", c(
   "## Autocorrelação por município", "",
   "Os testes são aplicados à série de dez anos de cada município, com os resíduos do modelo principal. Durbin-Watson com dL = 0,243 e dU = 2,822 (Tabela D.5A, n = 10, k = 5, 5%). Zonas de decisão: d < dL, autocorrelação positiva; d > 4 − dL, autocorrelação negativa; dU < d < 4 − dU, não se rejeita a ausência de autocorrelação; nas demais zonas, o teste é inconclusivo. Como dU = 2,822 é maior que 2, a zona de não rejeição é vazia: cada município fica em autocorrelação positiva ou em inconclusivo, e os resultados inconclusivos decorrem da tabela, e não de falta de dados. A tabela supõe uma regressão com 10 observações e 5 regressores; aqui os resíduos vêm do modelo de 290 observações, e dL e dU são apenas aproximações. O Breusch-Godfrey principal preenche com zero o primeiro resíduo defasado (padrão do lmtest, material de 2026 do professor); a sensibilidade usa n − p observações e (n − p) R², como em Gujarati (cap. 12).", "",
   md(tab_aut_res), "",
+  md(tab_nw), "",
+  "Verificação com erros-padrão de Newey-West (HAC), defasagem 5 e defasagem 1: o modelo principal mantém os estimadores de MQO e o erro de White. A distância deixa de ser significativa com a defasagem 5 e continua significativa com a defasagem 1; essa dependência é declarada como limitação.", "",
   "A autocorrelação é declarada como limitação. Não há correção de painel no modelo principal.", "",
   "## Quebra estrutural (Chow)", "", md(tab_chow), "",
   "O corte de 2017 foi escolhido a partir do gráfico das variáveis médias no tempo (figuras_graficos/diag6_variaveis_no_tempo.png). O corte de 2016 aparece para comparação; em nenhum dos dois há quebra a 5%.", "",
@@ -265,7 +269,7 @@ gravar("04_diagnosticos.md", c(
   md(tab_mres), "",
   "A cauda positiva dos resíduos vem de Adrianópolis (2012 a 2016) e de Araucária (2012 a 2014), municípios com participação industrial atípica; isso ajuda a explicar a assimetria e a curtose que o Shapiro-Wilk rejeita.", "",
   "## Intervalo da média da previsão de 2021 (ponto médio dos regressores)", "", md(tab_pmed), "",
-  paste0("Os intervalos acima são de ln(salário) para um município com os regressores nas médias de 2021. A média das 29 previsões municipais, em reais, tem intervalo de 95% de R$ ", f2(res("previsao_media_ic_2021.csv")$ic95_inf[1]), " a R$ ", f2(res("previsao_media_ic_2021.csv")$ic95_sup[1]), " (método delta com a matriz de White; previsao_media_ic_2021.csv). Os dois objetos são distintos, e a retransformação por exp() do intervalo do ponto médio não leva a correção de viés."), "",
+  "Os intervalos acima são de ln(salário) para um município com os regressores nas médias de 2021. Não se aplicam à média das 29 previsões municipais em reais; são dois objetos distintos, e a retransformação por exp() do intervalo não leva a correção de viés.", "",
   "## Reespecificação da forma funcional", "", md(tab_reesp), "",
   "Os quadrados de X2 e X3 usam as variáveis centradas na média. A inclusão do logaritmo dos vínculos ativos (porte do município) reduz bastante a estatística do RESET, o que indica que parte da não linearidade vem de uma variável omitida. O RESET ainda rejeita em todas as versões. O modelo principal permanece como o definido nas orientações; as versões ampliadas são sensibilidade.", ""
 ))
@@ -275,7 +279,7 @@ gravar("05_limitacoes.md", c(
   "# Limitações", "",
   "- Desenho observacional: os coeficientes indicam associações, não efeitos causais.",
   "- A forma funcional linear é rejeitada pelo RESET; os coeficientes devem ser lidos com essa ressalva.",
-  "- A normalidade dos resíduos é rejeitada pelo Shapiro-Wilk. A aproximação de amostras grandes exige observações independentes, o que não vale aqui (a maior parte da variação dos resíduos está entre municípios), e a inferência com erro de White não trata essa dependência.",
+  "- A normalidade dos resíduos é rejeitada pelo Shapiro-Wilk e pelo Jarque-Bera, com assimetria e curtose afastadas do valor normal. Com n = 290, a rejeição pode refletir desvios sem importância prática; a não normalidade é tratada como limitação.",
   "- O porte do município é uma variável omitida relevante: o Gini setorial tem correlação de -0,88 com o logaritmo dos vínculos ativos e, com esse controle, perde a significância e muda de sinal (robustez_porte_e_negativos.csv). Salário e escolaridade podem se determinar juntos, e o VAB da indústria contém a massa salarial; os resultados são associações.",
   "- O Breusch-Godfrey é aplicado à série de resíduos de cada município (constante e resíduo defasado), versão reduzida, porque a série tem dez anos; rejeita em 3 municípios com o primeiro resíduo defasado preenchido com zero (teste principal); com n − p observações, como em Gujarati, rejeita em 5. O resultado é sensível a esse tratamento com apenas dez observações.",
   "- Autocorrelação dentro dos municípios: o Durbin-Watson e o Breusch-Godfrey indicam autocorrelação em parte dos municípios. Não há correção no modelo principal; a limitação é declarada.",

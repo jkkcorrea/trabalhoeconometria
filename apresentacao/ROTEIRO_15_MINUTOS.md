@@ -40,7 +40,7 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 8, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,33 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
 
-**Slide 9, autocorrelação.** Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
+**Slide 9, autocorrelação.** Verificação com erro de Newey-West: a distância muda de significância conforme a defasagem (p = 0,028 com defasagem 1; p = 0,143 com defasagem 5). Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
 
 *Fala sugerida:* "Os erros-padrão de White corrigem a heterocedasticidade. A autocorrelação e a forma funcional não são corrigidas e entram como limitações."
 
@@ -61,7 +61,7 @@ R² ajustado de 0,6433.
 
 **Slide 11, robustez.** Gini e porte: o log dos vínculos ativos reduz o RESET de 14,49 para 3,98 e torna o Gini e a distância não significativos. Diversificação e localização não resistem ao controle de porte.
 
-**Slide 12, previsão de 2021.** Média prevista de R$ 2.621,97 para a Selic observada (−5,11%), com intervalo de 95% da média de R$ 2.555,42 a R$ 2.688,53 (matriz de White, método delta). Previsão dentro da amostra, sem validação fora dela.
+**Slide 12, previsão de 2021.** Média prevista de R$ 2.621,97 para a Selic observada (−5,11%), e intervalo de 95% do ponto médio dos regressores de 2021 de R$ 2.502 a R$ 2.633 (matriz de White). Previsão dentro da amostra, sem validação fora dela.
 
 *Passagem:* "A Pessoa 5 discute o que os resultados significam e o que ficou de fora."
 
@@ -100,6 +100,6 @@ R² ajustado de 0,6433.
 | Durbin-Watson, mediana | 0,25; positiva em 14 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Breusch-Godfrey (zero), municípios | 3 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Previsão 2021 (média) | R$ 2.621,97 | `resultados_econometricos/projecao_selic_m2.csv` (coluna salario_previsto_corrigido, média das 29 linhas) |
-| IC da média 2021 | R$ 2.555,42 a R$ 2.688,53 | `resultados_econometricos/previsao_media_ic_2021.csv` (método delta com a matriz de White) |
+| IC do ponto médio 2021 (White) | R$ 2.502 a R$ 2.633 | `resultados_econometricos/previsao_ponto_medio_2021.csv` |
 
 **Pendências deste roteiro:** nenhuma sobre números. Os slides foram montados a partir deste roteiro (ver `apresentacao/deck_fonte/project/deck.json`, com 17 slides na mesma ordem).

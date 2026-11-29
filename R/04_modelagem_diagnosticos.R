@@ -124,15 +124,27 @@ testes_heterocedasticidade <- function(modelo, painel) {
 # -----------------------------------------------------------------------------
 testes_normalidade <- function(modelo) {
   e <- stats::residuals(modelo)
+  n <- length(e)
   sw <- stats::shapiro.test(e)
-  tibble::tibble(
-    modelo = "Modelo 2 (principal)", teste = "Shapiro-Wilk (shapiro.test)",
-    hipotese_nula = "H0: os resíduos têm distribuição normal",
-    hipotese_alternativa = "Ha: os resíduos não têm distribuição normal",
-    estatistica = unname(sw$statistic), gl = as.character(length(e)), p_valor = sw$p.value,
-    decisao_5pct = decisao(sw$p.value),
-    assimetria = mean((e - mean(e))^3) / mean((e - mean(e))^2)^1.5,
-    curtose = mean((e - mean(e))^4) / mean((e - mean(e))^2)^2
+  assim <- mean((e - mean(e))^3) / mean((e - mean(e))^2)^1.5
+  curt  <- mean((e - mean(e))^4) / mean((e - mean(e))^2)^2
+  # Jarque-Bera: JB = n/6 (S^2 + (K - 3)^2 / 4), qui-quadrado com 2 graus de liberdade
+  jb <- n / 6 * (assim^2 + (curt - 3)^2 / 4)
+  dplyr::bind_rows(
+    tibble::tibble(
+      modelo = "Modelo 2 (principal)", teste = "Shapiro-Wilk (shapiro.test)",
+      hipotese_nula = "H0: os resíduos têm distribuição normal",
+      hipotese_alternativa = "Ha: os resíduos não têm distribuição normal",
+      estatistica = unname(sw$statistic), gl = as.character(n), p_valor = sw$p.value,
+      decisao_5pct = decisao(sw$p.value), assimetria = assim, curtose = curt
+    ),
+    tibble::tibble(
+      modelo = "Modelo 2 (principal)", teste = "Jarque-Bera (assimetria e curtose)",
+      hipotese_nula = "H0: assimetria igual a zero e curtose igual a 3",
+      hipotese_alternativa = "Ha: assimetria ou curtose diferente do valor normal",
+      estatistica = jb, gl = "2", p_valor = stats::pchisq(jb, 2, lower.tail = FALSE),
+      decisao_5pct = decisao(stats::pchisq(jb, 2, lower.tail = FALSE)), assimetria = assim, curtose = curt
+    )
   )
 }
 

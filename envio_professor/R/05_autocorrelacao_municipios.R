@@ -169,3 +169,21 @@ readr::write_csv(resumo_heterogeneidade, file.path(DIR_RESULTADOS, "autocorrelac
 message("Etapa 5 concluída: Durbin-Watson e Breusch-Godfrey por município gravados.")
 print(resumo, row.names = FALSE)
 print(resumo_heterogeneidade, row.names = FALSE)
+
+modelo_nw <- stats::lm(ln_salario_real ~ prop_superior + dom_industrial + gini_setorial +
+                         selic_real + dist_curitiba_km, data = painel)
+lag_nw <- floor(4 * (nrow(painel) / 100)^(2 / 9))
+V_nw <- sandwich::NeweyWest(modelo_nw, lag = lag_nw, prewhite = FALSE, adjust = TRUE)
+ct_nw <- lmtest::coeftest(modelo_nw, vcov. = V_nw)
+ct_w  <- lmtest::coeftest(modelo_nw, vcov. = sandwich::vcovHC(modelo_nw, type = "HC1"))
+tabela_nw <- tibble::tibble(
+  termo = rownames(ct_nw), estimativa = ct_nw[, 1],
+  ep_newey_west = ct_nw[, 2], p_newey_west = ct_nw[, 4],
+  ep_white_hc1 = ct_w[, 2], p_white_hc1 = ct_w[, 4],
+  lag_newey_west = lag_nw, n = nrow(painel)
+) |> dplyr::mutate(
+  ep_newey_west_lag1 = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw, lag = 1, prewhite = FALSE, adjust = TRUE))[, 2],
+  p_newey_west_lag1 = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw, lag = 1, prewhite = FALSE, adjust = TRUE))[, 4]
+)
+readr::write_csv(tabela_nw, file.path(DIR_RESULTADOS, "autocorrelacao_newey_west.csv"))
+message("Verificação Newey-West gravada (lag = ", lag_nw, ").")

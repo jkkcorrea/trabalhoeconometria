@@ -2,7 +2,7 @@
 
 - Desenho observacional: os coeficientes indicam associações, não efeitos causais.
 - A forma funcional linear é rejeitada pelo RESET; os coeficientes devem ser lidos com essa ressalva.
-- A normalidade dos resíduos é rejeitada pelo Shapiro-Wilk. A aproximação de amostras grandes exige observações independentes, o que não vale aqui (a maior parte da variação dos resíduos está entre municípios), e a inferência com erro de White não trata essa dependência.
+- A normalidade dos resíduos é rejeitada pelo Shapiro-Wilk e pelo Jarque-Bera, com assimetria e curtose afastadas do valor normal. Com n = 290, a rejeição pode refletir desvios sem importância prática; a não normalidade é tratada como limitação.
 - O porte do município é uma variável omitida relevante: o Gini setorial tem correlação de -0,88 com o logaritmo dos vínculos ativos e, com esse controle, perde a significância e muda de sinal (robustez_porte_e_negativos.csv). Salário e escolaridade podem se determinar juntos, e o VAB da indústria contém a massa salarial; os resultados são associações.
 - O Breusch-Godfrey é aplicado à série de resíduos de cada município (constante e resíduo defasado), versão reduzida, porque a série tem dez anos; rejeita em 3 municípios com o primeiro resíduo defasado preenchido com zero (teste principal); com n − p observações, como em Gujarati, rejeita em 5. O resultado é sensível a esse tratamento com apenas dez observações.
 - Autocorrelação dentro dos municípios: o Durbin-Watson e o Breusch-Godfrey indicam autocorrelação em parte dos municípios. Não há correção no modelo principal; a limitação é declarada.
