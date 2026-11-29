@@ -14,7 +14,7 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 1, título.** Salário médio real formal e estrutura produtiva dos municípios da RMC, 2012 a 2021. Nome, disciplina, data.
 
-**Slide 2, pergunta.** "Por que o salário médio formal varia tanto dentro de uma mesma região metropolitana?" O salário médio real foi de R$ 1.792,70 no menor registro e R$ 4.501,12 no maior, entre 2012 e 2021 (Figura 2).
+**Slide 2, pergunta.** "Por que o salário médio formal varia tanto dentro de uma mesma região metropolitana?" O salário médio real foi de R$ 1.792,70 no menor registro e R$ 4.501,12 no maior, entre 2012 e 2021 (TABELA 2).
 
 **Slide 3, hipóteses.** Cinco hipóteses, uma por variável: escolaridade (H1, sinal positivo), participação industrial (H2, positivo), concentração setorial do emprego pelo Gini (H3, negativo), Selic real (H4, sem sinal definido), distância a Curitiba (H5, negativo).
 
