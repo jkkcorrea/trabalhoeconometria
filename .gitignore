@@ -24,3 +24,6 @@ fontes/livros_artigos/hoffmann_2016_usp_livro_aberto.pdf
 
 # Contribuições dos colegas (material de terceiros, fica só no computador)
 Contribuições/
+
+# PDFs de terceiros baixados para consulta (não entram no repositório; o manifesto entra)
+referencias_baixadas/*.pdf

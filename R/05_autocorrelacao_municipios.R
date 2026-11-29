@@ -186,6 +186,8 @@ print(resumo_heterogeneidade, row.names = FALSE)
 
 # -----------------------------------------------------------------------------
 # 4. Verificação: erros-padrão de Newey-West (HAC) no painel ordenado por município e ano.
+# Três versões: função padrão do pacote sandwich (NeweyWest, a usada no material do professor),
+# defasagem fixa de 5 e defasagem 1 (sensibilidade).
 # Mantém as estimativas de MQO do modelo principal e corrige apenas a matriz de covariâncias.
 # A verificação não substitui o modelo principal: com dez observações por município, o
 # truncamento do HAC só capta a dependência de curto prazo dentro de cada série.
@@ -202,6 +204,8 @@ tabela_nw <- tibble::tibble(
   ep_white_hc1 = ct_w[, 2], p_white_hc1 = ct_w[, 4],
   lag_newey_west = lag_nw, n = nrow(painel)
 ) |> dplyr::mutate(
+  ep_newey_west_padrao = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw))[, 2],
+  p_newey_west_padrao = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw))[, 4],
   ep_newey_west_lag1 = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw, lag = 1, prewhite = FALSE, adjust = TRUE))[, 2],
   p_newey_west_lag1 = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw, lag = 1, prewhite = FALSE, adjust = TRUE))[, 4]
 )

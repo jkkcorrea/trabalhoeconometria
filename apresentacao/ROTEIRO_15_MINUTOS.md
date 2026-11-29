@@ -38,11 +38,11 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 ## Pessoa 3 — Metodologia e diagnósticos (6:00 a 9:00)
 
-**Slide 7, modelo.** ln(salário real) = β0 + β1 X2 + β2 X3 + β3 X4 + β4 X5 + β5 X6 + u. X2 é a proporção de vínculos com superior; X3 é a participação da indústria no VAB; X4 é o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5 é a Selic real; X6 é a distância a Curitiba, em km. Estimação por MQO empilhado, com erro de White HC1.
+**Slide 7, modelo.** Justificativas: o Gini sobre divisões setoriais é a fórmula discreta de Hoffmann (cap. 17) aplicada a divisões; sem binárias de município, porque a distância é constante no tempo e a Selic é igual em todos os municípios (Gujarati, cap. 9). ln(salário real) = β0 + β1 X2 + β2 X3 + β3 X4 + β4 X5 + β5 X6 + u. X2 é a proporção de vínculos com superior; X3 é a participação da indústria no VAB; X4 é o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5 é a Selic real; X6 é a distância a Curitiba, em km. Estimação por MQO empilhado, com erro de White HC1.
 
 **Slide 8, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,33 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
 
-**Slide 9, autocorrelação.** Verificação com erro de Newey-West: a distância muda de significância conforme a defasagem (p = 0,028 com defasagem 1; p = 0,143 com defasagem 5). Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
+**Slide 9, autocorrelação.** Verificação com erro de Newey-West: a distância muda de significância conforme a defasagem (p = 0,2645 pela função padrão do Newey-West; p = 0,028 com defasagem 1). Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
 
 *Fala sugerida:* "Os erros-padrão de White corrigem a heterocedasticidade. A autocorrelação e a forma funcional não são corrigidas e entram como limitações."
 

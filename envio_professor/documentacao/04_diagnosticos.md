@@ -44,7 +44,7 @@ Os testes são aplicados à série de dez anos de cada município, com os resíd
 | selic_real | 0,0018 | 0,0003 | 0,0022 | 0,0035 | 0,0022 |
 | dist_curitiba_km | 0,0005 | 0,0033 | 0,0011 | 0,1434 | 0,0276 |
 
-Verificação com erros-padrão de Newey-West (HAC), defasagem 5 e defasagem 1: o modelo principal mantém os estimadores de MQO e o erro de White. A distância deixa de ser significativa com a defasagem 5 e continua significativa com a defasagem 1; essa dependência é declarada como limitação.
+Verificação com erros-padrão de Newey-West (HAC), defasagem 5 e defasagem 1: o modelo principal mantém os estimadores de MQO e o erro de White. Pela função padrão do pacote sandwich, a distância deixa de ser significativa (p = 0,2645), e o mesmo ocorre com defasagem 5 (p = 0,1434); com defasagem 1 continua significativa (p = 0,0276). Essa dependência é declarada como limitação.
 
 A autocorrelação é declarada como limitação. Não há correção de painel no modelo principal.
 

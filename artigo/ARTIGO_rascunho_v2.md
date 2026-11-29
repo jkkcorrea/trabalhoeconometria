@@ -34,7 +34,7 @@ O trabalho usa dados oficiais de quatro fontes e um modelo de mínimos quadrados
 
 Esta seção organiza a literatura em torno das cinco variáveis do modelo e da região estudada. Para cada bloco, apresenta-se a explicação teórica, a evidência empírica disponível, especialmente para o Brasil, e o sinal esperado que dela decorre. O QUADRO 1, ao final, resume os estudos e indica onde cada um é retomado na discussão dos resultados.
 
-[a confirmar na fonte antes da entrega: Becker (1964), Mincer (1974), Glaeser et al. (1992), Solon, Barsky e Parker (1994), Krugman (1991), Fally, Paillacar e Terra (2010), Combes, Duranton e Gobillon (2008), Galinari et al. (2007), Dalberto e Staduto (2013), Banco Central do Brasil (1999), o número de municípios e o ano de publicação de Gonçalves e Cunha (2015 ou 2016) e o detalhe dos municípios da RMC em Lima e Bidarra (2019). As demais referências deste bloco foram conferidas.]
+[a confirmar na fonte antes da entrega: Becker (1964), Mincer (1974), Glaeser et al. (1992), Solon, Barsky e Parker (1994), Krugman (1991), Fally, Paillacar e Terra (2010), Combes, Duranton e Gobillon (2008), Galinari et al. (2007), Dalberto e Staduto (2013), Banco Central do Brasil (1999), o detalhe dos municípios da RMC em Lima e Bidarra (2019). As demais referências deste bloco foram conferidas.]
 
 ### 2.1 Escolaridade e salário (H1)
 
@@ -50,9 +50,9 @@ Trabalhadores com características semelhantes recebem salários diferentes conf
 
 O debate sobre a composição setorial das cidades opõe duas fontes de externalidades. As externalidades de especialização, associadas a Marshall, Arrow e Romer, supõem que a concentração de empresas de um mesmo setor facilita a difusão de conhecimento dentro da indústria; as externalidades de diversificação, associadas a Jacobs, supõem que a variedade de atividades estimula a troca de ideias entre setores. Glaeser et al. (1992), com dados de 170 cidades norte-americanas entre 1956 e 1987, encontraram que a competição local e a variedade urbana, e não a especialização, favorecem o crescimento do emprego nas indústrias.
 
-No Brasil, a evidência é mista. Gonçalves e Cunha (2015), ao revisar os estudos nacionais, relatam que Galinari et al. (2007) e Dalberto e Staduto (2013) encontraram associação entre diversificação industrial e salários por trabalhador mais altos. Nos seus próprios resultados para as cidades brasileiras em 2000 e 2010 [número de municípios a confirmar], a especialização em setores de alta e média-alta intensidade tecnológica se mostrou relevante para o salário por trabalhador, enquanto a diversificação não foi robusta às diferentes especificações; a escolaridade foi o determinante de maior peso. Os mesmos autores incluem a proporção da população municipal como controle, por entenderem que o tamanho da cidade se relaciona ao custo de vida e, portanto, ao nível dos salários. Esse ponto é central para este trabalho, porque municípios maiores tendem a ter vínculos em mais setores e, ao mesmo tempo, a pagar salários maiores. O sinal esperado para a concentração setorial é negativo, com a ressalva de que a medida pode refletir o porte do município. Dalberto e Staduto (2013), com 84 polos industriais em 2001 e 2010, encontram economias de urbanização, mas não de especialização (leitura da introdução e da metodologia do artigo).
+No Brasil, a evidência é mista. Galinari et al. (2007), com dados censitários de 1991 e 2000 para mesopólos brasileiros, encontram economias de urbanização associadas a salários industriais mais altos e, em média, relação negativa entre salários e especialização produtiva local. Dalberto e Staduto (2013), com 84 polos industriais em 2001 e 2010, encontram economias de urbanização, mas não de especialização. Gonçalves e Cunha (2015), ao revisar esses estudos, relatam a mesma distinção. Nos seus próprios resultados para 5.460 cidades brasileiras em 2000 e 2010, a especialização em setores de alta e média-alta intensidade tecnológica se mostrou relevante para o salário por trabalhador, enquanto a diversificação não foi robusta às diferentes especificações; a escolaridade foi o determinante de maior peso. Os mesmos autores incluem a proporção da população municipal como controle, por entenderem que o tamanho da cidade se relaciona ao custo de vida e, portanto, ao nível dos salários. Esse ponto é central para este trabalho, porque municípios maiores tendem a ter vínculos em mais setores e, ao mesmo tempo, a pagar salários maiores. O sinal esperado para a concentração setorial é negativo, com a ressalva de que a medida pode refletir o porte do município. 
 
-A concentração setorial é medida aqui pelo índice de Gini, a medida de desigualdade apresentada por Hoffmann (2006, cap. 17) e estudada na disciplina (HASEGAWA, 2020). O índice é aplicado à distribuição dos vínculos formais entre as divisões da CNAE: um Gini alto indica emprego concentrado em poucas divisões, e um Gini baixo, emprego distribuído entre muitas. A literatura revisada usa outras medidas para o mesmo fim, como o inverso do índice de Hirschman-Herfindahl (GONÇALVES; CUNHA, 2015), o que torna a escolha do Gini uma adaptação deste trabalho.
+A concentração setorial é medida aqui pelo índice de Gini, a medida de desigualdade apresentada por Hoffmann (2006, cap. 17) e estudada na disciplina de Estatística Econômica (HASEGAWA, 2020). O índice é aplicado à distribuição dos vínculos formais entre as divisões da CNAE: um Gini alto indica emprego concentrado em poucas divisões, e um Gini baixo, emprego distribuído entre muitas. A literatura revisada usa outras medidas para o mesmo fim, como o inverso do índice de Hirschman-Herfindahl (GONÇALVES; CUNHA, 2015), o que torna a escolha do Gini uma adaptação deste trabalho.
 
 ### 2.4 Juros reais e mercado de trabalho (H4)
 
@@ -124,15 +124,15 @@ A TABELA 2 apresenta as estatísticas descritivas das variáveis.
 
 **TABELA 2 - Estatísticas descritivas (290 observações)**
 
-| Variável | Média | Mínimo | Máximo |
+| Variável | Média | Desvio-padrão | Mínimo | Máximo |
 |---|---|---|---|
-| Salário médio real (R$ de 2021) | 2.651,25 | 1.792,70 | 4.501,12 |
-| ln do salário real | 7,8609 | 7,4915 | 8,4121 |
-| X2 escolaridade (%) | 15,25 | 2,78 | 35,92 |
-| X3 industrialização (%) | 25,67 | −14,07 | 67,59 |
-| X4 Gini setorial | 0,8537 | 0,7328 | 0,9740 |
-| X5 Selic real (% a.a.) | 2,27 | −5,11 | 7,28 |
-| X6 distância (km) | 45,92 | 0,00 | 94,89 |
+| Salário médio real (R$ de 2021) | 2.651,25 | 564,88 | 1.792,70 | 4.501,12 |
+| ln do salário real | 7,8609 | 0,2050 | 7,4915 | 8,4121 |
+| X2 escolaridade (%) | 15,2523 | 5,7988 | 2,7798 | 35,9181 |
+| X3 industrialização (%) | 25,6705 | 16,4609 | −14,0686 | 67,5915 |
+| X4 Gini setorial | 0,8537 | 0,0668 | 0,7328 | 0,9740 |
+| X5 Selic real (% a.a.) | 2,2707 | 3,4752 | −5,1111 | 7,2824 |
+| X6 distância (km) | 45,9174 | 23,0810 | 0,0000 | 94,8916 |
 
 FONTE: O autor (2026), a partir dos dados do painel.
 
@@ -176,7 +176,7 @@ FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA) e Banco Central. Os triân
 
 Para cada município e ano, cada divisão da CNAE recebe a participação x_i de seus vínculos ativos no total do município; divisões sem vínculo recebem zero. As 87 participações são ordenadas em ordem crescente, e o índice é calculado pela fórmula G = (2/n) Σ i·x_i − (n+1)/n, com n = 87 (HOFFMANN, 2006, p. 340-341; HASEGAWA, 2020, slides 21 e 22). O índice vai de 0 (vínculos igualmente distribuídos entre as divisões) a valores próximos de 1 (máximo de 86/87 = 0,989). A medida é uma adaptação: Hoffmann a aplica a pessoas ou empresas, e aqui as unidades são divisões setoriais. Ela depende fortemente do número de divisões com vínculo (correlação de −0,95). Como verificação, o Gini foi calculado só com as divisões que têm vínculo; o coeficiente é −0,638 (p = 0,0011), com o mesmo sinal e significância.
 
-A aplicação do Gini às divisões setoriais segue a fórmula discreta apresentada na aula sobre medidas de desigualdade (HASEGAWA, 2020, slides 21 e 22) e em Hoffmann (2006, cap. 17). Esse material aplica a fórmula a distribuições de renda; a aplicação a divisões setoriais é uma adaptação não tratada nos materiais, a confirmar com o professor, e é declarada como limitação (seção 5.7).
+A aplicação do Gini às divisões setoriais segue a fórmula discreta apresentada na aula sobre medidas de desigualdade (HASEGAWA, 2020, slides 21 e 22) e em Hoffmann (2006, cap. 17). Hoffmann (2006, cap. 17) define o índice discreto para qualquer variável ordenada e não negativa; a renda é apenas o exemplo mais usado. Aqui X_i é o número de vínculos de cada divisão, e o índice mede a dispersão relativa do emprego entre divisões. Essa leitura é uma adaptação: o princípio de Pigou-Dalton, que a aula usa para desigualdade entre pessoas (HASEGAWA, 2020), não se transfere diretamente para divisões setoriais. Por isso o Gini é lido como concentração setorial, e a adaptação é declarada como limitação (seção 5.7).
 
 ### 3.5 Procedimento de tratamento dos dados
 
@@ -202,7 +202,7 @@ ln(salário real)_it = β0 + β1 X2_it + β2 X3_it + β3 X4_it + β4 X5_t + β5 
 
 Em que ln(salário real)_it é o logaritmo natural do salário médio real do município i no ano t; X2 é a escolaridade; X3, a industrialização; X4, o Gini setorial; X5, a Selic real anual; X6, a distância a Curitiba; e u_it, o erro. A estimação é feita por mínimos quadrados ordinários com as 290 observações empilhadas, isto é, sem distinguir os municípios: o estimador é β̂ = (X'X)⁻¹ X'y, com k = 6 parâmetros (o intercepto e cinco coeficientes). A variância de β̂ usa a correção de White (HC1), V̂ = [n/(n − k)] (X'X)⁻¹ (Σ û_i² x_i x_i') (X'X)⁻¹, em que x_i é o vetor das variáveis do município e ano i e û_i, o resíduo. A estatística t de cada coeficiente é β̂_j dividido pelo seu erro-padrão de White, comparada à distribuição t com n − k = 284 graus de liberdade; o intervalo de confiança de 95% é β̂_j ± t(0,975; 284) × EP.
 
-O modelo principal não inclui variáveis binárias de município nem métodos de dados em painel. O livro de Gujarati (cap. 9) trata variáveis binárias, e um trabalho anterior da disciplina as usa, mas os slides de aula consultados não as trazem; a exclusão segue o comentário do professor de 23/11/2026, e sua aceitação é a confirmar. A heterogeneidade entre municípios é tratada como limitação (seção 5.7).
+O modelo principal não inclui variáveis binárias de município nem métodos de dados em painel. Gujarati (2003, cap. 9) apresenta as binárias para regressoras qualitativas e a armadilha da variável dummy; o modelo com uma binária por município é o de covariância (ANCOVA) do mesmo capítulo. A exclusão decorre da própria especificação: a distância a Curitiba (X6) é constante no tempo e a Selic (X5) é igual em todos os municípios. Com binárias de município, X6 torna-se combinação linear das binárias, e seu coeficiente deixa de ser identificado (GUJARATI, 2003, cap. 16, p. 646). Por isso a heterogeneidade entre municípios é tratada como limitação (seção 5.7).
 
 ### 4.2 Testes e diagnósticos
 
@@ -223,7 +223,7 @@ As estatísticas e as regras de decisão de cada teste são as seguintes (n = 29
 - **Shapiro-Wilk:** estatística W calculada sobre os resíduos (HASEGAWA, 2026a); rejeita a normalidade se o p-valor for menor que 5%. O gráfico Q-Q compara os quantis dos resíduos com os da normal.
 - **RESET:** F do acréscimo das potências 2 e 3 dos valores ajustados ao modelo, com 2 e 282 graus de liberdade. Rejeita H0 (forma linear correta) se o p-valor for menor que 5%.
 - **Chow:** F = [(SQR_R − SQR₁ − SQR₂) / k] / [(SQR₁ + SQR₂) / (n − 2k)], com SQR_R do modelo para todo o período e SQR₁ e SQR₂ dos modelos de 2012 a 2017 e de 2018 a 2021 (corte em 2017; o corte de 2016 compara 2012 a 2016 com 2017 a 2021); graus de liberdade 6 e 278. H0: os coeficientes são iguais nos dois períodos.
-- **Durbin-Watson:** d = Σ_{t=2}^{10} (û_t − û_{t−1})² / Σ_{t=1}^{10} û_t², calculado com os resíduos de cada município. Zonas de decisão: d < dL, autocorrelação positiva; d > 4 − dL, autocorrelação negativa; dU < d < 4 − dU, não se rejeita a ausência de autocorrelação; nas demais, o teste é inconclusivo. Como dU = 2,822 é maior que 2, a zona de não rejeição é vazia para n = 10 e k' = 5. A tabela supõe uma regressão com 10 observações e 5 regressores; aqui os resíduos vêm do modelo de 290 observações, e dL e dU são aproximações. Pela relação aproximada d ≈ 2(1 − ρ), a mediana de 0,25 corresponde a ρ ≈ 0,88, enquanto a ρ auxiliar mediana é 0,73 (Apêndice A).
+- **Durbin-Watson:** d = Σ_{t=2}^{10} (û_t − û_{t−1})² / Σ_{t=1}^{10} û_t², calculado com os resíduos de cada município. Zonas de decisão: d < dL, autocorrelação positiva; d > 4 − dL, autocorrelação negativa; dU < d < 4 − dU, não se rejeita a ausência de autocorrelação; nas demais, o teste é inconclusivo. Como dU = 2,822 é maior que 2, a zona de não rejeição é vazia para n = 10 e k' = 5. A tabela supõe uma regressão com 10 observações e 5 regressores; aqui os resíduos vêm do modelo de 290 observações, e dL e dU são aproximações. Pela relação aproximada d ≈ 2(1 − ρ), a mediana de 0,25 corresponde a ρ ≈ 0,87, enquanto a ρ auxiliar mediana é 0,73 (Apêndice A).
 - **Breusch-Godfrey de ordem 1:** LM da regressão auxiliar do resíduo de cada município sobre uma constante e o resíduo defasado, com o primeiro resíduo defasado preenchido com zero (padrão do `lmtest`, usado no teste principal; HASEGAWA, 2026c), e distribuição qui-quadrado de 1 grau de liberdade. Como sensibilidade, a regressão usa n − p = 9 observações e estatística (n − p)·R², como em GUJARATI (2003, cap. 12). É uma versão reduzida do teste, sem os regressores, porque a série de cada município tem dez anos. Com preenchimento zero, rejeitam 3 municípios; com n − p, rejeitam 5, o que mostra a sensibilidade do teste com dez observações. Os resíduos entram centrados na média de cada município (regressão de e sobre uma constante); a centragem remove o nível de cada município e mede a dependência dentro da série, por isso o resultado não é diretamente comparável ao do Durbin-Watson, que usa os resíduos sem centrar.
 - **White:** LM = n·R² da regressão auxiliar de û² sobre os regressores, seus quadrados e produtos cruzados (20 termos), com distribuição qui-quadrado de 20 graus de liberdade.
 - **F geral com erro de White:** F = b'V⁻¹b / q, com b as q = 5 inclinações e V o bloco correspondente da matriz HC1.
@@ -242,15 +242,16 @@ A TABELA 3 apresenta as estimativas do modelo principal, com erros-padrão de Wh
 
 | Variável | Coeficiente | EP (White) | t | p-valor | IC 95% |
 |---|---|---|---|---|---|
+| Intercepto | 8,1064 | 0,1533 | 52,8673 | < 0,0001 | [7,8046; 8,4082] |
 | X2 escolaridade | 0,0150 | 0,0015 | 10,2496 | < 0,0001 | [0,0122; 0,0179] |
-| X3 industrialização | 0,0055 | 0,0007 | 8,1331 | < 0,0001 | [0,0042; 0,0069] |
+| X3 industrialização | 0,0055 | 0,0007 | 8,1330 | < 0,0001 | [0,0042; 0,0069] |
 | X4 Gini setorial | −0,6548 | 0,1678 | −3,9014 | 0,0001 | [−0,9851; −0,3244] |
 | X5 Selic real | 0,0065 | 0,0018 | 3,6585 | 0,0003 | [0,0030; 0,0101] |
 | X6 distância | −0,0016 | 0,0005 | −2,9644 | 0,0033 | [−0,0026; −0,0005] |
 
-FONTE: O autor (2026). R² ajustado = 0,6433; F geral = 105,26 (gl 5 e 284), p < 0,0001.
+FONTE: O autor (2026). R² ajustado = 0,6433; F geral = 105,2606 (gl 5 e 284), p < 0,0001.
 
-O F geral com a matriz de White (HC1) é 92,83 (gl 5 e 284; p < 0,0001), próximo do F clássico (105,26), e a conclusão é a mesma. Com erros clássicos, as conclusões dos coeficientes também são as mesmas: os p-valores são 0,0018 para a Selic e 0,0007 para a distância, e os demais são inferiores a 0,0001.
+O F geral com a matriz de White (HC1) é 92,8340 (gl 5 e 284; p < 0,0001), próximo do F clássico (105,26), e a conclusão é a mesma. Com erros clássicos, as conclusões dos coeficientes também são as mesmas: os p-valores são 0,0018 para a Selic e 0,0007 para a distância, e os demais são inferiores a 0,0001.
 
 ### 5.2 Hipóteses
 
@@ -258,7 +259,7 @@ A decisão de cada hipótese usa o teste t com erro de White, a 5%. Ressalva ger
 
 - **H1 (escolaridade, positiva):** rejeita-se H0 (p < 0,0001), com o sinal esperado. Coeficiente de +0,0150.
 - **H2 (industrialização, positiva):** rejeita-se H0 (p < 0,0001), com o sinal esperado. Coeficiente de +0,0055.
-- **H3 (diversificação, Gini negativo):** rejeita-se H0 no modelo principal (p = 0,0001), com o sinal esperado. Coeficiente de −0,6548; com as divisões com vínculo, −0,638 (p = 0,0011). Ressalva: com o logaritmo dos vínculos ativos como controle de porte, o coeficiente deixa de ser significativo e muda de sinal (seção 5.4).
+- **H3 (diversificação, Gini negativo):** rejeita-se H0 no modelo principal (p = 0,0001), com o sinal esperado. Coeficiente de −0,6548; com as divisões com vínculo, −0,638 (p = 0,0011). Ressalva: com o logaritmo dos vínculos ativos como controle de porte, o coeficiente deixa de ser significativo e muda de sinal (seção 5.4); com o erro de Newey-West pela função padrão, o p-valor é 0,0718 (Apêndice A).
 - **H4 (Selic, exploratória):** rejeita-se H0 (p = 0,0003), com coeficiente positivo de +0,0065 (cerca de 0,66% por ponto percentual). Ressalva: a Selic tem 10 valores distintos (um por ano), o que limita a precisão do coeficiente.
 - **H5 (distância, negativa):** rejeita-se H0 no modelo principal (p = 0,0033), com o sinal esperado. Coeficiente de −0,0016 por km. Ressalva: com o controle de porte, o coeficiente cai para −0,0007 (p = 0,1748) e deixa de ser significativo (seção 5.4).
 
@@ -272,19 +273,19 @@ A TABELA 4 resume os diagnósticos do modelo principal.
 
 | Diagnóstico | Resultado | Decisão |
 |---|---|---|
-| FIV máximo | 2,33 | sem multicolinearidade |
+| FIV máximo | 2,3265 | sem multicolinearidade |
 | Breusch-Pagan-Godfrey | LM = 11,8953 (gl 5), p = 0,0363 | rejeita homocedasticidade |
 | White (20 termos) | 94,1532 (gl 20), p < 0,0001 | rejeita homocedasticidade |
-| Goldfeld-Quandt (ordenado pela distância, unilateral) | F = 1,16 (gl 103 e 102), p = 0,2275 | não rejeita |
-| Goldfeld-Quandt (ordenado por X3) | F = 1,64 (gl 103 e 102), p = 0,0067 | rejeita |
+| Goldfeld-Quandt (ordenado pela distância, unilateral) | F = 1,1596 (gl 103 e 102), p = 0,2275 | não rejeita |
+| Goldfeld-Quandt (ordenado por X3) | F = 1,6365 (gl 103 e 102), p = 0,0067 | rejeita |
 | Shapiro-Wilk (resíduos) | W = 0,8618, p < 0,0001 | rejeita normalidade |
 | Jarque-Bera (assimetria e curtose) | JB = 514,4155 (gl 2), p < 0,0001 | rejeita normalidade |
 | RESET | F = 14,4857 (gl 2 e 282), p < 0,0001 | rejeita forma linear |
 | Chow (corte em 2017) | F = 1,6026 (gl 6 e 278), p = 0,1463 | não rejeita quebra |
 | Chow (corte em 2016) | F = 1,7863, p = 0,1018 | não rejeita quebra |
 | LM de acréscimo de tendência linear (ano) | LM = 0,3768 (gl 1), p = 0,5393 | não rejeita |
-| Durbin-Watson por município | mediana 0,25 | positiva em 14 de 29 municípios; 15 inconclusivos |
-| Durbin-Watson com resíduos centrados por município | mediana 1,16 | 1 município abaixo de dL |
+| Durbin-Watson por município | mediana 0,2504 | positiva em 14 de 29 municípios; 15 inconclusivos |
+| Durbin-Watson com resíduos centrados por município | mediana 1,1598 | 1 município abaixo de dL |
 | Breusch-Godfrey por município (preenchimento zero) | rejeita em 3 de 29 | APÊNDICE A |
 
 FONTE: O autor (2026). Detalhes por município no APÊNDICE A.
@@ -337,10 +338,10 @@ A TABELA 6 repete os diagnósticos com termos adicionais, em resposta à rejeiç
 
 | Especificação | R² ajustado | AIC | RESET: F (p-valor) | Shapiro-Wilk: W | Gini: coeficiente (p-valor) |
 |---|---|---|---|---|---|
-| Modelo principal | 0,6433 | −388,30 | 14,49 (< 0,0001) | 0,8618 | −0,6548 (0,0001) |
-| Mais quadrados de X2 e X3 (centrados) | 0,6678 | −406,94 | 8,12 (0,0004) | 0,9045 | −1,0152 (< 0,0001) |
-| Mais ln dos vínculos ativos (porte) | 0,6744 | −413,76 | 3,98 (0,0197) | 0,8567 | +0,2579 (0,1293) |
-| Quadrados de X2 e X3 e porte | 0,7041 | −439,54 | 3,59 (0,0288) | 0,8868 | +0,2019 (0,3246) |
+| Modelo principal | 0,6433 | −388,3032 | 14,4857 (< 0,0001) | 0,8618 | −0,6548 (0,0001) |
+| Mais quadrados de X2 e X3 (centrados) | 0,6678 | −406,9387 | 8,1197 (0,0004) | 0,9045 | −1,0152 (< 0,0001) |
+| Mais ln dos vínculos ativos (porte) | 0,6744 | −413,7610 | 3,9843 (0,0197) | 0,8567 | +0,2579 (0,1293) |
+| Quadrados de X2 e X3 e porte | 0,7041 | −439,5419 | 3,5914 (0,0288) | 0,8868 | +0,2019 (0,3246) |
 
 FONTE: O autor (2026). O RESET rejeita a forma linear em todas as versões; a inclusão do porte reduz a estatística de 14,49 para 3,98, e os quadrados mais o porte, para 3,59; o Shapiro-Wilk rejeita a normalidade em todas.
 
@@ -368,15 +369,15 @@ Os valores da TABELA 7 são médias das 29 previsões municipais, em reais, e n�
 
 **Participação industrial (H2).** A participação da indústria no VAB tem associação positiva e significativa, e mantém sinal e significância quando se controla o porte (seção 5.4). O resultado é coerente com os diferenciais de salário entre ramos de atividade documentados para o Brasil, em que indústrias de maior valor adicionado e conteúdo tecnológico pagam mais (ARBACHE; DE NEGRI, 2004), e que persistem depois do controle pelas características não observadas dos trabalhadores (FREGUGLIA; MENEZES-FILHO; SOUZA, 2007). Na RMC, os municípios com maior participação industrial, como Araucária e São José dos Pinhais (FIGURA 4), abrigam a refinaria e o complexo automobilístico descritos por Bittencourt (2003). Duas ressalvas limitam a leitura. O VAB inclui a remuneração dos empregados, o que cria uma ligação parcial e mecânica entre X3 e o salário. E a curvatura dos resíduos em relação a X3 (FIGURA 6), associada a observações extremas como as de Adrianópolis, indica que a relação não é linear em toda a amplitude da variável.
 
-**Concentração setorial do emprego (H3).** No modelo principal, municípios com emprego mais concentrado em poucas divisões da CNAE pagam salários médios menores, em linha com a visão de que a variedade de atividades favorece o desempenho local (GLAESER et al., 1992) e com estudos brasileiros que relacionaram diversificação industrial e salários (GALINARI et al., 2007; DALBERTO; STADUTO, 2013, conforme GONÇALVES; CUNHA, 2015). Esse resultado não resiste ao controle de porte. O Gini setorial tem correlação de −0,95 com o número de divisões com vínculo e de −0,88 com o logaritmo do número de vínculos, de modo que, na RMC, ele mede principalmente o tamanho do mercado de trabalho de cada município. Quando o porte entra na regressão, o coeficiente do Gini perde significância. A conclusão sobre H3 é, portanto, condicional: os dados mostram que municípios maiores e mais diversificados pagam mais, mas não permitem atribuir essa diferença à diversificação, e não ao porte.
+**Concentração setorial do emprego (H3).** No modelo principal, municípios com emprego mais concentrado em poucas divisões da CNAE pagam salários médios menores, em linha com a visão de que a variedade de atividades favorece o desempenho local (GLAESER et al., 1992) e com estudos brasileiros que relacionaram diversificação industrial e salários (GALINARI et al., 2007; DALBERTO; STADUTO, 2013). Esse resultado não resiste ao controle de porte. O Gini setorial tem correlação de −0,95 com o número de divisões com vínculo e de −0,88 com o logaritmo do número de vínculos, de modo que, na RMC, ele mede principalmente o tamanho do mercado de trabalho de cada município. Quando o porte entra na regressão, o coeficiente do Gini perde significância. Dalberto e Staduto (2013), que controlam o tamanho populacional, mantêm o índice de especialização com sinal negativo; a diferença de medida e de amostra impede comparar diretamente esse resultado com o Gini. A conclusão sobre H3 é, portanto, condicional: os dados mostram que municípios maiores e mais diversificados pagam mais, mas não permitem atribuir essa diferença à diversificação, e não ao porte.
 
 **Taxa Selic real (H4).** O coeficiente da Selic real é positivo e significativo em todas as especificações. O sinal é contrário ao que o canal da atividade sugere (BANCO CENTRAL DO BRASIL, 1999), mas é o previsto pelo efeito composição: nos anos de juros reais altos, que se seguiram à recessão de 2015 e 2016, os vínculos de menor remuneração tendem a ser os primeiros a desaparecer, e o salário médio dos que permanecem sobe (SOLON; BARSKY; PARKER, 1994). Na RMC, 2021 é o ano de menor Selic real (−5,11%) e de queda do salário médio (FIGURA 1). A evidência sobre H4 é, contudo, mais frágil do que o valor-p sugere. A Selic real assume apenas dez valores, um por ano, e o coeficiente reflete a comparação entre anos, e não entre municípios. Variáveis agregadas incluídas em regressões com unidades menores tendem a ter erros-padrão de MQO subestimados, porque os erros das unidades observadas no mesmo período não são independentes (MOULTON, 1990). E a autocorrelação positiva dos resíduos dentro dos municípios agrava essa subestimação. O resultado é lido, portanto, como associação compatível com o efeito composição, e não como efeito dos juros sobre os salários.
 
-**Distância a Curitiba (H5).** A distância ao polo associa-se negativamente ao salário médio no modelo principal, como preveem os modelos de centro e periferia (KRUGMAN, 1991) e a evidência de que o acesso ao mercado explica parte dos diferenciais salariais entre estados brasileiros (FALLY; PAILLACAR; TERRA, 2010). Assim como o Gini, a distância perde significância quando o porte entra no modelo, porque os municípios mais distantes de Curitiba são também os menores. Com o erro de Newey-West na defasagem automática (regra do material da disciplina, sandwich::NeweyWest), o p-valor é 0,143; com defasagem 1, é 0,028. Por isso a distância é tratada como resultado instável. O resultado concorda com Combes, Duranton e Gobillon (2008), para quem o que sobra das diferenças espaciais depois do controle pela qualificação se deve sobretudo à densidade do emprego. Há ainda uma limitação de medida: a RAIS registra o vínculo no município do estabelecimento, e não no de residência; trabalhadores que moram no entorno e trabalham em Curitiba entram no salário médio de Curitiba. A distância capta, assim, a geografia dos empregos, e não a dos trabalhadores.
+**Distância a Curitiba (H5).** A distância ao polo associa-se negativamente ao salário médio no modelo principal, como preveem os modelos de centro e periferia (KRUGMAN, 1991) e a evidência de que o acesso ao mercado explica parte dos diferenciais salariais entre estados brasileiros (FALLY; PAILLACAR; TERRA, 2010). Assim como o Gini, a distância perde significância quando o porte entra no modelo, porque os municípios mais distantes de Curitiba são também os menores. Com o erro de Newey-West pela função padrão do pacote sandwich (NeweyWest, a usada no material do professor), o p-valor é 0,2645; com defasagem fixa de 5 é 0,143, e com defasagem 1 é 0,028. Por isso a distância é tratada como resultado instável. O resultado concorda com Combes, Duranton e Gobillon (2008), para quem o que sobra das diferenças espaciais depois do controle pela qualificação se deve sobretudo à densidade do emprego. Há ainda uma limitação de medida: a RAIS registra o vínculo no município do estabelecimento, e não no de residência; trabalhadores que moram no entorno e trabalham em Curitiba entram no salário médio de Curitiba. A distância capta, assim, a geografia dos empregos, e não a dos trabalhadores.
 
 ### 5.7 Limitações e pontos de atenção
 
-Três pontos merecem atenção. Primeiro, a associação negativa entre o Gini setorial e o salário mantém o sinal nas duas definições da variável, mas depende da forma como ela é construída e não resiste ao controle do porte. Segundo, escolaridade, industrialização e distância têm sinais estáveis nas estimativas (a significância da distância não resiste ao controle de porte nem ao erro de Newey-West na defasagem automática, p = 0,143; Apêndice A), mas o modelo linear é rejeitado pelo RESET, e os coeficientes devem ser lidos como aproximações. Terceiro, o salto industrial de Adrianópolis em 2015 é um dado publicado, mas a causa não está confirmada; a fábrica de cimento inaugurada no município em dezembro de 2015 é uma hipótese plausível, não confirmada.
+Três pontos merecem atenção. Primeiro, a associação negativa entre o Gini setorial e o salário mantém o sinal nas duas definições da variável, mas depende da forma como ela é construída e não resiste ao controle do porte. Segundo, escolaridade, industrialização e distância têm sinais estáveis nas estimativas (a significância da distância não resiste ao controle de porte nem ao erro de Newey-West pela função padrão, p = 0,2645; Apêndice A), mas o modelo linear é rejeitado pelo RESET, e os coeficientes devem ser lidos como aproximações. Terceiro, o salto industrial de Adrianópolis em 2015 é um dado publicado, mas a causa não está confirmada; a fábrica de cimento inaugurada no município em dezembro de 2015 é uma hipótese plausível, não confirmada.
 
 **Endogeneidade e variável omitida.** Há três razões para não ler os coeficientes como efeitos. Primeira, simultaneidade: salário e escolaridade se determinam juntos, porque municípios que pagam mais tendem a atrair trabalhadores mais escolarizados, e o VAB da indústria inclui a massa salarial do setor, o que liga X3 ao salário pela própria definição. Segunda, variável omitida: o porte do município tem correlação de −0,88 com o Gini e se associa ao salário, e sua inclusão muda o resultado de H3 (TABELA 5); outros fatores locais, como a composição por ocupação, não estão no modelo. Terceira, medição: a Selic real tem um só valor por ano e a distância é medida entre centroides. Sem instrumentos nem diferenças entre municípios no modelo, que ficam fora do escopo da disciplina, os resultados são associações, não efeitos causais. [revisar: interpretação a cargo do pesquisador.]
 
@@ -386,9 +387,9 @@ O trabalho contribui em três pontos. O primeiro é um painel municipal da RMC p
 
 ## 6 CONCLUSÃO
 
-Este trabalho estimou a associação entre o salário médio real dos vínculos formais e cinco características dos 29 municípios da RMC, entre 2012 e 2021, por mínimos quadrados ordinários com erros-padrão de White. A escolaridade e a participação industrial têm associações estáveis, de acordo com a literatura sobre capital humano e diferenciais entre indústrias. A concentração setorial e a distância a Curitiba deixam de ser significativas com o controle de porte (a distância também com o erro de Newey-West na defasagem automática), e a Selic real tem associação positiva compatível com o efeito composição, apoiada em dez valores anuais. As limitações de forma funcional, normalidade e autocorrelação, e a natureza associativa dos resultados, impedem leitura causal. Para pesquisas futuras, sugere-se usar microdados individuais da RAIS para separar o efeito de composição do retorno da escolaridade, e estender a análise a outras regiões metropolitanas. [revisar: fechamento a cargo do pesquisador.]
+Este trabalho estimou a associação entre o salário médio real dos vínculos formais e cinco características dos 29 municípios da RMC, entre 2012 e 2021, por mínimos quadrados ordinários com erros-padrão de White. A escolaridade e a participação industrial têm associações estáveis, de acordo com a literatura sobre capital humano e diferenciais entre indústrias. A concentração setorial e a distância a Curitiba deixam de ser significativas com o controle de porte (a distância também com o erro de Newey-West pela função padrão), e a Selic real tem associação positiva compatível com o efeito composição, apoiada em dez valores anuais. Para H4, rejeita-se H0 de coeficiente nulo a 5% (p = 0,0003). As limitações de forma funcional, normalidade e autocorrelação, e a natureza associativa dos resultados, impedem leitura causal. Para pesquisas futuras, sugere-se usar microdados individuais da RAIS para separar o efeito de composição do retorno da escolaridade, e estender a análise a outras regiões metropolitanas. [revisar: fechamento a cargo do pesquisador.]
 
-Quanto às hipóteses: H1 e H2 são confirmadas no modelo principal e nas verificações de robustez, com os sinais esperados. H3 é confirmada no modelo principal, mas não com o controle de porte. H4 é exploratória, com sinal positivo compatível com o efeito composição. H5 é confirmada no modelo principal, mas perde significância com o erro de Newey-West na defasagem automática (p = 0,143).
+Quanto às hipóteses: H1 e H2 são confirmadas no modelo principal e nas verificações de robustez, com os sinais esperados. H3 é confirmada no modelo principal, mas não com o controle de porte nem com o erro de Newey-West pela função padrão (p = 0,0718). H4 é exploratória, com sinal positivo compatível com o efeito composição. H5 é confirmada no modelo principal, mas perde significância com o erro de Newey-West pela função padrão (p = 0,2645).
 
 ## REFERÊNCIAS
 
@@ -410,17 +411,17 @@ BRASIL DE FATO. Moradores de Adrianópolis (PR) denunciam Supremo Secil Cimentos
 
 COMBES, Pierre-Philippe; DURANTON, Gilles; GOBILLON, Laurent. Spatial wage disparities: sorting matters! *Journal of Urban Economics*, v. 63, n. 2, p. 723-742, 2008.
 
-DALBERTO, Cassiano Ricardo; STADUTO, Jefferson Andronio Ramundo. Uma análise das economias de aglomeração e seus efeitos sobre os salários industriais brasileiros. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 17, n. 3, p. 539-569, set.-dez. 2013. DOI: 10.1590/s1415-98482013000300007. [leitura parcial: texto em HTML, seções 1 a 4 lidas; resultados da seção 5 a conferir na tabela de regressão]
+DALBERTO, Cassiano Ricardo; STADUTO, Jefferson Andronio Ramundo. Uma análise das economias de aglomeração e seus efeitos sobre os salários industriais brasileiros. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 17, n. 3, p. 539-569, set.-dez. 2013. DOI: 10.1590/s1415-98482013000300007. [leitura parcial da introdução e da metodologia; a tabela de regressão da seção 5 não foi conferida]
 
 FALLY, Thibault; PAILLACAR, Rodrigo; TERRA, Cristina. Economic geography and wages in Brazil: evidence from micro-data. *Journal of Development Economics*, v. 91, n. 1, p. 155-168, 2010.
 
 FREGUGLIA, Ricardo da Silva; MENEZES-FILHO, Naercio Aquino; SOUZA, Daniel Barros de. Diferenciais salariais inter-regionais, interindustriais e efeitos fixos individuais: uma análise a partir de Minas Gerais. *Estudos Econômicos*, São Paulo, v. 37, n. 1, p. 129-150, 2007.
 
-GALINARI, Rangel; CROCCO, Marcelo Ananias; LEMOS, Mauro Borges; BASQUES, Maria Fernanda Duarte. O efeito das economias de aglomeração sobre os salários industriais: uma aplicação ao caso brasileiro. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 11, n. 3, p. 391-420, 2007. [texto completo não localizado; resultados atribuídos a Galinari et al. vêm de resumos de terceiros e precisam ser conferidos]
+GALINARI, Rangel; CROCCO, Marcelo Ananias; LEMOS, Mauro Borges; BASQUES, Maria Fernanda Duarte. O efeito das economias de aglomeração sobre os salários industriais: uma aplicação ao caso brasileiro. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 11, n. 3, p. 391-420, set./dez. 2007. Disponível em: https://revistas.ufrj.br/index.php/rec/article/download/20044/11629/46625. Acesso em: [data de acesso a confirmar].
 
 GLAESER, Edward L. et al. Growth in cities. *Journal of Political Economy*, v. 100, n. 6, p. 1126-1152, 1992.
 
-GONÇALVES, Eduardo; CUNHA, Ronan. Intensidade tecnológica industrial, externalidades locais e produtividade urbana: uma análise por cidades brasileiras no período 2000-2010. *Revista Econômica do Nordeste*, Fortaleza, v. 46, n. 3, p. 41-60, [ano a confirmar: 2015 ou 2016]. [título conferido em registro bibliográfico de terceiro; artigo completo não acessado]
+GONÇALVES, Eduardo; CUNHA, Ronan. Intensidade tecnológica industrial, externalidades locais e produtividade urbana: uma análise por cidades brasileiras no período 2000-2010. *Revista Econômica do Nordeste*, Fortaleza, v. 46, n. 3, p. 41-60, jul.-set. 2015. Texto disponível em referencias_baixadas/.
 
 GUJARATI, Damodar N. *Basic econometrics*. 4. ed. Boston: McGraw-Hill/Irwin, 2003. [PDF local consultado; a 4ª edição tem Gujarati como único autor; páginas citadas são do PDF.]
 
@@ -481,52 +482,52 @@ Objetivo: verificar a autocorrelação dos resíduos dentro de cada município, 
 
 | Município | DW | Decisão (DW) | Breusch-Godfrey p | Decisão (BG) |
 |---|---|---|---|---|
-| Adrianópolis | 0,08 | positiva | 0,022 | rejeita H0 |
-| Agudos do Sul | 0,37 | inconclusiva | 0,864 | não rejeita H0 |
-| Almirante Tamandaré | 0,08 | positiva | 0,664 | não rejeita H0 |
-| Araucária | 0,11 | positiva | 0,024 | rejeita H0 |
-| Balsa Nova | 0,78 | inconclusiva | 0,338 | não rejeita H0 |
-| Bocaiúva do Sul | 0,69 | inconclusiva | 0,417 | não rejeita H0 |
-| Campina Grande do Sul | 0,09 | positiva | 0,606 | não rejeita H0 |
-| Campo do Tenente | 0,55 | inconclusiva | 0,051 | não rejeita H0 |
-| Campo Largo | 0,07 | positiva | 0,423 | não rejeita H0 |
-| Campo Magro | 0,53 | inconclusiva | 0,115 | não rejeita H0 |
-| Cerro Azul | 0,21 | positiva | 0,051 | não rejeita H0 |
-| Colombo | 0,27 | inconclusiva | 0,265 | não rejeita H0 |
-| Contenda | 1,53 | inconclusiva | 0,859 | não rejeita H0 |
-| Curitiba | 0,08 | positiva | 0,173 | não rejeita H0 |
-| Fazenda Rio Grande | 0,25 | inconclusiva | 0,521 | não rejeita H0 |
-| Itaperuçu | 0,66 | inconclusiva | 0,381 | não rejeita H0 |
-| Lapa | 0,84 | inconclusiva | 0,720 | não rejeita H0 |
-| Mandirituba | 0,14 | positiva | 0,136 | não rejeita H0 |
-| Piên | 0,70 | inconclusiva | 0,049 | rejeita H0 |
-| Pinhais | 0,74 | inconclusiva | 0,167 | não rejeita H0 |
-| Piraquara | 0,09 | positiva | 0,114 | não rejeita H0 |
-| Quatro Barras | 0,20 | positiva | 0,680 | não rejeita H0 |
-| Quitandinha | 0,13 | positiva | 0,502 | não rejeita H0 |
-| Rio Branco do Sul | 0,09 | positiva | 0,941 | não rejeita H0 |
-| Rio Negro | 0,08 | positiva | 0,375 | não rejeita H0 |
-| São José dos Pinhais | 0,05 | positiva | 0,162 | não rejeita H0 |
-| Tijucas do Sul | 1,28 | inconclusiva | 0,432 | não rejeita H0 |
-| Tunas do Paraná | 0,76 | inconclusiva | 0,054 | não rejeita H0 |
-| Doutor Ulysses | 0,68 | inconclusiva | 0,833 | não rejeita H0 |
+| Adrianópolis | 0,0838 | positiva | 0,0223 | rejeita H0 |
+| Agudos do Sul | 0,3703 | inconclusiva | 0,8645 | não rejeita H0 |
+| Almirante Tamandaré | 0,0776 | positiva | 0,6644 | não rejeita H0 |
+| Araucária | 0,1142 | positiva | 0,0238 | rejeita H0 |
+| Balsa Nova | 0,7827 | inconclusiva | 0,3380 | não rejeita H0 |
+| Bocaiúva do Sul | 0,6941 | inconclusiva | 0,4167 | não rejeita H0 |
+| Campina Grande do Sul | 0,0909 | positiva | 0,6055 | não rejeita H0 |
+| Campo do Tenente | 0,5543 | inconclusiva | 0,0506 | não rejeita H0 |
+| Campo Largo | 0,0690 | positiva | 0,4231 | não rejeita H0 |
+| Campo Magro | 0,5339 | inconclusiva | 0,1150 | não rejeita H0 |
+| Cerro Azul | 0,2081 | positiva | 0,0510 | não rejeita H0 |
+| Colombo | 0,2745 | inconclusiva | 0,2648 | não rejeita H0 |
+| Contenda | 1,5334 | inconclusiva | 0,8594 | não rejeita H0 |
+| Curitiba | 0,0751 | positiva | 0,1735 | não rejeita H0 |
+| Fazenda Rio Grande | 0,2504 | inconclusiva | 0,5214 | não rejeita H0 |
+| Itaperuçu | 0,6567 | inconclusiva | 0,3814 | não rejeita H0 |
+| Lapa | 0,8421 | inconclusiva | 0,7205 | não rejeita H0 |
+| Mandirituba | 0,1438 | positiva | 0,1361 | não rejeita H0 |
+| Piên | 0,7010 | inconclusiva | 0,0487 | rejeita H0 |
+| Pinhais | 0,7376 | inconclusiva | 0,1666 | não rejeita H0 |
+| Piraquara | 0,0850 | positiva | 0,1142 | não rejeita H0 |
+| Quatro Barras | 0,2012 | positiva | 0,6800 | não rejeita H0 |
+| Quitandinha | 0,1255 | positiva | 0,5017 | não rejeita H0 |
+| Rio Branco do Sul | 0,0853 | positiva | 0,9413 | não rejeita H0 |
+| Rio Negro | 0,0758 | positiva | 0,3751 | não rejeita H0 |
+| São José dos Pinhais | 0,0477 | positiva | 0,1623 | não rejeita H0 |
+| Tijucas do Sul | 1,2783 | inconclusiva | 0,4325 | não rejeita H0 |
+| Tunas do Paraná | 0,7583 | inconclusiva | 0,0543 | não rejeita H0 |
+| Doutor Ulysses | 0,6755 | inconclusiva | 0,8327 | não rejeita H0 |
 
 FONTE: O autor (2026), a partir de `resultados_econometricos/autocorrelacao_por_municipio.csv`.
 **TABELA A.2 - Erros-padrão de White (HC1) e de Newey-West, modelo principal (painel ordenado por município e ano)**
 
-| Variável | EP (White) | p (White) | EP (Newey-West, defasagem 5) | p (Newey-West, defasagem 5) | p (Newey-West, defasagem 1) |
+| Variável | EP (White) | p (White) | p (Newey-West, função padrão) | p (Newey-West, defasagem 5) | p (Newey-West, defasagem 1) |
 |---|---|---|---|---|---|
-| Intercepto | 0,1533 | < 0,0001 | 0,2450 | < 0,0001 | < 0,0001 |
-| X2 escolaridade | 0,0015 | < 0,0001 | 0,0023 | < 0,0001 | < 0,0001 |
-| X3 industrialização | 0,0007 | < 0,0001 | 0,0010 | < 0,0001 | < 0,0001 |
-| X4 Gini setorial | 0,1678 | 0,0001 | 0,2914 | 0,0254 | 0,0026 |
-| X5 Selic real | 0,0018 | 0,0003 | 0,0022 | 0,0035 | 0,0022 |
-| X6 distância | 0,0005 | 0,0033 | 0,0011 | 0,1434 | 0,0276 |
+| Intercepto | 0,1533 | < 0,0001 | < 0,0001 | < 0,0001 | < 0,0001 |
+| X2 escolaridade | 0,0015 | < 0,0001 | < 0,0001 | < 0,0001 | < 0,0001 |
+| X3 industrialização | 0,0007 | < 0,0001 | < 0,0001 | < 0,0001 | < 0,0001 |
+| X4 Gini setorial | 0,1678 | 0,0001 | 0,0718 | 0,0254 | 0,0026 |
+| X5 Selic real | 0,0018 | 0,0003 | 0,0068 | 0,0035 | 0,0022 |
+| X6 distância | 0,0005 | 0,0033 | 0,2645 | 0,1434 | 0,0276 |
 
 FONTE: O autor (2026), a partir de `resultados_econometricos/autocorrelacao_newey_west.csv`. Estimativas de MQO iguais às da TABELA 3; só os erros-padrão mudam.
 
 
-Como verificação, os erros-padrão de Newey-West (HAC) são apresentados na TABELA A.2; a verificação aplica o estimador ao painel empilhado, ordenado por município, e é portanto uma aproximação. A correção não é aplicada ao modelo principal: com dez observações por município, o resultado depende da defasagem (defasagem 5: distância com p = 0,143; defasagem 1: p = 0,028). Prais-Winsten e Cochrane-Orcutt não são aplicados, porque exigem regressores estritamente exógenos, o que não se sustenta quando o nível persistente de cada município pode estar correlacionado com as variáveis do modelo (HASEGAWA, 2026c).
+Como verificação, os erros-padrão de Newey-West (HAC) são apresentados na TABELA A.2; a verificação aplica o estimador ao painel empilhado, ordenado por município, e é portanto uma aproximação. A correção não é aplicada ao modelo principal: com dez observações por município, o resultado depende da defasagem (função padrão do sandwich: distância com p = 0,2645; defasagem fixa de 5: p = 0,143; defasagem 1: p = 0,028). Prais-Winsten e Cochrane-Orcutt não são aplicados, porque exigem regressores estritamente exógenos, o que não se sustenta quando o nível persistente de cada município pode estar correlacionado com as variáveis do modelo (HASEGAWA, 2026c).
 
 ## APÊNDICE B - Municípios da RMC (código IBGE)
 
