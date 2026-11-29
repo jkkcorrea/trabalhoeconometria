@@ -1,3 +1,5 @@
+> **Substituído em 29/11/2026.** O conteúdo deste arquivo foi incorporado a `ROTEIRO_15_MINUTOS.md`, que traz as falas de cada slide e os números conferidos com o artigo. Os valores abaixo são antigos (por exemplo, o Gini de −0,65 e 29 slides) e não devem ser usados.
+
 # Contexto para o time de apresentação
 
 Escrito para: colegas do time de apresentação, sem acesso ao código, que vão falar sobre os slides e explicar o artigo.
