@@ -141,7 +141,7 @@ figura_qq <- function(modelo) {
                   subtitle = "Pontos sobre a reta indicam resíduos aproximadamente normais",
                   x = "Quantis teóricos da normal", y = "Quantis dos resíduos") +
     ggplot2::theme_bw(base_size = 11)
-  ggplot2::ggsave(file.path(DIR_FIGURAS, "diag5_normalidade_qq.png"), g, width = 7, height = 5, dpi = 200, bg = "white")
+  ggplot2::ggsave(file.path(DIR_FIGURAS, "figura06_qq_residuos_modelo_principal.png"), g, width = 7, height = 5, dpi = 200, bg = "white")
 }
 
 # -----------------------------------------------------------------------------
@@ -174,14 +174,14 @@ gerar_figuras <- function(modelo, painel) {
     ggplot2::labs(title = "Resíduos contra valores ajustados (modelo principal)",
                   x = "Valor ajustado de ln(salário real)", y = "Resíduo") +
     ggplot2::theme_bw(base_size = 11)
-  ggplot2::ggsave(file.path(DIR_FIGURAS, "diag1_residuos_vs_ajustados.png"), g1, width = 8, height = 5, dpi = 200, bg = "white")
+  ggplot2::ggsave(file.path(DIR_FIGURAS, "diagnostico_residuos_contra_valores_ajustados.png"), g1, width = 8, height = 5, dpi = 200, bg = "white")
   g2 <- ggplot2::ggplot(df, ggplot2::aes(stats::reorder(municipio, residuo, FUN = stats::median), residuo)) +
     ggplot2::geom_hline(yintercept = 0, colour = "grey50") +
     ggplot2::geom_boxplot(colour = "#5F7F62", outlier.size = 0.8) +
     ggplot2::coord_flip() +
     ggplot2::labs(title = "Resíduos por município (modelo principal)", x = NULL, y = "Resíduo") +
     ggplot2::theme_bw(base_size = 9)
-  ggplot2::ggsave(file.path(DIR_FIGURAS, "diag2_residuos_por_municipio.png"), g2, width = 8, height = 9, dpi = 200, bg = "white")
+  ggplot2::ggsave(file.path(DIR_FIGURAS, "diagnostico_residuos_por_municipio.png"), g2, width = 8, height = 9, dpi = 200, bg = "white")
 }
 
 # -----------------------------------------------------------------------------
@@ -271,7 +271,7 @@ exame_residuos <- function(modelo, painel) {
                   subtitle = "A linha escura é uma suavização; um padrão curvo sugere forma funcional incorreta",
                   x = NULL, y = "Resíduo") +
     ggplot2::theme_bw(base_size = 10)
-  ggplot2::ggsave(file.path(DIR_FIGURAS, "diag7_residuos_vs_regressores.png"), g, width = 9, height = 6, dpi = 200, bg = "white")
+  ggplot2::ggsave(file.path(DIR_FIGURAS, "figura07_residuos_contra_cada_regressora.png"), g, width = 9, height = 6, dpi = 200, bg = "white")
   base |>
     dplyr::mutate(residuo_sobre_s = residuo / s, abs_residuo = abs(residuo)) |>
     dplyr::arrange(dplyr::desc(abs_residuo)) |>

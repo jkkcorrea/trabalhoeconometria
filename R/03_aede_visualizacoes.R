@@ -5,14 +5,14 @@
 #
 # Lê:    ./dados_processados/dados_painel_rmc.rds
 #        ./dados_brutos/malha_rmc.rds (objeto sf já em SIRGAS 2000 / UTM 22S)
-# Grava: ./figuras_graficos/fig1_matriz_correlacao.png
-#        ./figuras_graficos/fig2_ridgeplot_salario_anos.png
-#        ./figuras_graficos/fig3_dispersao_capital_humano_industria.png
-#        ./figuras_graficos/mapa1_painel_espacial_rmc.png
-#        ./figuras_graficos/animacao1_mapa_renda_rmc.gif
-#        ./figuras_graficos/legenda_municipios_rmc_vertical.png
-#        ./figuras_graficos/legenda_municipios_rmc.png
-#        ./figuras_graficos/animacao2_ranking_salario_municipios.gif
+# Grava: ./figuras_graficos/figura04_matriz_correlacao_variaveis.png
+#        ./figuras_graficos/figura03_distribuicao_salario_por_municipio_e_ano.png
+#        ./figuras_graficos/figura05_dispersao_escolaridade_dominancia_industrial.png
+#        ./figuras_graficos/mapa_rmc_2021_quatro_variaveis_versao1.png
+#        ./figuras_graficos/animacao_mapa_salario_real_2012_2021_versao1.gif
+#        ./figuras_graficos/legenda_lista_municipios_vertical.png
+#        ./figuras_graficos/legenda_lista_municipios_horizontal.png
+#        ./figuras_graficos/animacao_ranking_salario_municipios_2012_2021.gif
 #
 # Execução: a partir da raiz do projeto, no RStudio (source) ou pelo Rscript.
 # O script não consulta nenhuma API. As duas animações levam alguns minutos.
@@ -26,14 +26,14 @@
 #     cowplot; geobr não é usado. Nada é instalado: o script para se faltar
 #     algum pacote.
 #  3. Nomes de variáveis: valem os nomes gravados no painel da Etapa 2.
-#  4. Figura 1: matriz de correlação em triângulo inferior (mapa de calor), com
+#  4. Figura 2: matriz de correlação em triângulo inferior (mapa de calor), com
 #     o coeficiente de Pearson de cada par e sem asteriscos. Os p-valores não
 #     são exibidos, porque as 290 observações não são independentes. GGally
 #     deixou de ser usado; a figura anterior, com ggpairs, saiu muito poluída.
-#  5. Figura 2: densidades por ano do salario_medio_real em reais de 2021,
+#  5. Figura 3: densidades por ano do salario_medio_real em reais de 2021,
 #     preenchidas por gradiente do valor (scale_fill_viridis_c). O gradiente do
 #     ggridges não aceita transparência, por isso as curvas são opacas.
-#  6. Figura 3: dois painéis com patchwork, 290 observações cada, reta de lm;
+#  6. Figura 4: dois painéis com patchwork, 290 observações cada, reta de lm;
 #     rótulos só nos pontos de 2021 de Curitiba, Araucária, São José dos
 #     Pinhais, Adrianópolis e Doutor Ulysses, selecionados pelo código IBGE.
 #     Os rótulos usam ggrepel::geom_label_repel (fundo branco translúcido) no
@@ -47,7 +47,7 @@
 #  8. Numeração: os 29 municípios recebem números de 1 a 29 pela ordem alfabética.
 #     Cada um aparece no mapa como círculo de contorno preto, fundo branco e
 #     número preto, no centroide do polígono. A legenda com número e nome sai em
-#     legenda_municipios_rmc.png e ao lado do mapa 1.
+#     legenda_lista_municipios_horizontal.png e ao lado do mapa 1.
 #  9. Animação 1: escala de cor fixa para todos os anos, título com o ano
 #     arredondado e números dos municípios.
 # 10. Animação 2: substituiu a dispersão animada no estilo Gapminder por um
@@ -255,13 +255,13 @@ tema_base <- theme_bw(base_size = 11) +
 
 
 # -----------------------------------------------------------------------------
-# 5. Figura 1: matriz de correlação em triângulo (mapa de calor)
+# 5. Figura 2: matriz de correlação em triângulo (mapa de calor)
 # Triângulo inferior, um coeficiente de Pearson por par de variáveis, sem
 # asteriscos. Os p-valores de cor.test tratam as 290 observações como
 # independentes, embora cada município apareça dez vezes; por isso não são
 # exibidos nesta figura [presunção da modelagem]. A ressalva fica na legenda.
 plotar_matriz_correlacao <- function(dados) {
-  arquivo <- file.path(DIR_FIGURAS, "fig1_matriz_correlacao.png")
+  arquivo <- file.path(DIR_FIGURAS, "figura04_matriz_correlacao_variaveis.png")
   variaveis <- c("ln_salario_real", "prop_superior", "dom_industrial",
                  "gini_setorial", "selic_real", "dist_curitiba_km")
   rotulos <- c("Ln do salário\nreal", "Ensino superior\n(%)", "Dominância\nindustrial (%)",
@@ -323,10 +323,10 @@ plotar_matriz_correlacao <- function(dados) {
 }
 
 # -----------------------------------------------------------------------------
-# 6. Figura 2: ridgeplot do salário médio real por ano
+# 6. Figura 3: ridgeplot do salário médio real por ano
 # -----------------------------------------------------------------------------
 plotar_ridgeplot_salarios <- function(dados) {
-  arquivo <- file.path(DIR_FIGURAS, "fig2_ridgeplot_salario_anos.png")
+  arquivo <- file.path(DIR_FIGURAS, "figura03_distribuicao_salario_por_municipio_e_ano.png")
   dados_plot <- dados |> mutate(ano_fator = factor(ano, levels = sort(unique(ano))))
 
   grafico <- ggplot(dados_plot, aes(x = salario_medio_real, y = ano_fator,
@@ -354,10 +354,10 @@ plotar_ridgeplot_salarios <- function(dados) {
 
 
 # -----------------------------------------------------------------------------
-# 7. Figura 3: dispersões de capital humano e dominância industrial
+# 7. Figura 4: dispersões de capital humano e dominância industrial
 # -----------------------------------------------------------------------------
 plotar_dispersoes_principais <- function(dados) {
-  arquivo <- file.path(DIR_FIGURAS, "fig3_dispersao_capital_humano_industria.png")
+  arquivo <- file.path(DIR_FIGURAS, "figura05_dispersao_escolaridade_dominancia_industrial.png")
   ultimo_ano <- max(dados$ano)
 
   rotulados <- dados |>
@@ -512,7 +512,7 @@ painel_legenda <- function(numeracao, colunas = 5, titulo = NULL) {
 }
 
 gravar_legenda <- function(dados) {
-  arquivo <- file.path(DIR_FIGURAS, "legenda_municipios_rmc.png")
+  arquivo <- file.path(DIR_FIGURAS, "legenda_lista_municipios_horizontal.png")
   numeracao <- numerar_municipios(dados)
   grafico <- painel_legenda(numeracao, titulo = "Legenda: número e município")
   ggsave(arquivo, grafico, width = 11, height = 2.7, units = "in", dpi = 300, bg = "white")
@@ -521,7 +521,7 @@ gravar_legenda <- function(dados) {
 
 # Mesma legenda em duas colunas, para ficar ao lado do mapa e da animação nos slides.
 gravar_legenda_vertical <- function(dados) {
-  arquivo <- file.path(DIR_FIGURAS, "legenda_municipios_rmc_vertical.png")
+  arquivo <- file.path(DIR_FIGURAS, "legenda_lista_municipios_vertical.png")
   numeracao <- numerar_municipios(dados)
   grafico <- painel_legenda(numeracao, colunas = 2, titulo = "Legenda: número e município")
   ggsave(arquivo, grafico, width = 5.4, height = 6.6, units = "in", dpi = 300, bg = "white")
@@ -559,7 +559,7 @@ mapa_individual <- function(mapa_ano, contorno_curitiba, pontos, variavel, titul
 }
 
 plotar_mapas_estaticos <- function(dados, mapa_sf) {
-  arquivo <- file.path(DIR_FIGURAS, "mapa1_painel_espacial_rmc.png")
+  arquivo <- file.path(DIR_FIGURAS, "mapa_rmc_2021_quatro_variaveis_versao1.png")
   ultimo_ano <- max(dados$ano)
 
   mapa_ano <- juntar_malha(dados |> filter(ano == ultimo_ano), mapa_sf)
@@ -584,7 +584,7 @@ plotar_mapas_estaticos <- function(dados, mapa_sf) {
   })
 
   grade <- patchwork::wrap_plots(mapas, ncol = 2, nrow = 2)
-  # A legenda de número e município não vai no mapa: está em figura própria (legenda_municipios_rmc.png).
+  # A legenda de número e município não vai no mapa: está em figura própria (legenda_lista_municipios_horizontal.png).
   grafico <- grade +
     patchwork::plot_annotation(
       title    = paste0("Distribuição espacial das variáveis centrais na RMC, ", ultimo_ano),
@@ -606,7 +606,7 @@ plotar_mapas_estaticos <- function(dados, mapa_sf) {
 # 9. Animação 1: mapa coroplético do salário médio real, 2012 a 2021, com números
 # -----------------------------------------------------------------------------
 renderizar_gif_mapa <- function(dados, mapa_sf) {
-  arquivo <- file.path(DIR_FIGURAS, "animacao1_mapa_renda_rmc.gif")
+  arquivo <- file.path(DIR_FIGURAS, "animacao_mapa_salario_real_2012_2021_versao1.gif")
   mapa_painel <- juntar_malha(dados, mapa_sf)
   contorno_curitiba <- mapa_sf |> filter(id_municipio == COD_CURITIBA)
   limites <- range(dados$salario_medio_real)
@@ -641,7 +641,7 @@ renderizar_gif_mapa <- function(dados, mapa_sf) {
     gganimate::ease_aes("linear")
 
   # O GIF é montado com o gifski a partir dos quadros do mapa; a legenda de número e município
-  # fica em figura própria (legenda_municipios_rmc_vertical.png), fora da animação.
+  # fica em figura própria (legenda_lista_municipios_vertical.png), fora da animação.
   dir_quadros <- tempfile("quadros_mapa_")
   dir.create(dir_quadros)
   on.exit(unlink(dir_quadros, recursive = TRUE), add = TRUE)
@@ -666,7 +666,7 @@ renderizar_gif_mapa <- function(dados, mapa_sf) {
 # extra, para a leitura ser direta.
 # -----------------------------------------------------------------------------
 renderizar_gif_ranking <- function(dados) {
-  arquivo <- file.path(DIR_FIGURAS, "animacao2_ranking_salario_municipios.gif")
+  arquivo <- file.path(DIR_FIGURAS, "animacao_ranking_salario_municipios_2012_2021.gif")
   numeracao <- numerar_municipios(dados)
 
   barras <- dados |>
@@ -785,7 +785,7 @@ mapa_individual_v2 <- function(mapa_ano, contorno_curitiba, pontos, variavel, ti
 }
 
 plotar_mapas_v2 <- function(dados, mapa_sf) {
-  arquivo <- file.path(DIR_RASCUNHO, "mapa1_painel_espacial_rmc_v2.png")
+  arquivo <- file.path(DIR_RASCUNHO, "figura01_mapa_rmc_2021_quatro_variaveis.png")
   ultimo_ano <- max(dados$ano)
   mapa_ano <- juntar_malha(dados |> filter(ano == ultimo_ano), mapa_sf)
   contorno_curitiba <- mapa_ano |> filter(id_municipio == COD_CURITIBA)
@@ -876,7 +876,7 @@ quadro_animacao_v2 <- function(dados, mapa_sf, animado = TRUE) {
 }
 
 renderizar_gif_mapa_v2 <- function(dados, mapa_sf) {
-  arquivo <- file.path(DIR_RASCUNHO, "animacao1_mapa_renda_rmc_v2.gif")
+  arquivo <- file.path(DIR_RASCUNHO, "animacao_mapa_salario_real_2012_2021_com_lista.gif")
   grafico <- quadro_animacao_v2(dados, mapa_sf, animado = TRUE)
   dir_quadros <- tempfile("quadros_mapa_v2_")
   dir.create(dir_quadros)
@@ -893,7 +893,7 @@ renderizar_gif_mapa_v2 <- function(dados, mapa_sf) {
 
 # Quadro de 2021 da animação, para conferência visual.
 quadro_2021_v2 <- function(dados, mapa_sf) {
-  arquivo <- file.path(DIR_RASCUNHO, "animacao1_mapa_renda_rmc_v2_2021.png")
+  arquivo <- file.path(DIR_RASCUNHO, "quadro_mapa_salario_real_2021_com_lista.png")
   g <- quadro_animacao_v2(dados |> filter(ano == 2021), mapa_sf, animado = FALSE)
   ggsave(arquivo, g, width = ANIM2_LARGURA / 110, height = ANIM2_ALTURA / 110, dpi = 110, bg = "white")
   arquivo
@@ -907,17 +907,17 @@ gerar_todas_visualizacoes <- function() {
   mapa_sf <- carregar_malha(dados)
 
   tarefas <- list(
-    "fig1_matriz_correlacao.png"                    = function() plotar_matriz_correlacao(dados),
-    "fig2_ridgeplot_salario_anos.png"               = function() plotar_ridgeplot_salarios(dados),
-    "fig3_dispersao_capital_humano_industria.png"   = function() plotar_dispersoes_principais(dados),
-    "mapa1_painel_espacial_rmc.png"                 = function() plotar_mapas_estaticos(dados, mapa_sf),
-    "animacao1_mapa_renda_rmc.gif"                  = function() renderizar_gif_mapa(dados, mapa_sf),
-    "legenda_municipios_rmc.png"                    = function() gravar_legenda(dados),
-    "legenda_municipios_rmc_vertical.png"           = function() gravar_legenda_vertical(dados),
-    "mapa1_painel_espacial_rmc_v2.png"          = function() plotar_mapas_v2(dados, mapa_sf),
-    "animacao1_mapa_renda_rmc_v2.gif"           = function() renderizar_gif_mapa_v2(dados, mapa_sf),
-    "animacao1_mapa_renda_rmc_v2_2021.png"      = function() quadro_2021_v2(dados, mapa_sf),
-    "animacao2_ranking_salario_municipios.gif"      = function() renderizar_gif_ranking(dados)
+    "figura04_matriz_correlacao_variaveis.png"                    = function() plotar_matriz_correlacao(dados),
+    "figura03_distribuicao_salario_por_municipio_e_ano.png"               = function() plotar_ridgeplot_salarios(dados),
+    "figura05_dispersao_escolaridade_dominancia_industrial.png"   = function() plotar_dispersoes_principais(dados),
+    "mapa_rmc_2021_quatro_variaveis_versao1.png"                 = function() plotar_mapas_estaticos(dados, mapa_sf),
+    "animacao_mapa_salario_real_2012_2021_versao1.gif"                  = function() renderizar_gif_mapa(dados, mapa_sf),
+    "legenda_lista_municipios_horizontal.png"                    = function() gravar_legenda(dados),
+    "legenda_lista_municipios_vertical.png"           = function() gravar_legenda_vertical(dados),
+    "figura01_mapa_rmc_2021_quatro_variaveis.png"          = function() plotar_mapas_v2(dados, mapa_sf),
+    "animacao_mapa_salario_real_2012_2021_com_lista.gif"           = function() renderizar_gif_mapa_v2(dados, mapa_sf),
+    "quadro_mapa_salario_real_2021_com_lista.png"      = function() quadro_2021_v2(dados, mapa_sf),
+    "animacao_ranking_salario_municipios_2012_2021.gif"      = function() renderizar_gif_ranking(dados)
   )
 
   placar <- purrr::imap(tarefas, \(funcao, nome) executar_figura(nome, funcao)) |>

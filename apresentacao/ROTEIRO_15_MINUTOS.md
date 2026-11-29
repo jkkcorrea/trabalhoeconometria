@@ -14,7 +14,7 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 1, título.** Salário médio real formal e estrutura produtiva dos municípios da RMC, 2012 a 2021. Nome, disciplina, data.
 
-**Slide 2, pergunta.** "Por que o salário médio formal varia tanto dentro de uma mesma região metropolitana?" O salário médio real foi de R$ 1.792,70 no menor registro e R$ 4.501,12 no maior, entre 2012 e 2021 (Figura 1).
+**Slide 2, pergunta.** "Por que o salário médio formal varia tanto dentro de uma mesma região metropolitana?" O salário médio real foi de R$ 1.792,70 no menor registro e R$ 4.501,12 no maior, entre 2012 e 2021 (Figura 2).
 
 **Slide 3, hipóteses.** Cinco hipóteses, uma por variável: escolaridade (H1, sinal positivo), participação industrial (H2, positivo), concentração setorial do emprego pelo Gini (H3, negativo), Selic real (H4, sem sinal definido), distância a Curitiba (H5, negativo).
 
@@ -32,17 +32,19 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 6, mapa.** Figura do salário médio real de 2021 nos 29 municípios, com Curitiba destacada.
 
+**Slide 7, o que o gráfico no tempo mostra.** Média dos 29 municípios: R$ 2.489 em 2012, pico de R$ 2.741 em 2017 e R$ 2.564 em 2021 (+3% em relação a 2012). A Selic real chega ao pico em 2016 e 2017 e fica negativa em 2020 e 2021. O corte de Chow em 2017 (p = 0,1463) não rejeita quebra. Figura 2 do artigo.
+
 *Passagem:* "A Pessoa 3 explica o modelo e os testes."
 
 ---
 
 ## Pessoa 3 — Metodologia e diagnósticos (6:00 a 9:00)
 
-**Slide 7, modelo.** Justificativas: o Gini sobre divisões setoriais é a fórmula discreta de Hoffmann (cap. 17) aplicada a divisões; sem binárias de município, porque a distância é constante no tempo e a Selic é igual em todos os municípios (Gujarati, cap. 9). ln(salário real) = β0 + β1 X2 + β2 X3 + β3 X4 + β4 X5 + β5 X6 + u. X2 é a proporção de vínculos com superior; X3 é a participação da indústria no VAB; X4 é o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5 é a Selic real; X6 é a distância a Curitiba, em km. Estimação por MQO empilhado, com erro de White HC1.
+**Slide 8, modelo.** Justificativas: o Gini sobre divisões setoriais é a fórmula discreta de Hoffmann (cap. 17) aplicada a divisões; sem binárias de município, porque a distância é constante no tempo e a Selic é igual em todos os municípios (Gujarati, cap. 9). ln(salário real) = β0 + β1 X2 + β2 X3 + β3 X4 + β4 X5 + β5 X6 + u. X2 é a proporção de vínculos com superior; X3 é a participação da indústria no VAB; X4 é o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5 é a Selic real; X6 é a distância a Curitiba, em km. Estimação por MQO empilhado, com erro de White HC1.
 
-**Slide 8, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,33 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
+**Slide 9, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,33 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
 
-**Slide 9, autocorrelação.** Verificação com erro de Newey-West: a distância muda de significância conforme a defasagem (p = 0,2645 pela função padrão do Newey-West; p = 0,028 com defasagem 1). Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
+**Slide 10, autocorrelação.** Verificação com erro de Newey-West: a distância muda de significância conforme a defasagem (p = 0,2645 pela função padrão do Newey-West; p = 0,028 com defasagem 1). Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
 
 *Fala sugerida:* "Os erros-padrão de White corrigem a heterocedasticidade. A autocorrelação e a forma funcional não são corrigidas e entram como limitações."
 
@@ -52,7 +54,7 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 ## Pessoa 4 — Resultados, robustez e previsão (9:00 a 12:00)
 
-**Slide 10, coeficientes.** Tabela com os cinco coeficientes do modelo principal, com erro de White:
+**Slide 11, coeficientes.** Tabela com os cinco coeficientes do modelo principal, com erro de White:
 - escolaridade: +0,0150, p < 0,0001 (cerca de +1,5% por ponto percentual);
 - indústria: +0,0055, p < 0,0001 (cerca de +0,55% por ponto percentual);
 - Gini: −0,6548, p = 0,0001;
@@ -61,9 +63,9 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 R² ajustado de 0,6433.
 
-**Slide 11, robustez.** Gini e porte: o log dos vínculos ativos reduz o RESET de 14,49 para 3,98 e torna o Gini e a distância não significativos. Diversificação e localização não resistem ao controle de porte.
+**Slide 12, robustez.** Gini e porte: o log dos vínculos ativos reduz o RESET de 14,49 para 3,98 e torna o Gini e a distância não significativos. Diversificação e localização não resistem ao controle de porte.
 
-**Slide 12, previsão de 2021.** Média prevista de R$ 2.621,97 para a Selic observada (−5,11%), e intervalo de 95% do ponto médio dos regressores de 2021 de R$ 2.502 a R$ 2.633 (matriz de White). Previsão dentro da amostra, sem validação fora dela.
+**Slide 13, previsão de 2021.** Média prevista de R$ 2.621,97 para a Selic observada (−5,11%), e intervalo de 95% do ponto médio dos regressores de 2021 de R$ 2.502 a R$ 2.633 (matriz de White). Previsão dentro da amostra, sem validação fora dela.
 
 *Passagem:* "A Pessoa 5 discute o que os resultados significam e o que ficou de fora."
 
@@ -71,15 +73,17 @@ R² ajustado de 0,6433.
 
 ## Pessoa 5 — Discussão, limitações e conclusão (12:00 a 15:00)
 
-**Slide 13, discussão.** Uma linha por hipótese: H1 concorda com o capital humano e com Moretti (2004), com a ressalva de composição; H2 concorda com Arbache e De Negri (2004), com a ressalva do VAB incluir a massa salarial; H3 e H5 deixam de ser significativas com o porte; H4 é compatível com o efeito composição de Solon, Barsky e Parker (1994).
+**Slide 14, discussão.** Uma linha por hipótese: H1 concorda com o capital humano e com Moretti (2004), com a ressalva de composição; H2 concorda com Arbache e De Negri (2004), com a ressalva do VAB incluir a massa salarial; H3 e H5 deixam de ser significativas com o porte; H4 é compatível com o efeito composição de Solon, Barsky e Parker (1994).
 
-**Slide 14, limitações.** Associação e não causalidade: simultaneidade (salário e escolaridade se determinam juntos), variável omitida (porte e ocupação), medição (Selic com um valor por ano; RAIS registra o vínculo no município do estabelecimento). Forma funcional rejeitada pelo RESET e autocorrelação positiva dentro dos municípios.
+**Slide 15, caso de Adrianópolis.** Participação da indústria no VAB de 7,1% (2014) para 45,5% (2015); vínculos da indústria extrativa de 66 (2012) a 260 (2015). A fábrica de cimento é hipótese plausível, não confirmada. Figura 5 do artigo.
 
-**Slide 15, contribuição.** Painel municipal reprodutível de 2012 a 2021 com quatro fontes oficiais; evidência de que, na RMC, o Gini setorial reflete principalmente o porte do município.
+**Slide 16, limitações.** Associação e não causalidade: simultaneidade (salário e escolaridade se determinam juntos), variável omitida (porte e ocupação), medição (Selic com um valor por ano; RAIS registra o vínculo no município do estabelecimento). Forma funcional rejeitada pelo RESET e autocorrelação positiva dentro dos municípios.
 
-**Slide 16, conclusão.** Escolaridade e indústria têm associações estáveis; diversificação e distância dependem do porte; Selic compatível com composição. Pesquisas futuras: microdados individuais da RAIS e outras regiões metropolitanas.
+**Slide 17, contribuição.** Painel municipal reprodutível de 2012 a 2021 com quatro fontes oficiais; evidência de que, na RMC, o Gini setorial reflete principalmente o porte do município.
 
-**Slide 17, referências.** Lista das referências principais, com as obras de Hasegawa (2026a a 2026e) no rodapé.
+**Slide 18, conclusão.** Escolaridade e indústria têm associações estáveis; diversificação e distância dependem do porte; Selic compatível com composição. Pesquisas futuras: microdados individuais da RAIS e outras regiões metropolitanas.
+
+**Slide 19, referências.** Lista das referências principais, com as obras de Hasegawa (2026a a 2026e) no rodapé.
 
 ---
 

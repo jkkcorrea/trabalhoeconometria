@@ -83,9 +83,9 @@ O artigo está em `artigo/ARTIGO_rascunho_v2.md`. Seções:
 - **Resumo e palavras-chave** (100 a 250 palavras, conforme a UFPR). Abstract em inglês incluído, **[revisar: tradução]**
 - **1 Introdução.** Problema, pergunta, objetivo e sinais esperados. **[revisar: motivação e contribuição, a cargo do pesquisador]**
 - **2 Referencial teórico.** Vazio por enquanto. **[a inserir pelo pesquisador: literatura sobre salário, estrutura produtiva e juros]**
-- **3 Metodologia.** Subseções: unidades e período; fontes e variáveis (TABELA 1); estatísticas descritivas (TABELA 2, FIGURAS 1 a 4, a 4 sobre Adrianópolis); construção do Gini (3.4) e procedimento de tratamento dos dados (3.5).
+- **3 Metodologia.** Subseções: unidades e período; fontes e variáveis (TABELA 1); estatísticas descritivas (TABELA 2, FIGURAS 2 a 4, a 4 sobre Adrianópolis); construção do Gini (3.4) e procedimento de tratamento dos dados (3.5).
 - **4 Modelo e métodos.** Equação (1), testes e diagnósticos, previsão. Os testes têm objetivo declarado.
-- **5 Resultados.** Coeficientes (TABELA 3), hipóteses, diagnósticos (TABELA 4, FIGURA 5), robustez, previsão de 2021 (TABELA 5).
+- **5 Resultados.** Coeficientes (TABELA 3), hipóteses, diagnósticos (TABELA 4, FIGURA 6), robustez, previsão de 2021 (TABELA 5).
 - **6 Discussão.** **[revisar: discussão do pesquisador]**
 - **7 Conclusão.** **[revisar: a cargo do pesquisador]**
 - **Referências.** Algumas marcadas para conferência.

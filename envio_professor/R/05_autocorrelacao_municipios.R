@@ -19,7 +19,7 @@
 # Lê:    ./dados_processados/dados_painel_rmc.rds
 # Grava: ./resultados_econometricos/autocorrelacao_por_municipio.csv
 #        ./resultados_econometricos/autocorrelacao_resumo.csv
-#        ./figuras_graficos/diag3_residuos_defasados.png
+#        ./figuras_graficos/diagnostico_residuos_contra_residuo_defasado_municipio.png
 # =============================================================================
 
 if (!dir.exists("R") || !dir.exists("dados_processados")) {
@@ -130,7 +130,7 @@ g <- ggplot2::ggplot(pares, ggplot2::aes(residuo_defasado, residuo)) +
                 subtitle = "Pares do mesmo município, 2013 a 2021; inclinação positiva sugere autocorrelação positiva",
                 x = "Resíduo no ano anterior", y = "Resíduo no ano") +
   ggplot2::theme_bw(base_size = 11)
-ggplot2::ggsave(file.path(DIR_FIGURAS, "diag3_residuos_defasados.png"), g, width = 7, height = 5, dpi = 200, bg = "white")
+ggplot2::ggsave(file.path(DIR_FIGURAS, "diagnostico_residuos_contra_residuo_defasado_municipio.png"), g, width = 7, height = 5, dpi = 200, bg = "white")
 
 # -----------------------------------------------------------------------------
 # 3. Heterogeneidade entre municípios (o modelo empilhado não tem termo de município)

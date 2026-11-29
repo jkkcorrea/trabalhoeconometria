@@ -1,8 +1,8 @@
 # Versões alternativas dos mapas (não substituem as figuras do envio).
 # Gera, em figuras_rascunho/:
-#   mapa1_painel_espacial_rmc_v2.png   : 2x2 com escala e seta do norte em cada painel
-#   animacao1_mapa_renda_rmc_v2.gif    : mapa animado com legenda de cor e lista de municípios na lateral
-#   animacao1_mapa_renda_rmc_v2_2021.png: quadro de 2021 da animação, para conferência
+#   figura01_mapa_rmc_2021_quatro_variaveis.png   : 2x2 com escala e seta do norte em cada painel
+#   animacao_mapa_salario_real_2012_2021_com_lista.gif    : mapa animado com legenda de cor e lista de municípios na lateral
+#   quadro_mapa_salario_real_2021_com_lista.png: quadro de 2021 da animação, para conferência
 # Uso (na raiz do projeto): Rscript _Trilha/ferramentas/mapas_versao2.R
 # Reaproveita as funções de R/03 sem executar as figuras originais (última linha omitida).
 
@@ -41,7 +41,7 @@ mapa_individual_v2 <- function(mapa_ano, contorno_curitiba, pontos, variavel, ti
 }
 
 plotar_mapas_v2 <- function(dados, mapa_sf) {
-  arquivo <- file.path(DIR_RASCUNHO, "mapa1_painel_espacial_rmc_v2.png")
+  arquivo <- file.path(DIR_RASCUNHO, "figura01_mapa_rmc_2021_quatro_variaveis.png")
   ultimo_ano <- max(dados$ano)
   mapa_ano <- juntar_malha(dados |> filter(ano == ultimo_ano), mapa_sf)
   contorno_curitiba <- mapa_ano |> filter(id_municipio == COD_CURITIBA)
@@ -132,7 +132,7 @@ quadro_animacao_v2 <- function(dados, mapa_sf, animado = TRUE) {
 }
 
 renderizar_gif_mapa_v2 <- function(dados, mapa_sf) {
-  arquivo <- file.path(DIR_RASCUNHO, "animacao1_mapa_renda_rmc_v2.gif")
+  arquivo <- file.path(DIR_RASCUNHO, "animacao_mapa_salario_real_2012_2021_com_lista.gif")
   grafico <- quadro_animacao_v2(dados, mapa_sf, animado = TRUE)
   dir_quadros <- tempfile("quadros_mapa_v2_")
   dir.create(dir_quadros)
@@ -149,7 +149,7 @@ renderizar_gif_mapa_v2 <- function(dados, mapa_sf) {
 
 # Quadro de 2021 da animação, para conferência visual.
 quadro_2021_v2 <- function(dados, mapa_sf) {
-  arquivo <- file.path(DIR_RASCUNHO, "animacao1_mapa_renda_rmc_v2_2021.png")
+  arquivo <- file.path(DIR_RASCUNHO, "quadro_mapa_salario_real_2021_com_lista.png")
   g <- quadro_animacao_v2(dados |> filter(ano == 2021), mapa_sf, animado = FALSE)
   ggsave(arquivo, g, width = ANIM2_LARGURA / 110, height = ANIM2_ALTURA / 110, dpi = 110, bg = "white")
   arquivo

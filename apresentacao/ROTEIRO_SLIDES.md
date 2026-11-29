@@ -29,26 +29,26 @@ Tabela com cinco blocos (escolaridade, estrutura industrial, diversificação se
 - X4 = Gini da distribuição dos vínculos entre 87 divisões da CNAE, zeros incluídos.
 - Fórmula da aula e de Hoffmann (2006, cap. 17): G = (2/n) Σ i·x_i − (n+1)/n.
 - Vai de 0,73 a 0,97; quanto mais divisões com emprego, menor o Gini (correlação −0,95).
-- Figura: `fig1_matriz_correlacao.png`.
+- Figura: `figura04_matriz_correlacao_variaveis.png`.
 
 ## Slide 8: matriz de correlação (figura em tela cheia)
 - Só a figura, com uma frase de legenda. Falar do que a figura mostra, sem repetir o slide anterior.
 
 ## Slide 9: descrição dos dados
 - Salário médio: R$ 2.651 (média). Escolaridade: 15,3%. Industrialização: 25,7%. Selic real: 2,3% a.a. Distância média: 46 km.
-- Figura: `fig2_ridgeplot_salario_anos.png` (distribuição do salário por ano).
+- Figura: `figura03_distribuicao_salario_por_municipio_e_ano.png` (distribuição do salário por ano).
 
 ## Slide 10: distribuição do salário por ano (figura em tela cheia)
 - Só a figura, com uma frase de legenda. Falar do que a figura mostra, sem repetir o slide anterior.
 
 ## Slide 11: renda no mapa, ano a ano (animação)
-Animação de 15 segundos (figura `animacao1_mapa_renda_rmc.gif`): salário médio real por município, 2012 a 2021, com a mesma escala de cor em todos os anos e Curitiba com contorno preto. Em PowerPoint ou PDF o GIF perde o movimento; usar o mapa estático `mapa1_painel_espacial_rmc.png`.
+Animação de 15 segundos (figura `animacao_mapa_salario_real_2012_2021_versao1.gif`): salário médio real por município, 2012 a 2021, com a mesma escala de cor em todos os anos e Curitiba com contorno preto. Em PowerPoint ou PDF o GIF perde o movimento; usar o mapa estático `mapa_rmc_2021_quatro_variaveis_versao1.png`.
 
 ## Slide 12: animação do mapa (figura em tela cheia)
 - Só a figura, com uma frase de legenda. Falar do que a figura mostra, sem repetir o slide anterior.
 
 ## Slide 13: ranking dos salários por município (animação)
-Animação de 15 segundos (figura `animacao2_ranking_salario_municipios.gif`): municípios ordenados do maior ao menor salário em cada ano. Cada ano fica parado cerca de um segundo e a troca de posições dura cerca de meio segundo, sem sobreposição de rótulos; se necessário, congelar um ano em PNG. As barras são cinza, no padrão sem azul dos slides.
+Animação de 15 segundos (figura `animacao_ranking_salario_municipios_2012_2021.gif`): municípios ordenados do maior ao menor salário em cada ano. Cada ano fica parado cerca de um segundo e a troca de posições dura cerca de meio segundo, sem sobreposição de rótulos; se necessário, congelar um ano em PNG. As barras são cinza, no padrão sem azul dos slides.
 
 ## Slide 14: animação do ranking (figura em tela cheia)
 - Só a figura, com uma frase de legenda. Falar do que a figura mostra, sem repetir o slide anterior.
@@ -56,7 +56,7 @@ Animação de 15 segundos (figura `animacao2_ranking_salario_municipios.gif`): m
 ## Slide 15: o que o gráfico no tempo mostra
 - Médias dos 29 municípios: salário pico em 2017; Selic pico em 2016 e 2017, depois queda; escolaridade desacelera após 2017.
 - Justifica o corte de Chow em 2017.
-- Figura: `diag6_variaveis_no_tempo.png`.
+- Figura: `figura02_medias_anuais_variaveis_2012_2021.png`.
 
 ## Slide 16: gráfico no tempo (figura em tela cheia)
 - Só a figura, com uma frase de legenda. Falar do que a figura mostra, sem repetir o slide anterior.
@@ -99,7 +99,7 @@ R² ajustado = 0,643.
 - Breusch-Pagan (p = 0,036) e White (p < 0,0001) rejeitam a homocedasticidade: inferência com erros de White.
 - Shapiro-Wilk rejeita normalidade (W = 0,8618): figura Q-Q, limitação declarada.
 - RESET rejeita forma linear (p < 0,0001); com o porte do município o F cai de 14,5 para 4,0, sem eliminar a rejeição.
-- Figura: `diag5_normalidade_qq.png`.
+- Figura: `figura06_qq_residuos_modelo_principal.png`.
 
 ## Slide 22: autocorrelação e quebra estrutural
 - Breusch-Godfrey (n − p observações): rejeita em 5 de 29 municípios (3 com o primeiro defasado preenchido por zero); no Durbin-Watson, 14 em autocorrelação positiva e 15 inconclusivos, porque dU > 2 e a zona de não rejeição é vazia.
@@ -114,7 +114,7 @@ R² ajustado = 0,643.
 ## Slide 24: caso de Adrianópolis
 - Participação industrial: 7,1% (2014) para 45,5% (2015), com dado oficial do IBGE.
 - Fábrica de cimento inaugurada no município em dezembro de 2015: hipótese plausível, não confirmada (o emprego formal da indústria extrativa sobe de 66 vínculos (2012) para 260 (2015) e cai para 64 (2017), quando a divisão 23 (minerais não metálicos) salta de 14 para 186: compatível com a hipótese, sem confirmá-la).
-- Figura sugerida: `fig3_dispersao_capital_humano_industria.png` (destaque de Adrianópolis, se a figura marcar o município).
+- Figura sugerida: `figura05_dispersao_escolaridade_dominancia_industrial.png` (destaque de Adrianópolis, se a figura marcar o município).
 - [revisar: decidir se o caso entra na apresentação ou só no texto.]
 
 ## Slide 25: dispersão capital humano e indústria (figura em tela cheia)

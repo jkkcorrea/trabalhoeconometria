@@ -17,7 +17,7 @@
 #        chow_quebra_periodo.csv, medida_gini_checagem.csv, robustez_x4_definicao_gini.csv, robustez_porte_e_negativos.csv, reespecificacao_forma_funcional.csv,
 #        projecao_selic_m2.csv, previsao_media_2021.csv,
 #        previsao_ponto_medio_2021.csv, efeito_selic_m2.csv
-#        ./figuras_graficos/diag6_variaveis_no_tempo.png
+#        ./figuras_graficos/figura02_medias_anuais_variaveis_2012_2021.png
 # =============================================================================
 
 if (!dir.exists("R") || !dir.exists("dados_processados")) {
@@ -75,7 +75,7 @@ g_tempo <- ggplot2::ggplot(longo, ggplot2::aes(ano, valor)) +
                 subtitle = paste0("Linha tracejada: corte do teste de Chow (", ANO_CORTE, ")"),
                 x = "Ano", y = NULL) +
   ggplot2::theme_bw(base_size = 10)
-ggplot2::ggsave(file.path(DIR_FIGURAS, "diag6_variaveis_no_tempo.png"), g_tempo,
+ggplot2::ggsave(file.path(DIR_FIGURAS, "figura02_medias_anuais_variaveis_2012_2021.png"), g_tempo,
                 width = 8, height = 7, dpi = 200, bg = "white")
 
 # -----------------------------------------------------------------------------

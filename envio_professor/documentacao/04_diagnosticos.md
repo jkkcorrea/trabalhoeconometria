@@ -55,7 +55,7 @@ A autocorrelação é declarada como limitação. Não há correção de painel 
 | 2012-2017 x 2018-2021 | indicado pelo gráfico | 1,60 | 6; 278 | 0,1463 | não rejeita H0 |
 | 2012-2016 x 2017-2021 | comparação | 1,79 | 6; 278 | 0,1018 | não rejeita H0 |
 
-O corte de 2017 foi escolhido a partir do gráfico das variáveis médias no tempo (figuras_graficos/diag6_variaveis_no_tempo.png). O corte de 2016 aparece para comparação; em nenhum dos dois há quebra a 5%.
+O corte de 2017 foi escolhido a partir do gráfico das variáveis médias no tempo (figuras_graficos/figura02_medias_anuais_variaveis_2012_2021.png). O corte de 2016 aparece para comparação; em nenhum dos dois há quebra a 5%.
 
 LM para tendência linear do ano: estatística 0,38, gl 1, p-valor 0,5393 (não rejeita H0).
 
@@ -65,7 +65,7 @@ F = 14,49 (gl 2; 282), p-valor < 0,0001: rejeita a forma funcional linear. Decla
 
 ## Normalidade dos resíduos
 
-Shapiro-Wilk W = 0,8618, p-valor < 0,0001: rejeita a normalidade. O gráfico Q-Q (figuras_graficos/diag5_normalidade_qq.png) mostra desvio nas duas caudas. A aproximação de amostras grandes também exige observações independentes, o que não vale aqui: a maior parte da soma de quadrados dos resíduos está entre municípios. A limitação é declarada.
+Shapiro-Wilk W = 0,8618, p-valor < 0,0001: rejeita a normalidade. O gráfico Q-Q (figuras_graficos/figura06_qq_residuos_modelo_principal.png) mostra desvio nas duas caudas. A aproximação de amostras grandes também exige observações independentes, o que não vale aqui: a maior parte da soma de quadrados dos resíduos está entre municípios. A limitação é declarada.
 
 ## Heterocedasticidade
 
@@ -113,7 +113,7 @@ Com os resíduos do modelo empilhado, o Durbin-Watson mediano é 0,2504 e 14 mun
 
 ## Exame dos resíduos
 
-As figuras figuras_graficos/diag1_residuos_vs_ajustados.png, diag2_residuos_por_municipio.png e diag7_residuos_vs_regressores.png mostram os resíduos contra os valores ajustados, por município e contra cada regressor. Os dez maiores resíduos em módulo:
+As figuras figuras_graficos/diagnostico_residuos_contra_valores_ajustados.png, diagnostico_residuos_por_municipio.png e figura07_residuos_contra_cada_regressora.png mostram os resíduos contra os valores ajustados, por município e contra cada regressor. Os dez maiores resíduos em módulo:
 
 | Município | Ano | Resíduo | Resíduo / erro-padrão |
 |---|---|---|---|
