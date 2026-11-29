@@ -32,6 +32,8 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 6, mapa.** Figura do salário médio real de 2021 nos 29 municípios, com Curitiba destacada.
 
+**Slide 6b, legenda.** Legenda dos números dos municípios, em slide próprio, separada do mapa.
+
 **Slide 7, o que o gráfico no tempo mostra.** Média dos 29 municípios: R$ 2.489 em 2012, pico de R$ 2.741 em 2017 e R$ 2.564 em 2021 (+3% em relação a 2012). A Selic real chega ao pico em 2016 e 2017 e fica negativa em 2020 e 2021. O corte de Chow em 2017 (p = 0,1463) não rejeita quebra. Figura 2 do artigo.
 
 *Passagem:* "A Guilherme explica o modelo e os testes."
@@ -44,7 +46,7 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 9, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,3265 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
 
-**Slide 10, autocorrelação.** Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 4. Autocorrelação declarada como limitação.
+**Slide 10, autocorrelação.** Durbin-Watson por município: mediana 0,2504, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 4. Autocorrelação declarada como limitação.
 
 *Fala sugerida:* "Os erros-padrão de White corrigem a heterocedasticidade. A autocorrelação e a forma funcional não são corrigidas e entram como limitações."
 
@@ -103,9 +105,9 @@ R² ajustado de 0,6433.
 | Goldfeld-Quandt, X3 (25%) | F = 1,6365, p = 0,0067 | `resultados_econometricos/testes_heterocedasticidade_complementares.csv` |
 | Shapiro-Wilk | W = 0,8618 | `resultados_econometricos/normalidade_residuos.csv` |
 | RESET | F = 14,4857, p < 0,0001 | `resultados_econometricos/especificacao_reset.csv` |
-| Durbin-Watson, mediana | 0,25; positiva em 14 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
+| Durbin-Watson, mediana | 0,2504; positiva em 14 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Breusch-Godfrey (zero), municípios | 3 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Previsão 2021 (média) | R$ 2.621,97 | `resultados_econometricos/projecao_selic_m2.csv` (coluna salario_previsto_corrigido, média das 29 linhas) |
 | IC do ponto médio 2021 (White) | R$ 2.502 a R$ 2.633 | `resultados_econometricos/previsao_ponto_medio_2021.csv` |
 
-**Pendências deste roteiro:** nenhuma sobre números. Os slides foram montados a partir deste roteiro (ver `apresentacao/deck_fonte/project/deck.json`, com 17 slides na mesma ordem).
+**Pendências deste roteiro:** nenhuma sobre números. Os slides foram montados a partir deste roteiro (ver `apresentacao/deck_fonte/project/deck.json`, com 20 slides na mesma ordem: o slide 6 do mapa tem o complemento 6b, da legenda, e os demais números seguem a numeração do roteiro, de 1 a 19, com o 6b entre eles).
