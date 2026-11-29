@@ -26,6 +26,7 @@ norm <- res("normalidade_residuos.csv")
 vif <- res("vif_tolerancia.csv")
 anova <- res("anova_f_modelo.csv")
 reset <- res("especificacao_reset.csv")
+lm_t <- res("especificacao_lm_tendencia.csv")
 chow <- res("chow_quebra_periodo.csv")
 gini_chk <- res("medida_gini_checagem.csv")
 rob <- res("robustez_x4_definicao_gini.csv")
@@ -68,6 +69,8 @@ tab_hipo <- rbind(
              Estatística = f4(norm$estatistica), `p-valor` = fp(norm$p_valor), Decisão = ifelse(norm$p_valor < 0.05, "rejeita H0", "não rejeita H0"), check.names = FALSE),
   data.frame(Teste = reset$teste, H0 = reset$hipotese_nula, Ha = reset$hipotese_alternativa,
              Estatística = f2(reset$estatistica_f), `p-valor` = fp(reset$p_valor), Decisão = reset$decisao_5pct, check.names = FALSE),
+  data.frame(Teste = lm_t$teste, H0 = lm_t$hipotese_nula, Ha = lm_t$hipotese_alternativa,
+             Estatística = f2(lm_t$estatistica), `p-valor` = fp(lm_t$p_valor), Decisão = lm_t$decisao_5pct, check.names = FALSE),
   data.frame(Teste = chow$teste, H0 = chow$hipotese_nula, Ha = chow$hipotese_alternativa,
              Estatística = f2(chow$estatistica_f), `p-valor` = fp(chow$p_valor), Decisão = chow$decisao_5pct, check.names = FALSE)
 )
@@ -197,6 +200,7 @@ gravar("02_especificacao_e_metodos.md", c(
   "| Teste geral de White | heterocedasticidade | cap. 11 e aula de heterocedasticidade |",
   "| Shapiro-Wilk e gráfico Q-Q | normalidade dos resíduos | orientação do professor |",
   "| RESET de Ramsey | forma funcional | cap. 13, pp. 549 a 552 |",
+  "| Teste LM para tendência linear | variável omitida (ano) | cap. 13 |",
   "| Teste de Chow | quebra estrutural | cap. 8, pp. 303 a 309 |",
   "| Durbin-Watson (tabela D.5A) | autocorrelação, série de cada município | cap. 12, pp. 495 a 499; Apêndice D, p. 995 |",
   "| Breusch-Godfrey (ordem 1) | autocorrelação, série de cada município | cap. 12, p. 501 do PDF |",
@@ -238,6 +242,8 @@ gravar("04_diagnosticos.md", c(
   "A autocorrelação é declarada como limitação. Não há correção de painel no modelo principal.", "",
   "## Quebra estrutural (Chow)", "", md(tab_chow), "",
   "O corte de 2017 foi escolhido a partir do gráfico das variáveis médias no tempo (figuras_graficos/diag6_variaveis_no_tempo.png). O corte de 2016 aparece para comparação; em nenhum dos dois há quebra a 5%.", "",
+  sprintf("LM para tendência linear do ano: estatística %s, gl %s, p-valor %s (%s).",
+          f2(lm_t$estatistica[1]), lm_t$gl[1], fp(lm_t$p_valor[1]), lm_t$decisao_5pct[1]), "",
   "## Forma funcional (RESET)", "",
   sprintf("F = %s (gl %s), p-valor %s: rejeita a forma funcional linear. Declarado como limitação do modelo.", f2(reset$estatistica_f[1]), reset$gl[1], fp(reset$p_valor[1])), "",
   "## Normalidade dos resíduos", "",
@@ -271,7 +277,7 @@ gravar("05_limitacoes.md", c(
   "- A forma funcional linear é rejeitada pelo RESET; os coeficientes devem ser lidos com essa ressalva.",
   "- A normalidade dos resíduos é rejeitada pelo Shapiro-Wilk. A aproximação de amostras grandes exige observações independentes, o que não vale aqui (a maior parte da variação dos resíduos está entre municípios), e a inferência com erro de White não trata essa dependência.",
   "- O porte do município é uma variável omitida relevante: o Gini setorial tem correlação de -0,88 com o logaritmo dos vínculos ativos e, com esse controle, perde a significância e muda de sinal (robustez_porte_e_negativos.csv). Salário e escolaridade podem se determinar juntos, e o VAB da indústria contém a massa salarial; os resultados são associações.",
-  "- O Breusch-Godfrey é aplicado à série de resíduos de cada município (constante e resíduo defasado), versão reduzida, porque a série tem dez anos; principal em 3 municípios com o primeiro resíduo defasado preenchido com zero (teste principal); com n − p observações, como em Gujarati, rejeita em 5. O resultado é sensível a esse tratamento com apenas dez observações.",
+  "- O Breusch-Godfrey é aplicado à série de resíduos de cada município (constante e resíduo defasado), versão reduzida, porque a série tem dez anos; rejeita em 3 municípios com o primeiro resíduo defasado preenchido com zero (teste principal); com n − p observações, como em Gujarati, rejeita em 5. O resultado é sensível a esse tratamento com apenas dez observações.",
   "- Autocorrelação dentro dos municípios: o Durbin-Watson e o Breusch-Godfrey indicam autocorrelação em parte dos municípios. Não há correção no modelo principal; a limitação é declarada.",
   "- O Gini (X4) usa as 87 divisões da CNAE como unidades, com zeros incluídos. A aula e Hoffmann aplicam a medida a indivíduos; a adaptação é nossa. O índice depende do número de divisões com vínculo (correlação de −0,95).",
   "- A Selic (X5) tem 10 valores distintos, um por ano. Seu coeficiente trata 290 observações como independentes e tende a superestimar a precisão.",

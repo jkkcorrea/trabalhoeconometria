@@ -111,4 +111,4 @@ Ao entregar um script, a resposta abre com um parágrafo técnico sobre as rotin
 
 - Os materiais de 2026 do professor (`Trabalhos Referencias/`: testes de normalidade, heterocedasticidade e autocorrelação, orientações e roteiro do trabalho final) são fonte oficial da disciplina, citados como HASEGAWA, 2026a a 2026e. A lista completa está em `fontes/OFICIAL_FONTES_DA_DISCIPLINA.md`, seção 5.
 - Métodos vindos desses materiais: Goldfeld-Quandt com fração central de 0,25 omitida; Breusch-Godfrey com preenchimento zero do primeiro resíduo defasado (padrão do `lmtest`), com a versão n − p como sensibilidade; Shapiro-Wilk com gráfico Q-Q.
-- O LM para tendência linear está fora do escopo do relatório até confirmação na aula.
+- O LM de acréscimo da tendência linear do ano é o teste LM para acréscimo de variáveis do slide `especificao_diagnostico` (cap. 13), usado no relatório (D-2026-11-29-11).

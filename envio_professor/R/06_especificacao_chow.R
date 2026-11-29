@@ -6,14 +6,14 @@
 #
 # Conteúdo:
 #   - gráfico das variáveis no tempo (escolha do corte do teste de Chow, orientação do professor);
-#   - RESET de Ramsey (Gujarati, cap. 13);
+#   - RESET de Ramsey (Gujarati, cap. 13) e LM para tendência linear do ano;
 #   - teste de Chow com o corte indicado pelo gráfico (2017) e com o corte anterior (2016), para comparação;
 #   - robustez da X4: Gini com 87 divisões e Gini só com as divisões com vínculo;
 #   - projeção para 2021 com a Selic observada e ±1 p.p. (previsão matricial), com a correção
 #     do viés da retransformação exp(ln) pelo fator exp(s²/2) (orientação do professor de explicar a correção).
 #
 # Lê:    ./dados_processados/dados_painel_rmc.rds; ./dados_brutos/rais.rds (checagem do Gini)
-# Grava: ./resultados_econometricos/especificacao_reset.csv,
+# Grava: ./resultados_econometricos/especificacao_reset.csv, especificacao_lm_tendencia.csv,
 #        chow_quebra_periodo.csv, medida_gini_checagem.csv, robustez_x4_definicao_gini.csv, robustez_porte_e_negativos.csv, reespecificacao_forma_funcional.csv,
 #        projecao_selic_m2.csv, previsao_media_2021.csv, efeito_selic_m2.csv
 #        ./figuras_graficos/diag6_variaveis_no_tempo.png
@@ -78,7 +78,7 @@ ggplot2::ggsave(file.path(DIR_FIGURAS, "diag6_variaveis_no_tempo.png"), g_tempo,
                 width = 8, height = 7, dpi = 200, bg = "white")
 
 # -----------------------------------------------------------------------------
-# 2. RESET de Ramsey (forma funcional)
+# 2. RESET de Ramsey (forma funcional) e LM para tendência linear do ano
 # -----------------------------------------------------------------------------
 reset <- lmtest::resettest(modelo2, power = 2:3, type = "fitted")
 tabela_reset <- tibble::tibble(
@@ -89,6 +89,19 @@ tabela_reset <- tibble::tibble(
   p_valor = reset$p.value, decisao_5pct = ifelse(reset$p.value < ALFA, "rejeita H0", "não rejeita H0")
 )
 readr::write_csv(tabela_reset, file.path(DIR_RESULTADOS, "especificacao_reset.csv"))
+
+aux <- stats::lm(stats::residuals(modelo2) ~ prop_superior + dom_industrial + gini_setorial +
+                   selic_real + dist_curitiba_km + ano, data = painel)
+lm_stat <- nrow(painel) * summary(aux)$r.squared
+p_lm <- stats::pchisq(lm_stat, df = 1, lower.tail = FALSE)
+tabela_lm <- tibble::tibble(
+  modelo = "Modelo 2 (principal)", teste = "LM para acréscimo de tendência linear (ano)",
+  hipotese_nula = "H0: coeficiente de ano = 0 (LM = n R^2 ~ qui-quadrado com 1 gl)",
+  hipotese_alternativa = "Ha: coeficiente de ano diferente de zero (tendência omitida)",
+  estatistica = lm_stat, gl = 1L, p_valor = p_lm,
+  decisao_5pct = ifelse(p_lm < ALFA, "rejeita H0", "não rejeita H0")
+)
+readr::write_csv(tabela_lm, file.path(DIR_RESULTADOS, "especificacao_lm_tendencia.csv"))
 
 # -----------------------------------------------------------------------------
 # 3. Teste de Chow: F = [(SQR_R - (SQR1 + SQR2)) / k] / [(SQR1 + SQR2) / (n1 + n2 - 2k)]
@@ -260,6 +273,25 @@ previsao_media <- purrr::pmap_dfr(cenarios, function(cenario, selic) {
 })
 readr::write_csv(previsao_media, file.path(DIR_RESULTADOS, "previsao_media_2021.csv"))
 
+# IC de 95% da média das 29 previsões municipais: método delta com a matriz de White; a correção
+# exp(s2/2) entra como constante. Não é o intervalo do ponto médio, que está em outro objeto.
+ic_media <- purrr::map_dfr(seq_len(nrow(cenarios)), function(k) {
+  nd <- base_ref
+  nd$selic_real <- cenarios$selic[k]
+  x0 <- stats::model.matrix(stats::delete.response(stats::terms(modelo2)), data = nd)
+  xb <- as.vector(x0 %*% stats::coef(modelo2))
+  media <- mean(exp(xb)) * fator_viés
+  g <- fator_viés * colMeans(as.vector(exp(xb)) * x0)
+  ep <- sqrt(as.numeric(t(g) %*% V_white %*% g))
+  tibble::tibble(
+    cenario = cenarios$cenario[k], selic = cenarios$selic[k],
+    media_prevista_corrigida = media, erro_padrao_delta_white = ep,
+    ic95_inf = media - t_previsao * ep, ic95_sup = media + t_previsao * ep,
+    metodo = "média das 29 previsões; delta com matriz de White HC1; correção exp(s2/2) constante"
+  )
+})
+readr::write_csv(ic_media, file.path(DIR_RESULTADOS, "previsao_media_ic_2021.csv"))
+
 # Efeito da Selic: coeficiente com erro de White (HC1), gl = n - k; efeito percentual = exp(b) - 1.
 ct_w <- lmtest::coeftest(modelo2, vcov. = sandwich::vcovHC(modelo2, type = "HC1"))
 b_s <- ct_w["selic_real", 1]; ep_s <- ct_w["selic_real", 2]
@@ -274,6 +306,6 @@ efeito <- tibble::tibble(
 )
 readr::write_csv(efeito, file.path(DIR_RESULTADOS, "efeito_selic_m2.csv"))
 
-message("Etapa 6 concluída: gráfico no tempo, RESET, Chow (", ANO_CORTE, " e ", ANO_CORTE - 1L,
+message("Etapa 6 concluída: gráfico no tempo, RESET, LM, Chow (", ANO_CORTE, " e ", ANO_CORTE - 1L,
         "), robustez da X4, projeção de 2021 e efeito da Selic gravados.")
 print(tabela_chow[, c("corte", "estatistica_f", "gl", "p_valor", "decisao_5pct")], row.names = FALSE)

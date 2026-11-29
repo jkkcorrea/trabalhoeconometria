@@ -10,6 +10,7 @@ Critério: rejeita-se H0 quando o p-valor é menor que 0,05.
 | Goldfeld-Quandt (gqtest, ordenado por dist_curitiba_km, fração central 0,25) | H0: sigma_1^2 = sigma_2^2 (variância constante entre os dois segmentos) | Ha: sigma_2^2 > sigma_1^2 (variância maior no segmento de maior distância) | 1,16 | 0,2275 | não rejeita H0 |
 | Shapiro-Wilk (normalidade dos resíduos) | H0: os resíduos têm distribuição normal | Ha: os resíduos não têm distribuição normal | 0,8618 | < 0,0001 | rejeita H0 |
 | RESET de Ramsey (potências 2 e 3 dos ajustados) | H0: forma funcional correta (coeficientes de y^2 e y^3 iguais a zero) | Ha: forma funcional incorreta (algum coeficiente diferente de zero) | 14,49 | < 0,0001 | rejeita H0 |
+| LM para acréscimo de tendência linear (ano) | H0: coeficiente de ano = 0 (LM = n R^2 ~ qui-quadrado com 1 gl) | Ha: coeficiente de ano diferente de zero (tendência omitida) | 0,38 | 0,5393 | não rejeita H0 |
 | Chow, corte indicado pelo gráfico | H0: beta(primeiro período) = beta(segundo período) (sem quebra estrutural) | Ha: ao menos um coeficiente diferente entre os dois períodos (quebra estrutural) | 1,60 | 0,1463 | não rejeita H0 |
 | Chow, corte anterior (comparação) | H0: beta(primeiro período) = beta(segundo período) (sem quebra estrutural) | Ha: ao menos um coeficiente diferente entre os dois períodos (quebra estrutural) | 1,79 | 0,1018 | não rejeita H0 |
 
@@ -43,6 +44,8 @@ A autocorrelação é declarada como limitação. Não há correção de painel 
 | 2012-2016 x 2017-2021 | comparação | 1,79 | 6; 278 | 0,1018 | não rejeita H0 |
 
 O corte de 2017 foi escolhido a partir do gráfico das variáveis médias no tempo (figuras_graficos/diag6_variaveis_no_tempo.png). O corte de 2016 aparece para comparação; em nenhum dos dois há quebra a 5%.
+
+LM para tendência linear do ano: estatística 0,38, gl 1, p-valor 0,5393 (não rejeita H0).
 
 ## Forma funcional (RESET)
 

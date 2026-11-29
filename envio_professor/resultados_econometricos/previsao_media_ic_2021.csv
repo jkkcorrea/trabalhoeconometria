@@ -1,0 +1,4 @@
+cenario,selic,media_prevista_corrigida,erro_padrao_delta_white,ic95_inf,ic95_sup,metodo
+Selic de 2021,-5.111133215814978,2621.9724003334522,33.8128982468907,2555.416709088942,2688.5280915779626,média das 29 previsões; delta com matriz de White HC1; correção exp(s2/2) constante
+Selic de 2021 + 1 p.p.,-4.111133215814978,2639.1824318310405,30.328768417733713,2579.4847350557407,2698.8801286063403,média das 29 previsões; delta com matriz de White HC1; correção exp(s2/2) constante
+Selic de 2021 - 1 p.p.,-6.111133215814978,2604.874594948231,37.472954259285245,2531.1146245520226,2678.634565344439,média das 29 previsões; delta com matriz de White HC1; correção exp(s2/2) constante

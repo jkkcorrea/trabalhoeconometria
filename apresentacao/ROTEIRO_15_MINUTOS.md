@@ -100,6 +100,6 @@ R² ajustado de 0,6433.
 | Durbin-Watson, mediana | 0,25; positiva em 14 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Breusch-Godfrey (zero), municípios | 3 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Previsão 2021 (média) | R$ 2.621,97 | `resultados_econometricos/previsao_media_2021.csv` e `projecao_selic_m2.csv` |
-| IC da média 2021 | R$ 2.555,42 a R$ 2.688,53 | cálculo delta com a matriz de White (`resultados_econometricos/projecao_selic_m2.csv` não traz o IC da média; ver D-2026-11-29-01) |
+| IC da média 2021 | R$ 2.555,42 a R$ 2.688,53 | `resultados_econometricos/previsao_media_ic_2021.csv` (método delta com a matriz de White) |
 
-**Pendências deste roteiro:** a tabela de conferência usa um IC da média que ainda não está em nenhum CSV do envio; antes da apresentação, ele deve entrar em um arquivo de resultados. Os slides de 1 a 17 ainda serão montados; o roteiro sai antes deles.
+**Pendências deste roteiro:** nenhuma sobre números. Os slides foram montados a partir deste roteiro (ver `apresentacao/deck_fonte/project/deck.json`, com 17 slides na mesma ordem).

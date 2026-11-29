@@ -33,6 +33,7 @@ Critério: rejeita-se H0 no coeficiente quando p < 0,05.
 | Teste geral de White | heterocedasticidade | cap. 11 e aula de heterocedasticidade |
 | Shapiro-Wilk e gráfico Q-Q | normalidade dos resíduos | orientação do professor |
 | RESET de Ramsey | forma funcional | cap. 13, pp. 549 a 552 |
+| Teste LM para tendência linear | variável omitida (ano) | cap. 13 |
 | Teste de Chow | quebra estrutural | cap. 8, pp. 303 a 309 |
 | Durbin-Watson (tabela D.5A) | autocorrelação, série de cada município | cap. 12, pp. 495 a 499; Apêndice D, p. 995 |
 | Breusch-Godfrey (ordem 1) | autocorrelação, série de cada município | cap. 12, p. 501 do PDF |

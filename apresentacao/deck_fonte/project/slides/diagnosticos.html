@@ -1,18 +1,13 @@
-<section id="diagnosticos" class="tom" data-transition="fade">
-<h2>Diagnósticos do modelo</h2>
-<div class="duas">
-<div>
-<ul>
-<li>Multicolinearidade: FIV máximo de 2,33, abaixo de 10</li>
-<li>Heterocedasticidade: Breusch-Pagan (p = 0,036) e White (p &lt; 0,0001) rejeitam; inferência com erros de White</li>
-<li>Normalidade: Shapiro-Wilk rejeita (W = 0,8618); Q-Q plot e limitação declarada</li>
-<li>Forma funcional: RESET rejeita (p &lt; 0,0001); com o porte do município o F cai de 14,5 para 4,0, sem eliminar a rejeição</li>
-</ul>
-</div>
-<div class="fig-direita">
-<img src="/_blob/d6eb6a27574a9ced4e84a507c485d3c0" alt="Gráfico Q-Q dos resíduos" style="width:798px; height:570px; object-fit:contain;">
-<p class="legenda">Q-Q dos resíduos do modelo principal</p>
-</div>
-</div>
-<aside>Os testes têm objetivo declarado: o FIV verifica colinearidade, o Breusch-Pagan verifica variância constante, o Shapiro-Wilk verifica normalidade e o RESET verifica a forma funcional. Números em envio_professor/documentacao/04_diagnosticos.md. [Aguardando orientação do professor: tratamento da normalidade e da forma funcional rejeitadas (REGISTRO_PENDENCIAS_PROFESSOR.md, itens A1 e A2).]</aside>
+<section id="diagnosticos" data-transition="fade">
+<h2>Os testes do modelo</h2>
+<table class="compacta">
+<tr><th>Teste</th><th>Resultado</th><th>Decisão a 5%</th></tr>
+<tr><td>FIV máximo</td><td>2,33</td><td>sem multicolinearidade</td></tr>
+<tr><td>Breusch-Pagan</td><td>p = 0,0363</td><td>heterocedasticidade</td></tr>
+<tr><td>Goldfeld-Quandt, ordenado por X3 (fração de 0,25)</td><td>p = 0,0067</td><td>heterocedasticidade</td></tr>
+<tr><td>Shapiro-Wilk</td><td>W = 0,8618</td><td>normalidade rejeitada</td></tr>
+<tr><td>RESET</td><td>F = 14,49, p &lt; 0,0001</td><td>forma linear rejeitada</td></tr>
+</table>
+<p class="legenda">Erros-padrão de White corrigem a heterocedasticidade. Normalidade e forma funcional ficam como limitações.</p>
+<aside>Pessoa 3 (7:00 a 8:00). Os valores são os do envio (documentacao/04_diagnosticos.md). O Goldfeld-Quandt usa fração central de 0,25 omitida, como no material do professor.</aside>
 </section>

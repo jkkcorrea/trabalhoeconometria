@@ -97,4 +97,4 @@ Aceitos como fontes oficiais em 29/11/2026, por orientação do professor. Ficam
 | HASEGAWA, 2026d | `PROF_orientacoes_trabalho_final_v2026.pptx` (orientações do trabalho final) | Estrutura, prazo e escopo do trabalho |
 | HASEGAWA, 2026e | `trabalho_final_se614_2026s2_.docx` (roteiro para o trabalho final) | Estrutura, grupo e critérios de entrega |
 
-Decisão registrada: o Breusch-Godfrey principal usa preenchimento zero; a versão com n − p fica como sensibilidade. O LM para tendência linear saiu do relatório, porque não consta do material do professor (D-2026-11-29-06); se a aula o trouxer, reincluir.
+Decisão registrada: o Breusch-Godfrey principal usa preenchimento zero; a versão com n − p fica como sensibilidade. O LM de acréscimo da tendência linear do ano é o teste LM para acréscimo de variáveis do slide `especificao_diagnostico` (cap. 13), e volta ao relatório (D-2026-11-29-11).

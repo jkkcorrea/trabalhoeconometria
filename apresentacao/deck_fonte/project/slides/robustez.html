@@ -1,10 +1,10 @@
-<section id="robustez" class="tom" data-transition="fade">
-<h2>Robustez e previsão de 2021</h2>
-<ul class="refs">
-<li>Com o porte do município (ln dos vínculos) no modelo, o Gini passa a +0,258 (p = 0,13) e a distância perde a significância: H3 não resiste a esse controle</li>
-<li>Sem Araucária em 2012 e 2013 (VAB da indústria negativo): Gini −0,499 (p = 0,0001); Gini só com divisões com vínculo: −0,638 (p = 0,0011)</li>
-<li>Previsão de 2021 dentro da amostra: R$ 2.622 com a Selic observada (−5,1% a.a.); R$ 2.639 com +1 p.p. e R$ 2.605 com −1 p.p.</li>
-<li>Correção de viés da retransformação: exp(s²/2) = 1,0075, aproximada por causa da normalidade rejeitada</li>
-</ul>
-<aside>O Gini tem correlação de −0,88 com o logaritmo dos vínculos ativos: acompanha o porte do município. Números em resultados_econometricos/robustez_porte_e_negativos.csv e envio_professor/documentacao/03_resultados_modelos.md. Previsão de 2021 é dentro da amostra, para ilustrar o modelo. O porte não entra no modelo principal: o modelo foi especificado antes dos resultados, e o porte aparece como sensibilidade. [Aguardando orientação do professor: o uso da correção aproximada exp(s²/2).]</aside>
+<section id="robustez" data-transition="fade">
+<h2>Robustez: o porte do município</h2>
+<table class="compacta">
+<tr><th>Especificação</th><th>R² aj.</th><th>RESET (F)</th><th>Gini</th><th>Distância</th></tr>
+<tr><td>Modelo principal</td><td>0,6433</td><td>14,49</td><td>−0,6548 (p = 0,0001)</td><td>−0,0016 (p = 0,0033)</td></tr>
+<tr><td>Com ln dos vínculos (porte)</td><td>0,6744</td><td>3,98</td><td>+0,2579 (p = 0,1293)</td><td>−0,0007 (p = 0,1748)</td></tr>
+</table>
+<p class="legenda">Com o porte, Gini e distância deixam de ser significativos; o RESET cai, mas ainda rejeita.</p>
+<aside>Pessoa 4 (10:00 a 11:00). Mostrar que o porte muda o resultado de H3 e H5. Valores em envio_professor/documentacao/05_limitacoes.md e resultados_econometricos/reespecificacao_forma_funcional.csv.</aside>
 </section>
