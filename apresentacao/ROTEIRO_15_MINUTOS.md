@@ -1,0 +1,105 @@
+# Roteiro da apresentação de 15 minutos (5 pessoas × 3 minutos)
+
+Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números são os do envio (`envio_professor/`) e estão conferidos na tabela final deste arquivo. Os trechos entre colchetes são instruções de apresentação; as falas são sugestões, para cada pessoa reescrever no próprio tom.
+
+**Divisão e tempo:** cada pessoa tem 3 minutos (cerca de 330 palavras faladas). Troca de slide: 3 a 4 slides por pessoa.
+
+**Regra geral:** uma mensagem por slide. Os coeficientes são associações, e nunca "efeito" ou "causa". Quem apresenta lê o título do slide antes de falar.
+
+---
+
+## Pessoa 1 — Introdução e hipóteses (0:00 a 3:00)
+
+**Slide 1, título.** Salário médio real formal e estrutura produtiva dos municípios da RMC, 2012 a 2021. Nome, disciplina, data.
+
+**Slide 2, pergunta.** "Por que o salário médio formal varia tanto dentro de uma mesma região metropolitana?" O salário médio real foi de R$ 1.792,70 no menor registro e R$ 4.501,12 no maior, entre 2012 e 2021 (Figura 1).
+
+**Slide 3, hipóteses.** Cinco hipóteses, uma por variável: escolaridade (H1, sinal positivo), participação industrial (H2, positivo), concentração setorial do emprego pelo Gini (H3, negativo), Selic real (H4, sem sinal definido), distância a Curitiba (H5, negativo).
+
+*Passagem:* "Para testar isso, a Pessoa 2 mostra de onde vêm os dados e o que a literatura espera."
+
+---
+
+## Pessoa 2 — Revisão da literatura e dados (3:00 a 6:00)
+
+**Slide 4, literatura.** Uma tabela com os blocos de H1 a H5 e um estudo central por bloco: Becker (1964) e Mincer (1974) para escolaridade; Arbache e De Negri (2004) para a indústria; Glaeser et al. (1992) e Gonçalves e Cunha (2015) para diversificação; Solon, Barsky e Parker (1994) para juros reais e composição; Krugman (1991) e Fally, Paillacar e Terra (2010) para localização.
+
+*Fala sugerida:* "A literatura espera sinais diferentes para cada variável, e a Selic é a única em que o sinal não está definido de antemão."
+
+**Slide 5, dados.** 29 municípios × 10 anos = 290 observações, em painel balanceado. Fontes: RAIS (salário, escolaridade e setor), SIDRA tabela 5938 (valor adicionado), Banco Central (Selic e IPCA) e IBGE (malha e centroides). Y está em reais de 2021.
+
+**Slide 6, mapa.** Figura do salário médio real de 2021 nos 29 municípios, com Curitiba destacada.
+
+*Passagem:* "A Pessoa 3 explica o modelo e os testes."
+
+---
+
+## Pessoa 3 — Metodologia e diagnósticos (6:00 a 9:00)
+
+**Slide 7, modelo.** ln(salário real) = β1 + β2 X2 + β3 X3 + β4 X4 + β5 X5 + β6 X6 + u. X2 é a proporção de vínculos com superior; X3 é a participação da indústria no VAB; X4 é o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5 é a Selic real; X6 é a distância a Curitiba, em km. Estimação por MQO empilhado, com erro de White HC1.
+
+**Slide 8, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,33 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
+
+**Slide 9, autocorrelação.** Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
+
+*Fala sugerida:* "Os erros-padrão de White corrigem a heterocedasticidade. A autocorrelação e a forma funcional não são corrigidas e entram como limitações."
+
+*Passagem:* "A Pessoa 4 mostra os coeficientes e a previsão."
+
+---
+
+## Pessoa 4 — Resultados, robustez e previsão (9:00 a 12:00)
+
+**Slide 10, coeficientes.** Tabela com os cinco coeficientes do modelo principal, com erro de White:
+- escolaridade: +0,0150, p < 0,0001 (cerca de +1,5% por ponto percentual);
+- indústria: +0,0055, p < 0,0001 (cerca de +0,55% por ponto percentual);
+- Gini: −0,6548, p = 0,0001;
+- Selic real: +0,0065, p = 0,0003 (cerca de +0,66% por ponto percentual);
+- distância: −0,0016 por km, p = 0,0033.
+
+R² ajustado de 0,6433.
+
+**Slide 11, robustez.** Gini e porte: o log dos vínculos ativos reduz o RESET de 14,49 para 3,98 e torna o Gini e a distância não significativos. Diversificação e localização não resistem ao controle de porte.
+
+**Slide 12, previsão de 2021.** Média prevista de R$ 2.621,97 para a Selic observada (−5,11%), com intervalo de 95% da média de R$ 2.555,42 a R$ 2.688,53 (matriz de White, método delta). Previsão dentro da amostra, sem validação fora dela.
+
+*Passagem:* "A Pessoa 5 discute o que os resultados significam e o que ficou de fora."
+
+---
+
+## Pessoa 5 — Discussão, limitações e conclusão (12:00 a 15:00)
+
+**Slide 13, discussão.** Uma linha por hipótese: H1 concorda com o capital humano e com Moretti (2004), com a ressalva de composição; H2 concorda com Arbache e De Negri (2004), com a ressalva do VAB incluir a massa salarial; H3 e H5 deixam de ser significativas com o porte; H4 é compatível com o efeito composição de Solon, Barsky e Parker (1994).
+
+**Slide 14, limitações.** Associação e não causalidade: simultaneidade (salário e escolaridade se determinam juntos), variável omitida (porte e ocupação), medição (Selic com um valor por ano; RAIS registra o vínculo no município do estabelecimento). Forma funcional rejeitada pelo RESET e autocorrelação positiva dentro dos municípios.
+
+**Slide 15, contribuição.** Painel municipal reprodutível de 2012 a 2021 com quatro fontes oficiais; evidência de que, na RMC, o Gini setorial reflete principalmente o porte do município.
+
+**Slide 16, conclusão.** Escolaridade e indústria têm associações estáveis; diversificação e distância dependem do porte; Selic compatível com composição. Pesquisas futuras: microdados individuais da RAIS e outras regiões metropolitanas.
+
+**Slide 17, referências.** Lista das referências principais, com as obras de Hasegawa (2026a a 2026e) no rodapé.
+
+---
+
+## Tabela de conferência dos números
+
+| Número no roteiro | Valor | Fonte no envio |
+|---|---|---|
+| Observações | 290 | `resultados_econometricos/coeficientes_modelos.csv` |
+| R² ajustado | 0,6433 | `resultados_econometricos/testes_diagnostico.csv` |
+| Escolaridade (White) | 0,0150, p < 0,0001 | `coeficientes_modelos.csv` (modelo principal, matriz white) |
+| Indústria (White) | 0,0055, p < 0,0001 | `coeficientes_modelos.csv` |
+| Gini (White) | −0,6548, p = 0,0001 | `coeficientes_modelos.csv` |
+| Selic real (White) | 0,0065, p = 0,0003 | `coeficientes_modelos.csv` |
+| Distância (White) | −0,0016, p = 0,0033 | `coeficientes_modelos.csv` |
+| FIV máximo | 2,33 | `resultados_econometricos/vif_tolerancia.csv` |
+| Breusch-Pagan | p = 0,0363 | `resultados_econometricos/testes_diagnostico.csv` |
+| Goldfeld-Quandt, X3 (25%) | F = 1,64, p = 0,0067 | `resultados_econometricos/testes_heterocedasticidade_complementares.csv` |
+| Shapiro-Wilk | W = 0,8618 | `resultados_econometricos/normalidade_residuos.csv` |
+| RESET | F = 14,49, p < 0,0001 | `resultados_econometricos/especificacao_reset.csv` |
+| Durbin-Watson, mediana | 0,25; positiva em 14 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
+| Breusch-Godfrey (zero), municípios | 3 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
+| Previsão 2021 (média) | R$ 2.621,97 | `resultados_econometricos/previsao_media_2021.csv` e `projecao_selic_m2.csv` |
+| IC da média 2021 | R$ 2.555,42 a R$ 2.688,53 | cálculo delta com a matriz de White (`resultados_econometricos/projecao_selic_m2.csv` não traz o IC da média; ver D-2026-11-29-01) |
+
+**Pendências deste roteiro:** a tabela de conferência usa um IC da média que ainda não está em nenhum CSV do envio; antes da apresentação, ele deve entrar em um arquivo de resultados. Os slides de 1 a 17 ainda serão montados; o roteiro sai antes deles.

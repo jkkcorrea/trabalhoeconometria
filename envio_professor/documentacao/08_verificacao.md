@@ -4,7 +4,7 @@ Verificação independente. Recalcula por álgebra matricial e pelas fórmulas e
 
 | Id | Verificação | Situação | Detalhe |
 |---|---|---|---|
-| A1 | Arquivos essenciais presentes | APROVADA | 72 arquivos esperados presentes; 72 arquivos na pasta |
+| A1 | Arquivos essenciais presentes | APROVADA | 71 arquivos esperados presentes; 71 arquivos na pasta |
 | A1b | Sem arquivos de versões anteriores nos resultados, figuras e dados brutos | APROVADA | nenhum arquivo antigo |
 | A2 | Nenhum método fora do escopo ensinado nos scripts e documentos | APROVADA | 20 arquivos varridos |
 | A3 | Sem identificadores internos de trabalho nem caminhos pessoais | APROVADA | limpo |
@@ -23,10 +23,10 @@ Verificação independente. Recalcula por álgebra matricial e pelas fórmulas e
 | C9 | Shapiro-Wilk dos resíduos recalculado | APROVADA | W = 0.8618; p = 1.97e-15 |
 | C10 | Projeção de 2021 (cenário base) igual ao ajuste do modelo e correção de viés exp(s2/2) aplicada | APROVADA | desvio do ajuste 1.14e-12; fator exp(s2/2) = 1.00749 |
 | C11 | Intervalo de confiança da Selic (erro de White, gl = n - k) recalculado | APROVADA | IC [0.003022; 0.010062] |
-| C19 | Breusch-Godfrey por município recalculado (n - p observações, primeiro defasado descartado) | APROVADA | maior diferença 7.20e-12; rejeitam 5 de 29 |
+| C19 | Breusch-Godfrey por município recalculado (preenchimento zero, padrão do lmtest) | APROVADA | maior diferença 5.39e-12; rejeitam 3 de 29 |
 | C12 | Memorial matricial do modelo principal bate com a álgebra independente | APROVADA | maior diferença nos coeficientes 1.66e-12 |
 | C13 | Teste de White recalculado (n R2 da regressão auxiliar com quadrados e produtos cruzados) | APROVADA | calculado 94.1532 (gl 20); no arquivo 94.1532 (gl 20) |
-| C20 | Goldfeld-Quandt unilateral ordenado por X3 recalculado (fração central 0,2 omitida) | APROVADA | calculado F = 1.5295, p = 0.0134; no arquivo F = 1.5295, p = 0.0134 |
+| C20 | Goldfeld-Quandt unilateral ordenado por X3 recalculado (fração central 0,25 omitida) | APROVADA | calculado F = 1.6365, p = 0.0067; no arquivo F = 1.6365, p = 0.0067 |
 | C14 | F geral com erro de White (HC1) recalculado | APROVADA | calculado 92.8340; no arquivo 92.8340 |
 | C15 | Durbin-Watson com resíduos centrados por município e municípios de mesmo sinal recalculados | APROVADA | mesmo sinal 16; abaixo de dL com resíduos centrados 1 |
 | C16 | Reespecificação com o porte do município: RESET e coeficiente do Gini recalculados | APROVADA | RESET calculado 3.9843, no arquivo 3.9843; Gini 0.2579 |

@@ -1,3 +1,3 @@
 modelo,teste,hipotese_nula,hipotese_alternativa,estatistica,gl,p_valor,decisao_5pct
 Modelo 2 (principal),"Breusch-Pagan-Godfrey (bptest, studentized)",H0: Var(u_t) = sigma^2 para todo t (homocedasticidade),Ha: Var(u_t) depende de algum regressor (heterocedasticidade); BP ~ qui-quadrado com k - 1 gl,11.895277560894355,5,0.036251239737550504,rejeita H0
-Modelo 2 (principal),"Goldfeld-Quandt (gqtest, ordenado por dist_curitiba_km, fração central 0,2)",H0: sigma_1^2 = sigma_2^2 (variância constante entre os dois segmentos),Ha: sigma_2^2 > sigma_1^2 (variância maior no segmento de maior distância),1.055653021648075,110; 110,0.388453098828553,não rejeita H0
+Modelo 2 (principal),"Goldfeld-Quandt (gqtest, ordenado por dist_curitiba_km, fração central 0,25)",H0: sigma_1^2 = sigma_2^2 (variância constante entre os dois segmentos),Ha: sigma_2^2 > sigma_1^2 (variância maior no segmento de maior distância),1.1596449901867125,103; 102,0.22747681533373368,não rejeita H0

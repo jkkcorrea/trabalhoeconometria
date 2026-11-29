@@ -89,11 +89,11 @@ tabela_coeficientes <- function(modelo) {
 # -----------------------------------------------------------------------------
 testes_heterocedasticidade <- function(modelo, painel) {
   bp <- lmtest::bptest(modelo)
-  gq <- lmtest::gqtest(modelo, order.by = painel$dist_curitiba_km, fraction = 0.2, alternative = "greater")
+  gq <- lmtest::gqtest(modelo, order.by = painel$dist_curitiba_km, fraction = 0.25, alternative = "greater")
   tibble::tibble(
     modelo = "Modelo 2 (principal)",
     teste = c("Breusch-Pagan-Godfrey (bptest, studentized)",
-              "Goldfeld-Quandt (gqtest, ordenado por dist_curitiba_km, fração central 0,2)"),
+              "Goldfeld-Quandt (gqtest, ordenado por dist_curitiba_km, fração central 0,25)"),
     hipotese_nula = c("H0: Var(u_t) = sigma^2 para todo t (homocedasticidade)",
                       "H0: sigma_1^2 = sigma_2^2 (variância constante entre os dois segmentos)"),
     hipotese_alternativa = c("Ha: Var(u_t) depende de algum regressor (heterocedasticidade); BP ~ qui-quadrado com k - 1 gl",
@@ -198,9 +198,9 @@ testes_heterocedasticidade_complementares <- function(modelo, painel) {
     hipotese_alternativa = "Ha: a variância depende dos regressores, de seus quadrados ou de seus produtos cruzados",
     estatistica = unname(white$statistic), gl = as.character(unname(white$parameter)), p_valor = white$p.value)
   gq <- purrr::map_dfr(VARIAVEIS_X, function(v) {
-    g <- lmtest::gqtest(modelo, order.by = painel[[v]], fraction = 0.2, alternative = "greater")
+    g <- lmtest::gqtest(modelo, order.by = painel[[v]], fraction = 0.25, alternative = "greater")
     tibble::tibble(
-      teste = "Goldfeld-Quandt (fração central 0,2 omitida)", ordenado_por = v,
+      teste = "Goldfeld-Quandt (fração central 0,25 omitida)", ordenado_por = v,
       hipotese_nula = "H0: sigma_1^2 = sigma_2^2 (variância igual nos dois segmentos)",
       hipotese_alternativa = "Ha: a variância cresce com a variável de ordenação (unilateral, como no livro)",
       estatistica = unname(g$statistic), gl = paste(unname(g$parameter), collapse = "; "), p_valor = g$p.value)

@@ -106,3 +106,9 @@ Ao entregar um script, a resposta abre com um parágrafo técnico sobre as rotin
 - Autocorrelação por município: Durbin-Watson, ρ por regressão auxiliar e Breusch-Godfrey, na série de cada um dos 29 municípios.
 - Etapas: 02 painel, 03 figuras, 04 modelos e diagnósticos, 05 autocorrelação por município, 06 especificação e Chow, 07 memorial. As etapas 05, 06 e 08 antigas foram removidas.
 
+
+## 14. Materiais de 2026 do professor (29/11/2026, D-2026-11-29-08)
+
+- Os materiais de 2026 do professor (`Trabalhos Referencias/`: testes de normalidade, heterocedasticidade e autocorrelação, orientações e roteiro do trabalho final) são fonte oficial da disciplina, citados como HASEGAWA, 2026a a 2026e. A lista completa está em `fontes/OFICIAL_FONTES_DA_DISCIPLINA.md`, seção 5.
+- Métodos vindos desses materiais: Goldfeld-Quandt com fração central de 0,25 omitida; Breusch-Godfrey com preenchimento zero do primeiro resíduo defasado (padrão do `lmtest`), com a versão n − p como sensibilidade; Shapiro-Wilk com gráfico Q-Q.
+- O LM para tendência linear está fora do escopo do relatório até confirmação na aula.

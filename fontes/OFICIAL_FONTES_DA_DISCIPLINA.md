@@ -84,3 +84,17 @@ O F agrupado por município usava 281 ou 284 graus de liberdade (gl residual), m
 ## 6. Origem da frase "uma metodologia não ensinada resulta em nota zero"
 
 Está no slide 7 ("Metodologia e dados") do `instrucoes_ia/roteiro_powerpoint.md`, na seção "Alertas": "Utilizar apenas métodos ensinados na disciplina" e "Uma metodologia não ensinada na disciplina resulta em **nota zero**." O roteiro foi salvo a partir do `roteiro_powerpoint.docx` da pasta do projeto.
+
+## 5. Materiais de 2026 do professor (decisão D-2026-11-29-08)
+
+Aceitos como fontes oficiais em 29/11/2026, por orientação do professor. Ficam na pasta `Trabalhos Referencias/` (leitura somente).
+
+| Citação no artigo | Material | Uso permitido |
+|---|---|---|
+| HASEGAWA, 2026a | `teste_normalidade/testes_normalidade.qmd` (testes de normalidade dos resíduos) | Shapiro-Wilk e gráfico Q-Q |
+| HASEGAWA, 2026b | `heterocedasticidade/heterocedasticidade_html.qmd` | Goldfeld-Quandt com fração central de 0,25 (exemplo com `gqtest`, `fraction = 0.25`) |
+| HASEGAWA, 2026c | `autocorrelacao/testes_autocorrelacao_html.qmd` | Breusch-Godfrey por `lmtest::bgtest()` com o padrão de preenchimento zero |
+| HASEGAWA, 2026d | `PROF_orientacoes_trabalho_final_v2026.pptx` (orientações do trabalho final) | Estrutura, prazo e escopo do trabalho |
+| HASEGAWA, 2026e | `trabalho_final_se614_2026s2_.docx` (roteiro para o trabalho final) | Estrutura, grupo e critérios de entrega |
+
+Decisão registrada: o Breusch-Godfrey principal usa preenchimento zero; a versão com n − p fica como sensibilidade. O LM para tendência linear saiu do relatório, porque não consta do material do professor (D-2026-11-29-06); se a aula o trouxer, reincluir.

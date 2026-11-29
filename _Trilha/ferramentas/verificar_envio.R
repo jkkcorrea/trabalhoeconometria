@@ -23,7 +23,7 @@ esperado <- c("LEIAME.md", paste0("R/", SCRIPTS, ".R"),
   paste0("resultados_econometricos/", c("coeficientes_modelos.csv", "testes_diagnostico.csv", "vif_tolerancia.csv",
                                         "anova_f_modelo.csv", "normalidade_residuos.csv",
                                         "autocorrelacao_por_municipio.csv", "autocorrelacao_resumo.csv",
-                                        "especificacao_reset.csv", "especificacao_lm_tendencia.csv", "chow_quebra_periodo.csv",
+                                        "especificacao_reset.csv", "chow_quebra_periodo.csv",
                                         "medida_gini_checagem.csv", "robustez_x4_definicao_gini.csv", "robustez_porte_e_negativos.csv",
                                         "reespecificacao_forma_funcional.csv", "testes_heterocedasticidade_complementares.csv",
                                         "f_geral_robusto.csv", "maiores_residuos.csv",
@@ -232,12 +232,9 @@ registrar("C11", "Intervalo de confiança da Selic (erro de White, gl = n - k) r
 
 # Breusch-Godfrey de ordem 1 como em Gujarati: (n - 1) vezes o R2 não centrado da regressão do resíduo
 # centrado no defasado, com o primeiro defasado descartado
-bg_ref <- sapply(split(e, painel$id_municipio), function(u) {
-  r <- u - mean(u); nn <- length(r); fit <- stats::lm.fit(cbind(1, r[-nn]), r[-1])
-  (nn - 1) * (1 - sum(fit$residuals^2) / sum(r[-1]^2))
-})
+bg_ref <- sapply(split(e, painel$id_municipio), function(u) unname(lmtest::bgtest(stats::lm(u ~ 1), order = 1)$statistic))
 bg_csv <- aut$breusch_godfrey_estatistica[match(names(bg_ref), aut$id_municipio)]
-registrar("C19", "Breusch-Godfrey por município recalculado (n - p observações, primeiro defasado descartado)",
+registrar("C19", "Breusch-Godfrey por município recalculado (preenchimento zero, padrão do lmtest)",
           max(abs(bg_ref - bg_csv)) < 1e-8 &&
             sum(stats::pchisq(bg_ref, 1, lower.tail = FALSE) < 0.05) == sum(aut$breusch_godfrey_decisao == "rejeita H0"),
           sprintf("maior diferença %.2e; rejeitam %d de 29", max(abs(bg_ref - bg_csv)), sum(aut$breusch_godfrey_decisao == "rejeita H0")))
@@ -261,12 +258,12 @@ registrar("C13", "Teste de White recalculado (n R2 da regressão auxiliar com qu
           sprintf("calculado %.4f (gl %d); no arquivo %.4f (gl %s)", n * r2_w, aux_w$rank - 1, reg_w$estatistica, reg_w$gl))
 
 # Goldfeld-Quandt unilateral (Ha: a variância cresce com a variável de ordenação), ordenado por X3
-ord3 <- order(painel$dom_industrial); omit <- floor(n * 0.2); m1 <- (n - omit) %/% 2
-i1 <- ord3[seq_len(m1)]; i2 <- ord3[(n - m1 + 1):n]
+ord3 <- order(painel$dom_industrial); omit <- ceiling(n * 0.25); n1 <- (n - omit) %/% 2; n2 <- n - omit - n1
+i1 <- ord3[seq_len(n1)]; i2 <- ord3[(n - n2 + 1):n]
 rss <- function(i) sum(stats::lm.fit(X[i, ], y[i])$residuals^2)
-gl_gq <- m1 - k; F_gq <- (rss(i2) / gl_gq) / (rss(i1) / gl_gq); p_gq <- stats::pf(F_gq, gl_gq, gl_gq, lower.tail = FALSE)
+gl1 <- n1 - k; gl2 <- n2 - k; F_gq <- (rss(i2) / gl2) / (rss(i1) / gl1); p_gq <- stats::pf(F_gq, gl2, gl1, lower.tail = FALSE)
 gq3 <- hw[grepl("Goldfeld", hw$teste) & hw$ordenado_por == "dom_industrial", ]
-registrar("C20", "Goldfeld-Quandt unilateral ordenado por X3 recalculado (fração central 0,2 omitida)",
+registrar("C20", "Goldfeld-Quandt unilateral ordenado por X3 recalculado (fração central 0,25 omitida)",
           abs(F_gq - gq3$estatistica) < 1e-6 && abs(p_gq - gq3$p_valor) < 1e-8,
           sprintf("calculado F = %.4f, p = %.4f; no arquivo F = %.4f, p = %.4f", F_gq, p_gq, gq3$estatistica, gq3$p_valor))
 
