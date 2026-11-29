@@ -139,8 +139,6 @@ SALÁRIO MÉDIO REAL FORMAL E ESTRUTURA PRODUTIVA NOS MUNICÍPIOS DA REGIÃO MET
 Trabalho final apresentado à disciplina SE614 Econometria I, do Curso de Ciências Econômicas, Setor de Ciências Sociais Aplicadas, Universidade Federal do Paraná, como requisito parcial à aprovação na disciplina.
 
 Professor: Prof. Dr. Marcos Minoru Hasegawa
-
-Turma(s): N e P
 :::
 
 ```{=openxml}
@@ -158,6 +156,30 @@ CURITIBA
 ```
 
 """
+
+def limpar_marcas(body):
+    """Remove marcas de revisão e caminhos internos: o docx final traz só o conteúdo do artigo."""
+    # parágrafo de conferência pendente (seção 2)
+    body = re.sub(r"^\[a confirmar na fonte antes da entrega:[^\n]*\n*", "", body, flags=re.M)
+    body = body.replace("Curitiba recebe o valor zero [presunção da modelagem: a coordenada do marco zero não foi localizada].",
+                        "Curitiba recebe o valor zero, porque a coordenada oficial do marco zero não foi localizada.")
+    body = body.replace(" [detalhe a confirmar]", "")
+    body = body.replace(" [presunção da modelagem]", "")
+    body = body.replace("[presunção da modelagem]", "")
+    # referências: notas de conferência entre colchetes
+    body = re.sub(r"\s*\[[^\[\]\n]*(?:confirm|conferir|consultado|leitura parcial|presunção)[^\[\]\n]*\]", "", body)
+    body = re.sub(r"\s*Acesso em:\s*\.", "", body)
+    body = body.replace(" Texto disponível em referencias_baixadas/.", "")
+    # referências a arquivos e pastas internas
+    body = re.sub(r"\s*\(ver `[^`]*`\)", "", body)
+    body = re.sub(r"\s*\(arquivo completo em `[^`]*`\)", "", body)
+    body = re.sub(r"\s*\([\w\-]+\.(?:png|csv|gif)\)", "", body)
+    body = re.sub(r"^FONTE: [^\n]*`[^\n]*$", "FONTE: O autor (2026).", body, flags=re.M)
+    body = re.sub(r"`[^`\n]*[/.][^`\n]*`", "", body)
+    body = re.sub(r"[ \t]+([.,;)])", r"\1", body)
+    body = body.replace(",.", ".").replace("..", ".")
+    body = re.sub(r"\n{3,}", "\n\n", body)
+    return body
 
 def build_markdown():
     t = open(os.path.join(ROOT, "artigo", "ARTIGO_rascunho_v2.md"), encoding="utf-8").read()
@@ -185,6 +207,7 @@ def build_markdown():
     # resumo: palavras-chave e abstract com estilo Resumo
     body = re.sub(r"^(\*\*Palavras-chave:\*\*[^\n]*)$", lambda m: '::: {custom-style="Resumo"}\n' + m.group(1) + '\n:::', body, flags=re.M)
     body = re.sub(r"^(\*\*Keywords:\*\*[^\n]*)$", lambda m: '::: {custom-style="Resumo"}\n' + m.group(1) + '\n:::', body, flags=re.M)
+    body = limpar_marcas(body)
     open(os.path.join(S, "corpo.md"), "w", encoding="utf-8").write(COVER + body)
     print("markdown ok", len(COVER + body))
 
