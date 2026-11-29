@@ -1,5 +1,7 @@
 # Roteiro da apresentação de 15 minutos (5 pessoas × 3 minutos)
 
+Nomes completos e GRR dos integrantes: a levantar do grupo, ao final.
+
 Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números são os do envio (`envio_professor/`) e estão conferidos na tabela final deste arquivo. Os trechos entre colchetes são instruções de apresentação; as falas são sugestões, para cada pessoa reescrever no próprio tom.
 
 **Divisão e tempo:** cada pessoa tem 3 minutos (cerca de 330 palavras faladas). Troca de slide: 3 a 4 slides por pessoa.

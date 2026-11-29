@@ -1,5 +1,7 @@
 # Salário médio real formal e estrutura produtiva nos municípios da Região Metropolitana de Curitiba, 2012 a 2021
 
+**Autores:** [nomes completos e GRR de cada integrante: a levantar do grupo; serão preenchidos ao final]
+
 **Rascunho v3 (29/11/2026).** Marcações: [revisar] = interpretação ou texto para o pesquisador confirmar; [a inserir] = referência ou seção ainda não produzida; Números vêm de `envio_professor/documentacao/` e `resultados_econometricos/`.
 
 **Versão para apreciação dos colegas.** Orientações de leitura e de retorno em `REVISAO_PELOS_COLEGAS.md`. Os números vêm do código e não devem ser alterados sem conferência; as marcações indicam o que falta e quem decide. Esta nota e as marcações saem da versão final.
@@ -138,7 +140,7 @@ A FIGURA 1A mostra a distribuição espacial das variáveis em 2021, e a FIGURA 
 
 **FIGURA 1A - Distribuição espacial das variáveis centrais dos 29 municípios da RMC, 2021**
 
-[imagem: figuras_rascunho/mapa1_painel_espacial_rmc_v2.png, proporção 1,07 (painel 2x2); largura 16 cm; a inserir na versão final]
+[imagem: figuras_graficos/mapa1_painel_espacial_rmc_v2.png, proporção 1,07 (painel 2x2); largura 16 cm; a inserir na versão final]
 
 FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA e malha municipal) e Banco Central. Barra de escala e seta do norte em cada painel; os números identificam os municípios, com legenda em figura própria (legenda_municipios_rmc_vertical.png); o contorno preto destaca Curitiba.
 
@@ -174,7 +176,7 @@ FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA) e Banco Central. Os triân
 
 Para cada município e ano, cada divisão da CNAE recebe a participação x_i de seus vínculos ativos no total do município; divisões sem vínculo recebem zero. As 87 participações são ordenadas em ordem crescente, e o índice é calculado pela fórmula G = (2/n) Σ i·x_i − (n+1)/n, com n = 87 (HOFFMANN, 2006, p. 340-341; HASEGAWA, 2020, slides 21 e 22). O índice vai de 0 (vínculos igualmente distribuídos entre as divisões) a valores próximos de 1 (máximo de 86/87 = 0,989). A medida é uma adaptação: Hoffmann a aplica a pessoas ou empresas, e aqui as unidades são divisões setoriais. Ela depende fortemente do número de divisões com vínculo (correlação de −0,95). Como verificação, o Gini foi calculado só com as divisões que têm vínculo; o coeficiente é −0,638 (p = 0,0011), com o mesmo sinal e significância.
 
-A aplicação do Gini às divisões setoriais segue a fórmula discreta apresentada na aula sobre medidas de desigualdade (HASEGAWA, 2020, slides 21 e 22) e em Hoffmann (2006, cap. 17). Como as unidades são divisões setoriais, e não pessoas, a adaptação é declarada como limitação (seção 5.7).
+A aplicação do Gini às divisões setoriais segue a fórmula discreta apresentada na aula sobre medidas de desigualdade (HASEGAWA, 2020, slides 21 e 22) e em Hoffmann (2006, cap. 17). Esse material aplica a fórmula a distribuições de renda; a aplicação a divisões setoriais é uma adaptação não tratada nos materiais, a confirmar com o professor, e é declarada como limitação (seção 5.7).
 
 ### 3.5 Procedimento de tratamento dos dados
 
@@ -200,7 +202,7 @@ ln(salário real)_it = β0 + β1 X2_it + β2 X3_it + β3 X4_it + β4 X5_t + β5 
 
 Em que ln(salário real)_it é o logaritmo natural do salário médio real do município i no ano t; X2 é a escolaridade; X3, a industrialização; X4, o Gini setorial; X5, a Selic real anual; X6, a distância a Curitiba; e u_it, o erro. A estimação é feita por mínimos quadrados ordinários com as 290 observações empilhadas, isto é, sem distinguir os municípios: o estimador é β̂ = (X'X)⁻¹ X'y, com k = 6 parâmetros (o intercepto e cinco coeficientes). A variância de β̂ usa a correção de White (HC1), V̂ = [n/(n − k)] (X'X)⁻¹ (Σ û_i² x_i x_i') (X'X)⁻¹, em que x_i é o vetor das variáveis do município e ano i e û_i, o resíduo. A estatística t de cada coeficiente é β̂_j dividido pelo seu erro-padrão de White, comparada à distribuição t com n − k = 284 graus de liberdade; o intervalo de confiança de 95% é β̂_j ± t(0,975; 284) × EP.
 
-O modelo principal não inclui variáveis binárias de município nem métodos de dados em painel, em conformidade com o escopo da disciplina conforme registrado pelo pesquisador em 23/11/2026, a confirmar com o professor; a heterogeneidade entre municípios é tratada como limitação (seção 5.7).
+O modelo principal não inclui variáveis binárias de município nem métodos de dados em painel. O livro de Gujarati (cap. 9) trata variáveis binárias, e um trabalho anterior da disciplina as usa, mas os slides de aula consultados não as trazem; a exclusão segue o comentário do professor de 23/11/2026, e sua aceitação é a confirmar. A heterogeneidade entre municípios é tratada como limitação (seção 5.7).
 
 ### 4.2 Testes e diagnósticos
 
@@ -240,11 +242,11 @@ A TABELA 3 apresenta as estimativas do modelo principal, com erros-padrão de Wh
 
 | Variável | Coeficiente | EP (White) | t | p-valor | IC 95% |
 |---|---|---|---|---|---|
-| X2 escolaridade | 0,0150 | 0,0015 | 10,25 | < 0,0001 | [0,0122; 0,0179] |
-| X3 industrialização | 0,0055 | 0,0007 | 8,13 | < 0,0001 | [0,0042; 0,0069] |
-| X4 Gini setorial | −0,6548 | 0,1678 | −3,90 | 0,0001 | [−0,9851; −0,3244] |
-| X5 Selic real | 0,0065 | 0,0018 | 3,66 | 0,0003 | [0,0030; 0,0101] |
-| X6 distância | −0,0016 | 0,0005 | −2,96 | 0,0033 | [−0,0026; −0,0005] |
+| X2 escolaridade | 0,0150 | 0,0015 | 10,2496 | < 0,0001 | [0,0122; 0,0179] |
+| X3 industrialização | 0,0055 | 0,0007 | 8,1331 | < 0,0001 | [0,0042; 0,0069] |
+| X4 Gini setorial | −0,6548 | 0,1678 | −3,9014 | 0,0001 | [−0,9851; −0,3244] |
+| X5 Selic real | 0,0065 | 0,0018 | 3,6585 | 0,0003 | [0,0030; 0,0101] |
+| X6 distância | −0,0016 | 0,0005 | −2,9644 | 0,0033 | [−0,0026; −0,0005] |
 
 FONTE: O autor (2026). R² ajustado = 0,6433; F geral = 105,26 (gl 5 e 284), p < 0,0001.
 
@@ -271,16 +273,16 @@ A TABELA 4 resume os diagnósticos do modelo principal.
 | Diagnóstico | Resultado | Decisão |
 |---|---|---|
 | FIV máximo | 2,33 | sem multicolinearidade |
-| Breusch-Pagan-Godfrey | LM = 11,90 (gl 5), p = 0,0363 | rejeita homocedasticidade |
-| White (20 termos) | 94,15 (gl 20), p < 0,0001 | rejeita homocedasticidade |
+| Breusch-Pagan-Godfrey | LM = 11,8953 (gl 5), p = 0,0363 | rejeita homocedasticidade |
+| White (20 termos) | 94,1532 (gl 20), p < 0,0001 | rejeita homocedasticidade |
 | Goldfeld-Quandt (ordenado pela distância, unilateral) | F = 1,16 (gl 103 e 102), p = 0,2275 | não rejeita |
 | Goldfeld-Quandt (ordenado por X3) | F = 1,64 (gl 103 e 102), p = 0,0067 | rejeita |
 | Shapiro-Wilk (resíduos) | W = 0,8618, p < 0,0001 | rejeita normalidade |
-| Jarque-Bera (assimetria e curtose) | JB = 514,42 (gl 2), p < 0,0001 | rejeita normalidade |
-| RESET | F = 14,49 (gl 2 e 282), p < 0,0001 | rejeita forma linear |
-| Chow (corte em 2017) | F = 1,60 (gl 6 e 278), p = 0,146 | não rejeita quebra |
-| Chow (corte em 2016) | F = 1,79, p = 0,102 | não rejeita quebra |
-| LM de acréscimo de tendência linear (ano) | LM = 0,377 (gl 1), p = 0,539 | não rejeita |
+| Jarque-Bera (assimetria e curtose) | JB = 514,4155 (gl 2), p < 0,0001 | rejeita normalidade |
+| RESET | F = 14,4857 (gl 2 e 282), p < 0,0001 | rejeita forma linear |
+| Chow (corte em 2017) | F = 1,6026 (gl 6 e 278), p = 0,1463 | não rejeita quebra |
+| Chow (corte em 2016) | F = 1,7863, p = 0,1018 | não rejeita quebra |
+| LM de acréscimo de tendência linear (ano) | LM = 0,3768 (gl 1), p = 0,5393 | não rejeita |
 | Durbin-Watson por município | mediana 0,25 | positiva em 14 de 29 municípios; 15 inconclusivos |
 | Durbin-Watson com resíduos centrados por município | mediana 1,16 | 1 município abaixo de dL |
 | Breusch-Godfrey por município (preenchimento zero) | rejeita em 3 de 29 | APÊNDICE A |
@@ -385,6 +387,8 @@ O trabalho contribui em três pontos. O primeiro é um painel municipal da RMC p
 ## 6 CONCLUSÃO
 
 Este trabalho estimou a associação entre o salário médio real dos vínculos formais e cinco características dos 29 municípios da RMC, entre 2012 e 2021, por mínimos quadrados ordinários com erros-padrão de White. A escolaridade e a participação industrial têm associações estáveis, de acordo com a literatura sobre capital humano e diferenciais entre indústrias. A concentração setorial e a distância a Curitiba deixam de ser significativas com o controle de porte (a distância também com o erro de Newey-West na defasagem automática), e a Selic real tem associação positiva compatível com o efeito composição, apoiada em dez valores anuais. As limitações de forma funcional, normalidade e autocorrelação, e a natureza associativa dos resultados, impedem leitura causal. Para pesquisas futuras, sugere-se usar microdados individuais da RAIS para separar o efeito de composição do retorno da escolaridade, e estender a análise a outras regiões metropolitanas. [revisar: fechamento a cargo do pesquisador.]
+
+Quanto às hipóteses: H1 e H2 são confirmadas no modelo principal e nas verificações de robustez, com os sinais esperados. H3 é confirmada no modelo principal, mas não com o controle de porte. H4 é exploratória, com sinal positivo compatível com o efeito composição. H5 é confirmada no modelo principal, mas perde significância com o erro de Newey-West na defasagem automática (p = 0,143).
 
 ## REFERÊNCIAS
 
