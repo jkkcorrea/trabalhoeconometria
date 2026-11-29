@@ -47,6 +47,12 @@ CACHE_RAIS <- ""
 #    FALSE (padrão): usa os dados já incluídos em dados_brutos/ (versionados no git).
 INCLUIR_EXTRACAO <- FALSE
 
+# 6. Plano B: usar só os dados já baixados (se as APIs falharem).
+#    Para ativar, DESCOMENTE a linha abaixo (apague o "# " do início da linha).
+#    Não consulta APIs nem baixa a RAIS; usa os arquivos de dados_brutos/, e o script
+#    para se algum deles estiver faltando. Os scripts 02 a 07 já leem essa pasta.
+# SOMENTE_DADOS_LOCAIS <- TRUE
+
 
 # -----------------------------------------------------------------------------
 # Conferência dos parâmetros
@@ -61,6 +67,16 @@ if (!dir.exists(CAMINHO_DO_PROJETO)) {
 setwd(CAMINHO_DO_PROJETO)
 if (!dir.exists("R") || !dir.exists("dados_brutos")) {
   stop("A pasta ", getwd(), " não parece a raiz do projeto (faltam R/ ou dados_brutos/).", call. = FALSE)
+}
+
+if (exists("SOMENTE_DADOS_LOCAIS") && isTRUE(SOMENTE_DADOS_LOCAIS)) {
+  arquivos_brutos <- c("pib_sidra.rds", "macro_bacen.rds", "rais.rds", "distancias.rds", "malha_rmc.rds")
+  faltam <- arquivos_brutos[!file.exists(file.path("dados_brutos", arquivos_brutos))]
+  if (length(faltam) > 0) {
+    stop("Dados locais incompletos em dados_brutos/: faltam ", paste(faltam, collapse = ", "), ".", call. = FALSE)
+  }
+  INCLUIR_EXTRACAO <- FALSE
+  message("Modo dados locais: APIs e RAIS não serão consultadas; usando dados_brutos/.")
 }
 
 biblioteca_informada <- nzchar(BIBLIOTECA_PACOTES)
