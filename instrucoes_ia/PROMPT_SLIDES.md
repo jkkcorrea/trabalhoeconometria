@@ -50,13 +50,13 @@ Duração-base: 12 a 15 minutos, 12 a 14 slides.
 |---|---|---|---|
 | 1 | Título | Título, autores, disciplina, UFPR, data `[PESQUISADOR: definir]` | — |
 | 2 | Pergunta | A pergunta de pesquisa `[PESQUISADOR: definir]` | — |
-| 3 | Onde e quando | 29 municípios da RMC, 2012 a 2021, 290 observações | `01_dados_e_variaveis.md`; `mapa1_painel_espacial_rmc.png`, `legenda_municipios_rmc.png` |
-| 4 | Como o salário se move | Distribuição do salário por ano | `fig2_ridgeplot_salario_anos.png` |
-| 5 | Onde está a renda | Animação do mapa de renda | `animacao1_mapa_renda_rmc.gif` |
-| 6 | Quem lidera | Ranking dos municípios | `animacao2_ranking_salario_municipios.gif` |
+| 3 | Onde e quando | 29 municípios da RMC, 2012 a 2021, 290 observações | `01_dados_e_variaveis.md`; `mapa_rmc_2021_quatro_variaveis_versao1.png`, `legenda_lista_municipios_horizontal.png` |
+| 4 | Como o salário se move | Distribuição do salário por ano | `figura03_distribuicao_salario_por_municipio_e_ano.png` |
+| 5 | Onde está a renda | Animação do mapa de renda | `animacao_mapa_salario_real_2012_2021_versao1.gif` |
+| 6 | Quem lidera | Ranking dos municípios | `animacao_ranking_salario_municipios_2012_2021.gif` |
 | 7 | As variáveis | X2 a X6 em uma tabela de uma linha cada (nome, o que mede, unidade) | `dicionario_variaveis.csv` |
-| 8 | As variáveis se misturam? | Correlação entre explicativas | `fig1_matriz_correlacao.png` |
-| 9 | Capital humano e indústria | Dispersão | `fig3_dispersao_capital_humano_industria.png` |
+| 8 | As variáveis se misturam? | Correlação entre explicativas | `figura04_matriz_correlacao_variaveis.png` |
+| 9 | Capital humano e indústria | Dispersão | `figura05_dispersao_escolaridade_dominancia_industrial.png` |
 | 10 | O modelo | Equação e estimador em uma tela | `02_especificacao_e_metodos.md` |
 | 11 | Resultado principal | Tabela curta dos coeficientes com a matriz principal | `coeficientes_cinco_matrizes.csv`, `tabela_comparativa_modelos.html` |
 | 12 | O modelo se sustenta? | Diagnósticos e robustez do Gini | `diag1`, `diag2`, `diag5`, `robustez_x4_definicao_gini.csv` |

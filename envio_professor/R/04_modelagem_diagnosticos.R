@@ -43,7 +43,7 @@ for (d in c(DIR_RESULTADOS, DIR_FIGURAS)) if (!dir.exists(d)) dir.create(d, recu
 FORMULA <- ln_salario_real ~ prop_superior + dom_industrial + gini_setorial + selic_real + dist_curitiba_km
 
 carregar_painel <- function() {
-  if (!file.exists(ARQ_PAINEL)) stop("Painel ausente: ", ARQ_PAINEL, ". Rode a Etapa 2.", call. = FALSE)
+  if (!file.exists(ARQ_PAINEL)) stop("Painel ausente: ", ARQ_PAINEL, ". Rode a script 2.", call. = FALSE)
   painel <- readRDS(ARQ_PAINEL) |> dplyr::arrange(id_municipio, ano)
   necessarias <- c("id_municipio", "ano", "ln_salario_real", "prop_superior", "dom_industrial",
                    "gini_setorial", "selic_real", "dist_curitiba_km")
@@ -300,7 +300,7 @@ executar_etapa_4 <- function() {
   readr::write_csv(f_incremental_robusto(modelo), file.path(DIR_RESULTADOS, "f_incremental_robusto.csv"))
   readr::write_csv(exame_residuos(modelo, painel), file.path(DIR_RESULTADOS, "maiores_residuos.csv"))
 
-  message("Etapa 4 concluída: coeficientes, heterocedasticidade (inclusive White), normalidade (Shapiro-Wilk), FIV, ANOVA, F robusto e figuras gravados.")
+  message("script 4 concluída: coeficientes, heterocedasticidade (inclusive White), normalidade (Shapiro-Wilk), FIV, ANOVA, F robusto e figuras gravados.")
   invisible(list(modelo = modelo))
 }
 

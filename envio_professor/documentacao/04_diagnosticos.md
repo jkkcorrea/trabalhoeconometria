@@ -44,7 +44,7 @@ Os testes são aplicados à série de dez anos de cada município, com os resíd
 | selic_real | 0,0018 | 0,0003 | 0,0022 | 0,0035 | 0,0022 |
 | dist_curitiba_km | 0,0005 | 0,0033 | 0,0011 | 0,1434 | 0,0276 |
 
-Verificação com erros-padrão de Newey-West (HAC), defasagem 5 e defasagem 1: o modelo principal mantém os estimadores de MQO e o erro de White. Pela função padrão do pacote sandwich, a distância deixa de ser significativa (p = 0,2645), e o mesmo ocorre com defasagem 5 (p = 0,1434); com defasagem 1 continua significativa (p = 0,0276). Essa dependência é declarada como limitação.
+Verificação com erros-padrão de Newey-West (HAC), defasagem 5 e defasagem 1: o modelo principal mantém os estimadores de MQO e o erro de White. Pela função padrão do pacote sandwich, a distância deixa de ser significativa (p = 0,2645) e o Gini também (p = 0,0718); com defasagem 5, a distância tem p = 0,1434; com defasagem 1, p = 0,0276. Esses erros são aplicados ao painel empilhado, ordenado por município; a verificação é indicativa e não é válida para inferência em painel. A dependência é declarada como limitação.
 
 A autocorrelação é declarada como limitação. Não há correção de painel no modelo principal.
 
@@ -87,7 +87,7 @@ A inferência usa erros-padrão de White (HC1), que não dependem da forma da va
 | Goldfeld-Quandt (fração central 0,25 omitida), ordenado por selic_real | 1,10 | 103; 102 | 0,3079 | não rejeita H0 |
 | Goldfeld-Quandt (fração central 0,25 omitida), ordenado por dist_curitiba_km | 1,16 | 103; 102 | 0,2275 | não rejeita H0 |
 
-O Breusch-Pagan e o White rejeitam a homocedasticidade. O Goldfeld-Quandt (fração central de 0,25 omitida) ordenado pela distância não rejeita, mas tem pouco poder quando a variância não cresce com essa variável; ordenado pela industrialização (X3), ele rejeita. A divergência entre os testes vem do ordenamento escolhido, não de um resultado contraditório. Todos os Goldfeld-Quandt são unilaterais, como no livro (Ha: a variância cresce com a variável de ordenação); ordenado por X3, p = 0,0134. Das cinco ordenações, só essa rejeita; trata-se de indício ligado à industrialização, e não de conclusão.
+O Breusch-Pagan e o White rejeitam a homocedasticidade. O Goldfeld-Quandt (fração central de 0,25 omitida) ordenado pela distância não rejeita, mas tem pouco poder quando a variância não cresce com essa variável; ordenado pela industrialização (X3), ele rejeita. A divergência entre os testes vem do ordenamento escolhido, não de um resultado contraditório. Todos os Goldfeld-Quandt são unilaterais, como no livro (Ha: a variância cresce com a variável de ordenação); ordenado por X3, p = 0,0067 (unilateral). Das cinco ordenações, só essa rejeita; trata-se de indício ligado à industrialização, e não de conclusão.
 
 ## F geral com erro de White
 

@@ -1,9 +1,9 @@
 # =============================================================================
-# Trabalho de Econometria I (UFPR): Etapa 1, extração de dados brutos
+# Trabalho de Econometria I (UFPR): script 1, extração de dados brutos
 # Arquivo: R/01_extracao_dados.R
 #
 # Finalidade: baixar e gravar em cache os dados brutos dos 29 municípios da
-# Região Metropolitana de Curitiba (RMC) que as Etapas 2 a 4 consomem.
+# Região Metropolitana de Curitiba (RMC) que os scripts 02 a 04 consomem.
 #
 # Fontes:
 #   1. IBGE, SIDRA, tabela 5938 (PIB dos municípios a preços correntes), nível
@@ -812,7 +812,7 @@ processar_rais_ano <- function(ano, cod_municipios) {
          paste(faltantes, collapse = ", "), ". Confira o código de 6 dígitos na coluna de município.")
   }
 
-  # Vínculos ativos por divisão CNAE 2.0, base do Gini setorial (X4) da Etapa 2.
+  # Vínculos ativos por divisão CNAE 2.0, base do Gini setorial (X4) da script 2.
   cnae_divisao <- ativos |>
     dplyr::count(id_municipio, divisao_cnae, name = "vinculos_ativos") |>
     dplyr::mutate(ano = as.integer(ano), .after = id_municipio) |>
@@ -907,7 +907,7 @@ get_spatial_data <- function(cod_municipios) {
     return(list(malha = malha, distancias = distancias))
   }
 
-  # Fonte primária: geobr (assinatura conferida na versão 2.1.0 em 15/11/2026:
+  # Fonte primária: geobr (assinatura conferida na com lista de municípios.1.0 em 15/11/2026:
   # read_municipality(year, code_muni, simplified, output, showProgress, cache,
   # verbose, ...)). Na mesma data, o geobr 2.1.0 falhou nesta máquina com a
   # mensagem "A file must have been corrupted during download" e devolveu NULL

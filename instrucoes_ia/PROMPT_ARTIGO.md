@@ -94,10 +94,10 @@ Nomes exatos em `envio_professor/figuras_graficos/`. Use no máximo as que a se�
 
 | Figura | Seção sugerida | Mensagem |
 |---|---|---|
-| `mapa1_painel_espacial_rmc.png` e `legenda_municipios_rmc.png` | Metodologia ou Resultados (descritivas) | distribuição espacial das variáveis |
-| `fig1_matriz_correlacao.png` | Resultados (descritivas) | correlação entre explicativas |
-| `fig2_ridgeplot_salario_anos.png` | Resultados (descritivas) | distribuição do salário por ano |
-| `fig3_dispersao_capital_humano_industria.png` | Resultados (descritivas) | relação entre ensino superior, indústria e salário |
+| `mapa_rmc_2021_quatro_variaveis_versao1.png` e `legenda_lista_municipios_horizontal.png` | Metodologia ou Resultados (descritivas) | distribuição espacial das variáveis |
+| `figura04_matriz_correlacao_variaveis.png` | Resultados (descritivas) | correlação entre explicativas |
+| `figura03_distribuicao_salario_por_municipio_e_ano.png` | Resultados (descritivas) | distribuição do salário por ano |
+| `figura05_dispersao_escolaridade_dominancia_industrial.png` | Resultados (descritivas) | relação entre ensino superior, indústria e salário |
 | `diag1` a `diag4` | Resultados (diagnóstico) | resíduos, autocorrelação, normalidade |
 | `fragilidades_efeito_marginal_superior.png` | Discussão | efeito marginal de X2 |
 | GIFs `animacao1` e `animacao2` | não entram no artigo impresso; servem para os slides | |

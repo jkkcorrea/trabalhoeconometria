@@ -1,5 +1,5 @@
 # =============================================================================
-# Etapa 2: tratamento dos dados brutos e construção do painel mestre
+# script 2: tratamento dos dados brutos e construção do painel mestre
 # Trabalho de Econometria I (UFPR): salário médio real formal nos 29 municípios
 # da Região Metropolitana de Curitiba, 2012 a 2021 (290 observações).
 #
@@ -14,7 +14,7 @@
 #
 # Desvios em relação ao prompt 2 (prompt-2-tratamento-painel.md) e fundamento:
 #  1. Deflator: o prompt cita a série 189 do Banco Central. Este script usa o
-#     indice_ipca_medio gravado pela Etapa 1 (índice acumulado da série 433,
+#     indice_ipca_medio gravado pela script 1 (índice acumulado da série 433,
 #     média dos 12 meses do ano), conforme a decisão D-2026-11-15-02.
 #  2. X2: o prompt divide pelo total de vínculos ativos. Este script divide
 #     pelos vínculos ativos com escolaridade informada (vinculos_ativos menos
@@ -22,7 +22,7 @@
 #  3. X3: o painel mantém os valores negativos publicados pelo SIDRA e ganha a
 #     coluna x3_negativo, conforme a decisão D-2026-11-16-06.
 #  4. X6: o prompt manda calcular a distância com sf::st_distance(). A distância
-#     já foi calculada pela Etapa 1 e gravada em distancias.rds; este script só
+#     já foi calculada pela script 1 e gravada em distancias.rds; este script só
 #     a lê, sem carregar a malha nem o pacote sf.
 #  5. Pacotes: o prompt cita tidyverse, sf, fs, skimr e corrplot. Este script
 #     usa só dplyr, tidyr, purrr, readr, tibble, stringr e stats; skimr e
@@ -35,7 +35,7 @@
 # -----------------------------------------------------------------------------
 # 1. Dependências
 # -----------------------------------------------------------------------------
-# A biblioteca do usuário é colocada à frente em .libPaths(), como na Etapa 1,
+# A biblioteca do usuário é colocada à frente em .libPaths(), como na script 1,
 # porque os pacotes instalados por ela ficam lá. Este script não instala nada.
 if (!dir.exists("R") || !dir.exists("dados_brutos")) {
   stop("O diretório de trabalho atual (", getwd(), ") não é a raiz do projeto. ",
@@ -58,7 +58,7 @@ pacotes_ausentes <- pacotes_necessarios[
 ]
 if (length(pacotes_ausentes) > 0) {
   stop("Pacotes ausentes: ", paste(pacotes_ausentes, collapse = ", "),
-       ". Instale-os antes de rodar a Etapa 2 (o script 01 instala os do tidyverse).")
+       ". Instale-os antes de rodar a script 2 (o script 01 instala os do tidyverse).")
 }
 
 invisible(lapply(c("tibble", "stringr", "readr", "purrr", "tidyr", "dplyr"), function(p) {
@@ -123,7 +123,7 @@ ler_bruto <- function(nome_arquivo) {
   caminho <- file.path(DIR_BRUTOS, nome_arquivo)
   tryCatch({
     if (!file.exists(caminho)) {
-      stop("arquivo não encontrado. Rode antes a Etapa 1 (R/01_extracao_dados.R).")
+      stop("arquivo não encontrado. Rode antes a script 1 (R/01_extracao_dados.R).")
     }
     readRDS(caminho)
   }, error = function(e) {
@@ -147,7 +147,7 @@ padronizar_codigo <- function(x) {
 }
 
 # Confere colunas, força numérico, confere a dimensão e relata NA, NaN e Inf
-# por coluna, no estilo da função validar_tabela da Etapa 1.
+# por coluna, no estilo da função validar_tabela da script 1.
 validar_tabela <- function(df, rotulo, linhas_esperadas = NULL,
                            colunas_obrigatorias = character(),
                            colunas_economicas = character()) {
@@ -664,7 +664,7 @@ gerar_correlacao <- function(df_painel) {
 # 11. Execução
 # -----------------------------------------------------------------------------
 executar_etapa_2 <- function() {
-  message("Etapa 2: leitura dos dados brutos em ", normalizePath(DIR_BRUTOS, mustWork = FALSE))
+  message("script 2: leitura dos dados brutos em ", normalizePath(DIR_BRUTOS, mustWork = FALSE))
   pib_raw   <- ler_bruto("pib_sidra.rds")
   macro_raw <- ler_bruto("macro_bacen.rds")
   rais_raw  <- ler_bruto("rais.rds")
@@ -708,7 +708,7 @@ executar_etapa_2 <- function() {
     stop("Falha ao gravar descritivas ou correlação: ", conditionMessage(e), call. = FALSE)
   })
   message("\nDescritivas e correlação gravadas em ", caminho_desc, " e ", caminho_cor, ".")
-  message("Etapa 2 concluída.")
+  message("script 2 concluída.")
 
   invisible(list(painel = painel, descritivas = descritivas, correlacao = correlacao))
 }

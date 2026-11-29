@@ -136,8 +136,8 @@ message("Biblioteca de pacotes:   ", BIBLIOTECA_PACOTES)
 message("Cache da RAIS (.7z):     ", CACHE_RAIS, if (isTRUE(INCLUIR_EXTRACAO)) "" else "  (não usado: INCLUIR_EXTRACAO é FALSE)")
 message("dados_brutos/           : dados das APIs e da RAIS, usados pela etapa 2")
 message("dados_processados/      : painel de 290 observações e estatísticas descritivas")
-message("figuras_graficos/       : figuras e animações (etapas 3 a 6)")
-message("resultados_econometricos/: tabelas dos modelos e dos testes (etapas 4 a 7)\n")
+message("figuras_graficos/       : figuras e animações (scripts 3 a 6)")
+message("resultados_econometricos/: tabelas dos modelos e dos testes (scripts 4 a 7)\n")
 
 
 # -----------------------------------------------------------------------------

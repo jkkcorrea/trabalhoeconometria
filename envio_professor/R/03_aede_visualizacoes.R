@@ -37,7 +37,7 @@ pacotes_ausentes <- pacotes_necessarios[
 ]
 if (length(pacotes_ausentes) > 0) {
   stop("Pacotes ausentes: ", paste(pacotes_ausentes, collapse = ", "),
-       ". Instale-os antes de rodar a Etapa 3; este script não instala pacotes.")
+       ". Instale-os antes de rodar a script 3; este script não instala pacotes.")
 }
 
 # O transformr é carregado explicitamente porque o gganimate depende dele para
@@ -104,13 +104,13 @@ ler_rds_obrigatorio <- function(caminho, descricao) {
     },
     error = function(e) {
       stop("Falha ao ler ", descricao, " em ", caminho, ": ", conditionMessage(e),
-           ". Rode as etapas anteriores antes da Etapa 3.", call. = FALSE)
+           ". Rode as etapas anteriores antes da script 3.", call. = FALSE)
     }
   )
 }
 
 carregar_painel <- function() {
-  dados <- ler_rds_obrigatorio(ARQ_PAINEL, "o painel tratado da Etapa 2")
+  dados <- ler_rds_obrigatorio(ARQ_PAINEL, "o painel tratado da script 2")
 
   colunas_necessarias <- c(
     "id_municipio", "nome_municipio", "ano", "salario_medio_real", "ln_salario_real",
@@ -156,7 +156,7 @@ carregar_painel <- function() {
 }
 
 carregar_malha <- function(dados) {
-  malha <- ler_rds_obrigatorio(ARQ_MALHA, "a malha municipal da Etapa 1")
+  malha <- ler_rds_obrigatorio(ARQ_MALHA, "a malha municipal da script 1")
   if (!inherits(malha, "sf")) stop("A malha lida não é um objeto sf.", call. = FALSE)
 
   malha <- malha |>
@@ -705,9 +705,9 @@ executar_figura <- function(nome, funcao) {
 # -----------------------------------------------------------------------------
 ANIM2_LARGURA <- 1100
 ANIM2_ALTURA  <- 760
-DIR_RASCUNHO <- DIR_FIGURAS  # saídas de quadro e mapa da versão 2 ficam em figuras_graficos/
+DIR_RASCUNHO <- DIR_FIGURAS  # saídas de quadro e mapa da com lista de municípios ficam em figuras_graficos/
 
-mapa_individual_v2 <- function(mapa_ano, contorno_curitiba, pontos, variavel, titulo,
+mapa_individual_com_lista <- function(mapa_ano, contorno_curitiba, pontos, variavel, titulo,
                                nome_legenda, rotulos, opcao_viridis) {
   ggplot(mapa_ano) +
     geom_sf(aes(fill = .data[[variavel]]), colour = "grey35", linewidth = 0.12) +
@@ -730,7 +730,7 @@ mapa_individual_v2 <- function(mapa_ano, contorno_curitiba, pontos, variavel, ti
           plot.margin = margin(2, 4, 2, 4))
 }
 
-plotar_mapas_v2 <- function(dados, mapa_sf) {
+plotar_mapas_com_lista <- function(dados, mapa_sf) {
   arquivo <- file.path(DIR_RASCUNHO, "figura01_mapa_rmc_2021_quatro_variaveis.png")
   ultimo_ano <- max(dados$ano)
   mapa_ano <- juntar_malha(dados |> filter(ano == ultimo_ano), mapa_sf)
@@ -745,12 +745,12 @@ plotar_mapas_v2 <- function(dados, mapa_sf) {
     "gini_setorial",      "Concentração setorial do emprego (Gini)",   "Índice (0 a 1)", list(fmt_num2),  "G"
   )
   mapas <- purrr::pmap(especificacao, function(variavel, titulo, nome_legenda, rotulos, opcao) {
-    mapa_individual_v2(mapa_ano, contorno_curitiba, pontos, variavel, titulo, nome_legenda, rotulos[[1]], opcao)
+    mapa_individual_com_lista(mapa_ano, contorno_curitiba, pontos, variavel, titulo, nome_legenda, rotulos[[1]], opcao)
   })
-  numeracao_v2 <- numerar_municipios(dados)
-  legenda_v2 <- painel_legenda(numeracao_v2, colunas = 1, titulo = "Municípios")
-  grade_v2 <- patchwork::wrap_plots(mapas, ncol = 2, nrow = 2)
-  grafico <- (grade_v2 | legenda_v2) + patchwork::plot_layout(widths = c(4, 1.1)) +
+  numeracao_com_lista <- numerar_municipios(dados)
+  legenda_com_lista <- painel_legenda(numeracao_com_lista, colunas = 1, titulo = "Municípios")
+  grade_com_lista <- patchwork::wrap_plots(mapas, ncol = 2, nrow = 2)
+  grafico <- (grade_com_lista | legenda_com_lista) + patchwork::plot_layout(widths = c(4, 1.1)) +
     patchwork::plot_annotation(
       title    = paste0("Distribuição espacial das variáveis centrais na RMC, ", ultimo_ano),
       subtitle = "29 municípios da RMC, numerados (legenda dos municípios ao lado); contorno preto destaca Curitiba",
@@ -763,7 +763,7 @@ plotar_mapas_v2 <- function(dados, mapa_sf) {
 }
 
 # Mapa de um ano, com a lateral: barra de cor vertical à direita e lista de municípios entre o mapa e a barra.
-quadro_animacao_v2 <- function(dados, mapa_sf, animado = TRUE) {
+quadro_animacao_com_lista <- function(dados, mapa_sf, animado = TRUE) {
   mapa_painel <- juntar_malha(dados, mapa_sf)
   contorno_curitiba <- mapa_sf |> filter(id_municipio == COD_CURITIBA)
   limites <- range(dados$salario_medio_real)
@@ -821,10 +821,10 @@ quadro_animacao_v2 <- function(dados, mapa_sf, animado = TRUE) {
   g
 }
 
-renderizar_gif_mapa_v2 <- function(dados, mapa_sf) {
+renderizar_gif_mapa_com_lista <- function(dados, mapa_sf) {
   arquivo <- file.path(DIR_RASCUNHO, "animacao_mapa_salario_real_2012_2021_com_lista.gif")
-  grafico <- quadro_animacao_v2(dados, mapa_sf, animado = TRUE)
-  dir_quadros <- tempfile("quadros_mapa_v2_")
+  grafico <- quadro_animacao_com_lista(dados, mapa_sf, animado = TRUE)
+  dir_quadros <- tempfile("quadros_mapa_com_lista_")
   dir.create(dir_quadros)
   on.exit(unlink(dir_quadros, recursive = TRUE), add = TRUE)
   gganimate::animate(grafico, renderer = gganimate::file_renderer(dir = dir_quadros, prefix = "q", overwrite = TRUE),
@@ -838,9 +838,9 @@ renderizar_gif_mapa_v2 <- function(dados, mapa_sf) {
 }
 
 # Quadro de 2021 da animação, para conferência visual.
-quadro_2021_v2 <- function(dados, mapa_sf) {
+quadro_2021_com_lista <- function(dados, mapa_sf) {
   arquivo <- file.path(DIR_RASCUNHO, "quadro_mapa_salario_real_2021_com_lista.png")
-  g <- quadro_animacao_v2(dados |> filter(ano == 2021), mapa_sf, animado = FALSE)
+  g <- quadro_animacao_com_lista(dados |> filter(ano == 2021), mapa_sf, animado = FALSE)
   ggsave(arquivo, g, width = ANIM2_LARGURA / 110, height = ANIM2_ALTURA / 110, dpi = 110, bg = "white")
   arquivo
 }
@@ -860,16 +860,16 @@ gerar_todas_visualizacoes <- function() {
     "animacao_mapa_salario_real_2012_2021_versao1.gif"                  = function() renderizar_gif_mapa(dados, mapa_sf),
     "legenda_lista_municipios_horizontal.png"                    = function() gravar_legenda(dados),
     "legenda_lista_municipios_vertical.png"           = function() gravar_legenda_vertical(dados),
-    "figura01_mapa_rmc_2021_quatro_variaveis.png"          = function() plotar_mapas_v2(dados, mapa_sf),
-    "animacao_mapa_salario_real_2012_2021_com_lista.gif"           = function() renderizar_gif_mapa_v2(dados, mapa_sf),
-    "quadro_mapa_salario_real_2021_com_lista.png"      = function() quadro_2021_v2(dados, mapa_sf),
+    "figura01_mapa_rmc_2021_quatro_variaveis.png"          = function() plotar_mapas_com_lista(dados, mapa_sf),
+    "animacao_mapa_salario_real_2012_2021_com_lista.gif"           = function() renderizar_gif_mapa_com_lista(dados, mapa_sf),
+    "quadro_mapa_salario_real_2021_com_lista.png"      = function() quadro_2021_com_lista(dados, mapa_sf),
     "animacao_ranking_salario_municipios_2012_2021.gif"      = function() renderizar_gif_ranking(dados)
   )
 
   placar <- purrr::imap(tarefas, \(funcao, nome) executar_figura(nome, funcao)) |>
     purrr::list_rbind()
 
-  message("\nPlacar da Etapa 3:")
+  message("\nPlacar da script 3:")
   print(as.data.frame(placar), row.names = FALSE, right = FALSE)
   n_falhas <- sum(placar$situacao != "ok")
   if (n_falhas > 0) {

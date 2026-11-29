@@ -45,7 +45,7 @@ pacotes_ausentes <- pacotes_necessarios[
 ]
 if (length(pacotes_ausentes) > 0) {
   stop("Pacotes ausentes: ", paste(pacotes_ausentes, collapse = ", "),
-       ". Instale-os antes de rodar a Etapa 2 (o script 01 instala os do tidyverse).")
+       ". Instale-os antes de rodar a script 2 (o script 01 instala os do tidyverse).")
 }
 
 invisible(lapply(c("tibble", "stringr", "readr", "purrr", "tidyr", "dplyr"), function(p) {
@@ -109,7 +109,7 @@ ler_bruto <- function(nome_arquivo) {
   caminho <- file.path(DIR_BRUTOS, nome_arquivo)
   tryCatch({
     if (!file.exists(caminho)) {
-      stop("arquivo não encontrado. Rode antes a Etapa 1 (R/01_extracao_dados.R).")
+      stop("arquivo não encontrado. Rode antes a script 1 (R/01_extracao_dados.R).")
     }
     readRDS(caminho)
   }, error = function(e) {
@@ -132,6 +132,8 @@ padronizar_codigo <- function(x) {
   codigo
 }
 
+# Confere colunas, força numérico, confere a dimensão e relata NA, NaN e Inf
+# por coluna, no estilo da função validar_tabela da script 1.
 validar_tabela <- function(df, rotulo, linhas_esperadas = NULL,
                            colunas_obrigatorias = character(),
                            colunas_economicas = character()) {
@@ -638,7 +640,7 @@ gerar_correlacao <- function(df_painel) {
 # 11. Execução
 # -----------------------------------------------------------------------------
 executar_etapa_2 <- function() {
-  message("Etapa 2: leitura dos dados brutos em ", normalizePath(DIR_BRUTOS, mustWork = FALSE))
+  message("script 2: leitura dos dados brutos em ", normalizePath(DIR_BRUTOS, mustWork = FALSE))
   pib_raw   <- ler_bruto("pib_sidra.rds")
   macro_raw <- ler_bruto("macro_bacen.rds")
   rais_raw  <- ler_bruto("rais.rds")
@@ -682,7 +684,7 @@ executar_etapa_2 <- function() {
     stop("Falha ao gravar descritivas ou correlação: ", conditionMessage(e), call. = FALSE)
   })
   message("\nDescritivas e correlação gravadas em ", caminho_desc, " e ", caminho_cor, ".")
-  message("Etapa 2 concluída.")
+  message("script 2 concluída.")
 
   invisible(list(painel = painel, descritivas = descritivas, correlacao = correlacao))
 }

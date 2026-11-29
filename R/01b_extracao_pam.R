@@ -1,5 +1,5 @@
 # =============================================================================
-# Etapa 1b: produção agrícola municipal (PAM), valor da produção, dos 29 municípios
+# script 1b: produção agrícola municipal (PAM), valor da produção, dos 29 municípios
 # Trabalho de Econometria I (UFPR).
 #
 # Fonte: IBGE, SIDRA, tabela 5457 (Produção Agrícola Municipal), variável 215

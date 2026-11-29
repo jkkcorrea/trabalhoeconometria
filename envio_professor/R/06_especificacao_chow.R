@@ -1,5 +1,5 @@
 # =============================================================================
-# Etapa 6: especificação, estabilidade estrutural e previsão do modelo principal
+# script 6: especificação, estabilidade estrutural e previsão do modelo principal
 # Trabalho de Econometria I (UFPR).
 #
 # Modelo principal: MQO empilhado (Modelo 2).
@@ -45,7 +45,7 @@ DIR_BRUTOS      <- "./dados_brutos"
 DIR_RESULTADOS  <- "./resultados_econometricos"
 DIR_FIGURAS     <- "./figuras_graficos"
 ARQ_PAINEL      <- file.path(DIR_PROCESSADOS, "dados_painel_rmc.rds")
-ANO_CORTE       <- 2017L   # corte indicado pelo gráfico (diag6); o corte de 2016 é mostrado para comparação
+ANO_CORTE       <- 2017L   # corte indicado pelo gráfico (figura02); o corte de 2016 é mostrado para comparação
 ALFA            <- 0.05
 
 FORMULA <- ln_salario_real ~ prop_superior + dom_industrial + gini_setorial + selic_real + dist_curitiba_km
@@ -137,7 +137,7 @@ readr::write_csv(tabela_chow, file.path(DIR_RESULTADOS, "chow_quebra_periodo.csv
 # 4. Checagem da X4 e robustez: Gini com 87 divisões e Gini só com as divisões com vínculo
 # -----------------------------------------------------------------------------
 arq_rais <- file.path(DIR_BRUTOS, "rais.rds")
-if (!file.exists(arq_rais)) stop("RAIS ausente em ", arq_rais, ". Rode a Etapa 1.", call. = FALSE)
+if (!file.exists(arq_rais)) stop("RAIS ausente em ", arq_rais, ". Rode a script 1.", call. = FALSE)
 cnae <- as.data.frame(readRDS(arq_rais)$cnae_divisao)
 cnae <- cnae[cnae$divisao_cnae != "ignorada", ]
 ativas <- stats::aggregate(divisao_cnae ~ id_municipio + ano, data = cnae, FUN = length)
@@ -302,6 +302,6 @@ efeito <- tibble::tibble(
 )
 readr::write_csv(efeito, file.path(DIR_RESULTADOS, "efeito_selic_m2.csv"))
 
-message("Etapa 6 concluída: gráfico no tempo, RESET, LM, Chow (", ANO_CORTE, " e ", ANO_CORTE - 1L,
+message("script 6 concluída: gráfico no tempo, RESET, LM, Chow (", ANO_CORTE, " e ", ANO_CORTE - 1L,
         "), robustez da X4, projeção de 2021 e efeito da Selic gravados.")
 print(tabela_chow[, c("corte", "estatistica_f", "gl", "p_valor", "decisao_5pct")], row.names = FALSE)

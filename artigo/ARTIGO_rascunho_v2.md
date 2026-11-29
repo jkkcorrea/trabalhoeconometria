@@ -1,10 +1,9 @@
 # Salário médio real formal e estrutura produtiva nos municípios da Região Metropolitana de Curitiba, 2012 a 2021
 
-**Autores:** João Kleber Kleis Correa (GRR 20231134); Lucas Gabriel da Silva Fernandes (GRR 20231143); Guilherme Vieira Martins (GRR 20231093); Vitor José da Silva Oliveira (GRR 20245416); Marcos Felipe Lopes Rodrigues (GRR 20242677)
+**Autores:** CORREA, João Kleber Kleis; FERNANDES, Lucas Gabriel da Silva; MARTINS, Guilherme Vieira; OLIVEIRA, Vitor José da Silva; RODRIGUES, Marcos Felipe Lopes
 
-**Rascunho v3 (29/11/2026).** Marcações: [revisar] = interpretação ou texto para o pesquisador confirmar; [a inserir] = referência ou seção ainda não produzida; Números vêm de `envio_professor/documentacao/` e `resultados_econometricos/`.
+**GRR:** João Kleber Kleis Correa (20231134); Lucas Gabriel da Silva Fernandes (20231143); Guilherme Vieira Martins (20231093); Vitor José da Silva Oliveira (20245416); Marcos Felipe Lopes Rodrigues (20242677).
 
-**Versão para apreciação dos colegas.** Orientações de leitura e de retorno em `REVISAO_PELOS_COLEGAS.md`. Os números vêm do código e não devem ser alterados sem conferência; as marcações indicam o que falta e quem decide. Esta nota e as marcações saem da versão final.
 
 ## Resumo
 
@@ -14,7 +13,7 @@ Este trabalho estima a associação entre o salário médio real formal e a estr
 
 ## Abstract
 
-This paper estimates the association between the average formal real wage and the productive structure of the 29 municipalities of the Metropolitan Region of Curitiba (Brazil) from 2012 to 2021, using 290 observations in a stacked panel. Ordinary least squares with White (HC1) standard errors is used. Educational attainment (share of formal jobs with complete higher education) and the industrial share of value added are positively associated with wages, and distance to Curitiba is negatively associated, all significant at 5% in the main model (distance is no longer significant when municipality size is controlled for). Sectoral diversification of employment, measured by the Gini coefficient of jobs across the 87 CNAE divisions, is associated with higher wages (coefficient of -0.655, p < 0.001), but this result does not hold when municipality size is controlled for. The real Selic rate has a small positive association, of about 0.66% per percentage point. The diagnostics reject linear functional form, normality of residuals and homoskedasticity; controlling for municipality size reduces the rejection of functional form without eliminating it, and the positive autocorrelation within municipalities largely reflects persistent differences between them. The results are associations, not causal effects. [revisar: tradução a conferir pelo pesquisador.]
+This paper estimates the association between the average formal real wage and the productive structure of the 29 municipalities of the Metropolitan Region of Curitiba (Brazil) from 2012 to 2021, using 290 observations in a stacked panel. Ordinary least squares with White (HC1) standard errors is used. Educational attainment (share of formal jobs with complete higher education) and the industrial share of value added are positively associated with wages, and distance to Curitiba is negatively associated, all significant at 5% in the main model (distance is no longer significant when municipality size is controlled for). Sectoral diversification of employment, measured by the Gini coefficient of jobs across the 87 CNAE divisions, is associated with higher wages (coefficient of -0.655, p < 0.001), but this result does not hold when municipality size is controlled for. The real Selic rate has a small positive association, of about 0.66% per percentage point. The diagnostics reject linear functional form, normality of residuals and homoskedasticity; controlling for municipality size reduces the rejection of functional form without eliminating it, and the positive autocorrelation within municipalities largely reflects persistent differences between them. The results are associations, not causal effects. 
 
 **Keywords:** Real wage. Metropolitan Region of Curitiba. Productive structure. Sectoral Gini. Ordinary least squares.
 
@@ -30,7 +29,6 @@ O objetivo é estimar a associação entre o salário médio real formal dos mun
 
 O trabalho usa dados oficiais de quatro fontes e um modelo de mínimos quadrados ordinários, com inferência robusta à heterocedasticidade. Os resultados são descritivos e associativos. A seção 3 descreve os dados e as variáveis, a seção 4 apresenta o modelo e os métodos, a seção 5 traz os resultados e a sua discussão à luz da literatura, e a seção 6 conclui.
 
-[revisar: contribuição do trabalho em relação à literatura, a ser inserida.]
 
 ## 2 REFERENCIAL TEÓRICO
 
@@ -118,7 +116,7 @@ A TABELA 1 resume as variáveis, suas fontes e sua construção.
 
 FONTE: O autor (2026), a partir das fontes indicadas.
 
-A variável dependente é o logaritmo natural do salário. A escolha tem duas justificativas: o salário é sempre positivo e tem distribuição assimétrica à direita (distribuição descrita na seção de dados), e, com o logaritmo, o coeficiente de cada regressora indica, de forma aproximada, a variação relativa do salário (100·b %; o valor exato é (exp(b) − 1) × 100 %) [revisar: justificativa completa, com referência a GUJARATI, 2003, p. 207-208 e 449].
+A variável dependente é o logaritmo natural do salário. A escolha tem duas justificativas: o salário é sempre positivo e tem distribuição assimétrica à direita (distribuição descrita na seção de dados), e, com o logaritmo, o coeficiente de cada regressora indica, de forma aproximada, a variação relativa do salário (100·b %; o valor exato é (exp(b) − 1) × 100 %).
 
 ### 3.3 Estatísticas descritivas
 
@@ -142,19 +140,19 @@ A FIGURA 1 mostra a distribuição espacial das variáveis em 2021, e a FIGURA 2
 
 **FIGURA 1 - Distribuição espacial das variáveis centrais dos 29 municípios da RMC, 2021**
 
-[imagem: figuras_graficos/figura01_mapa_rmc_2021_quatro_variaveis.png, proporção 1,07 (painel 2x2); largura 16 cm; a inserir na versão final]
+[imagem: figuras_graficos/figura01_mapa_rmc_2021_quatro_variaveis.png, proporção 1,07 (painel 2x2); largura 16 cm]
 
 FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA e malha municipal) e Banco Central. Barra de escala e seta do norte em cada painel; os números identificam os municípios, com legenda em figura própria (legenda_lista_municipios_vertical.png); o contorno preto destaca Curitiba.
 
 **FIGURA 2 - Médias anuais das variáveis do modelo, RMC, 2012 a 2021**
 
-[imagem: figuras_graficos/figura02_medias_anuais_variaveis_2012_2021.png, proporção 1,14; largura 16 cm (largura da mancha de texto), altura 14 cm; centralizada; a inserir na versão final]
+[imagem: figuras_graficos/figura02_medias_anuais_variaveis_2012_2021.png, proporção 1,14; largura 16 cm (largura da mancha de texto), altura 14 cm; centralizada]
 
 FONTE: O autor (2026). A linha tracejada marca a divisão do período usada no teste de Chow.
 
 **FIGURA 3 - Distribuição do salário médio real formal entre os municípios da RMC, por ano, 2012 a 2021**
 
-[imagem: figuras_graficos/figura03_distribuicao_salario_por_municipio_e_ano.png, proporção 1,25; largura 16 cm, altura 12,8 cm; centralizada; a inserir na versão final]
+[imagem: figuras_graficos/figura03_distribuicao_salario_por_municipio_e_ano.png, proporção 1,25; largura 16 cm, altura 12,8 cm; centralizada]
 
 FONTE: O autor (2026), a partir da RAIS (Ministério do Trabalho), deflacionada pelo IPCA (série 433, Banco Central), em R$ de 2021. A cor acompanha o valor do salário no eixo horizontal.
 
@@ -162,7 +160,7 @@ Em todos os anos, a maior parte dos municípios fica entre cerca de R$ 2.000 e R
 
 **FIGURA 4 - Correlação de Pearson entre as variáveis do modelo, RMC, 2012 a 2021**
 
-[imagem: figuras_graficos/figura04_matriz_correlacao_variaveis.png, proporção 1,20; largura 16 cm, altura 13,3 cm; centralizada; a inserir na versão final]
+[imagem: figuras_graficos/figura04_matriz_correlacao_variaveis.png, proporção 1,20; largura 16 cm, altura 13,3 cm; centralizada]
 
 FONTE: O autor (2026). Como cada município aparece dez vezes, as 290 observações não são independentes.
 
@@ -170,7 +168,7 @@ Dois valores merecem nota. Em Araucária, o VAB da indústria é negativo em 201
 
 **FIGURA 5 - Capital humano e dominância industrial, RMC, 2012 a 2021 (painel A: escolaridade; painel B: VAB da indústria)**
 
-[imagem: figuras_graficos/figura05_dispersao_escolaridade_dominancia_industrial.png, proporção 1,87; largura 16 cm, altura 8,6 cm; centralizada; a inserir na versão final]
+[imagem: figuras_graficos/figura05_dispersao_escolaridade_dominancia_industrial.png, proporção 1,87; largura 16 cm, altura 8,6 cm; centralizada]
 
 FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA) e Banco Central. Os triângulos vermelhos são os dois valores negativos de Araucária; os rótulos de 2021 indicam Curitiba, Araucária, São José dos Pinhais, Adrianópolis e Doutor Ulysses.
 
@@ -200,7 +198,7 @@ O procedimento é executado por scripts em R, em ordem, com cache dos dados baix
 
 ### 4.1 Modelo
 
-ln(salário real)_it = β0 + β1 X2_it + β2 X3_it + β3 X4_it + β4 X5_t + β5 X6_i + u_it    (1)
+ln(salário real)_it = β0 + β1 X2_it + β2 X3_it + β3 X4_it + β4 X5_t + β5 X6_i + u_it (1)
 
 Em que ln(salário real)_it é o logaritmo natural do salário médio real do município i no ano t; X2 é a escolaridade; X3, a industrialização; X4, o Gini setorial; X5, a Selic real anual; X6, a distância a Curitiba; e u_it, o erro. A estimação é feita por mínimos quadrados ordinários com as 290 observações empilhadas, isto é, sem distinguir os municípios: o estimador é β̂ = (X'X)⁻¹ X'y, com k = 6 parâmetros (o intercepto e cinco coeficientes). A variância de β̂ usa a correção de White (HC1), V̂ = [n/(n − k)] (X'X)⁻¹ (Σ û_i² x_i x_i') (X'X)⁻¹, em que x_i é o vetor das variáveis do município e ano i e û_i, o resíduo. A estatística t de cada coeficiente é β̂_j dividido pelo seu erro-padrão de White, comparada à distribuição t com n − k = 284 graus de liberdade; o intervalo de confiança de 95% é β̂_j ± t(0,975; 284) × EP.
 
@@ -265,7 +263,6 @@ A decisão de cada hipótese usa o teste t com erro de White, a 5%. Ressalva ger
 - **H4 (Selic, exploratória):** rejeita-se H0 (p = 0,0003), com coeficiente positivo de +0,0065 (cerca de 0,66% por ponto percentual). Ressalva: a Selic tem 10 valores distintos (um por ano), o que limita a precisão do coeficiente.
 - **H5 (distância, negativa):** rejeita-se H0 no modelo principal (p = 0,0033), com o sinal esperado. Coeficiente de −0,0016 por km. Ressalva: com o controle de porte, o coeficiente cai para −0,0007 (p = 0,1748) e deixa de ser significativo (seção 5.4).
 
-[revisar: interpretação econômica de cada sinal, inclusive a leitura da H4 e a relação entre H3 e a diversificação.]
 
 ### 5.3 Diagnósticos
 
@@ -296,7 +293,7 @@ A FIGURA 6 mostra o gráfico Q-Q dos resíduos.
 
 **FIGURA 6 - Gráfico quantil-quantil dos resíduos do modelo principal**
 
-[imagem: figuras_graficos/figura06_qq_residuos_modelo_principal.png, proporção 1,40; largura 16 cm, altura 11,4 cm; centralizada; a inserir na versão final]
+[imagem: figuras_graficos/figura06_qq_residuos_modelo_principal.png, proporção 1,40; largura 16 cm, altura 11,4 cm; centralizada]
 
 FONTE: O autor (2026).
 
@@ -312,11 +309,11 @@ A cauda positiva dos resíduos vem de poucas observações: os cinco maiores res
 
 **FIGURA 7 - Resíduos contra cada regressor, modelo principal**
 
-[imagem: figuras_graficos/figura07_residuos_contra_cada_regressora.png, proporção 1,50; largura 16 cm, altura 10,7 cm; centralizada; a inserir na versão final]
+[imagem: figuras_graficos/figura07_residuos_contra_cada_regressora.png, proporção 1,50; largura 16 cm, altura 10,7 cm; centralizada]
 
 FONTE: O autor (2026). A linha escura é uma suavização.
 
-A rejeição da normalidade, mostrada na FIGURA 6, é tratada como limitação: a aproximação de amostras grandes dispensa a normalidade dos erros, mas exige observações independentes, o que só vale em parte aqui [revisar: a relação entre o tamanho da amostra e a validade dos testes, com referência]. A rejeição do RESET e a autocorrelação positiva são limitações do modelo. Essas duas rejeições são tratadas como limitações do modelo, nos termos das subseções anteriores; a leitura dos coeficientes considera a assimetria dos resíduos (Jarque-Bera, TABELA 4).
+A rejeição da normalidade, mostrada na FIGURA 6, é tratada como limitação: a aproximação de amostras grandes dispensa a normalidade dos erros, mas exige observações independentes, o que só vale em parte aqui. A rejeição do RESET e a autocorrelação positiva são limitações do modelo. Essas duas rejeições são tratadas como limitações do modelo, nos termos das subseções anteriores; a leitura dos coeficientes considera a assimetria dos resíduos (Jarque-Bera, TABELA 4).
 
 ### 5.4 Robustez
 
@@ -381,7 +378,7 @@ Os valores da TABELA 7 são médias das 29 previsões municipais, em reais, e n�
 
 Três pontos merecem atenção. Primeiro, a associação negativa entre o Gini setorial e o salário mantém o sinal nas duas definições da variável, mas depende da forma como ela é construída e não resiste ao controle do porte. Segundo, escolaridade, industrialização e distância têm sinais estáveis nas estimativas (a significância da distância não resiste ao controle de porte nem ao erro de Newey-West pela função padrão, p = 0,2645; Apêndice A), mas o modelo linear é rejeitado pelo RESET, e os coeficientes devem ser lidos como aproximações. Terceiro, o salto industrial de Adrianópolis em 2015 é um dado publicado, mas a causa não está confirmada; a fábrica de cimento inaugurada no município em dezembro de 2015 é uma hipótese plausível, não confirmada.
 
-**Endogeneidade e variável omitida.** Há três razões para não ler os coeficientes como efeitos. Primeira, simultaneidade: salário e escolaridade se determinam juntos, porque municípios que pagam mais tendem a atrair trabalhadores mais escolarizados, e o VAB da indústria inclui a massa salarial do setor, o que liga X3 ao salário pela própria definição. Segunda, variável omitida: o porte do município tem correlação de −0,88 com o Gini e se associa ao salário, e sua inclusão muda o resultado de H3 (TABELA 5); outros fatores locais, como a composição por ocupação, não estão no modelo. Terceira, medição: a Selic real tem um só valor por ano e a distância é medida entre centroides. Sem instrumentos nem diferenças entre municípios no modelo, que ficam fora do escopo da disciplina, os resultados são associações, não efeitos causais. [revisar: interpretação a cargo do pesquisador.]
+**Endogeneidade e variável omitida.** Há três razões para não ler os coeficientes como efeitos. Primeira, simultaneidade: salário e escolaridade se determinam juntos, porque municípios que pagam mais tendem a atrair trabalhadores mais escolarizados, e o VAB da indústria inclui a massa salarial do setor, o que liga X3 ao salário pela própria definição. Segunda, variável omitida: o porte do município tem correlação de −0,88 com o Gini e se associa ao salário, e sua inclusão muda o resultado de H3 (TABELA 5); outros fatores locais, como a composição por ocupação, não estão no modelo. Terceira, medição: a Selic real tem um só valor por ano e a distância é medida entre centroides. Sem instrumentos nem diferenças entre municípios no modelo, que ficam fora do escopo da disciplina, os resultados são associações, não efeitos causais. 
 
 ### 5.8 Contribuição do trabalho
 
@@ -389,7 +386,7 @@ O trabalho contribui em três pontos. O primeiro é um painel municipal da RMC p
 
 ## 6 CONCLUSÃO
 
-Este trabalho estimou a associação entre o salário médio real dos vínculos formais e cinco características dos 29 municípios da RMC, entre 2012 e 2021, por mínimos quadrados ordinários com erros-padrão de White. A escolaridade e a participação industrial têm associações estáveis, de acordo com a literatura sobre capital humano e diferenciais entre indústrias. A concentração setorial e a distância a Curitiba deixam de ser significativas com o controle de porte (a distância também com o erro de Newey-West pela função padrão), e a Selic real tem associação positiva compatível com o efeito composição, apoiada em dez valores anuais. Para H4, rejeita-se H0 de coeficiente nulo a 5% (p = 0,0003). As limitações de forma funcional, normalidade e autocorrelação, e a natureza associativa dos resultados, impedem leitura causal. Para pesquisas futuras, sugere-se usar microdados individuais da RAIS para separar o efeito de composição do retorno da escolaridade, e estender a análise a outras regiões metropolitanas. [revisar: fechamento a cargo do pesquisador.]
+Este trabalho estimou a associação entre o salário médio real dos vínculos formais e cinco características dos 29 municípios da RMC, entre 2012 e 2021, por mínimos quadrados ordinários com erros-padrão de White. A escolaridade e a participação industrial têm associações estáveis, de acordo com a literatura sobre capital humano e diferenciais entre indústrias. A concentração setorial e a distância a Curitiba deixam de ser significativas com o controle de porte (a distância também com o erro de Newey-West pela função padrão), e a Selic real tem associação positiva compatível com o efeito composição, apoiada em dez valores anuais. Para H4, rejeita-se H0 de coeficiente nulo a 5% (p = 0,0003). As limitações de forma funcional, normalidade e autocorrelação, e a natureza associativa dos resultados, impedem leitura causal. Para pesquisas futuras, sugere-se usar microdados individuais da RAIS para separar o efeito de composição do retorno da escolaridade, e estender a análise a outras regiões metropolitanas. 
 
 Quanto às hipóteses: H1 e H2 são confirmadas no modelo principal e nas verificações de robustez, com os sinais esperados. H3 é confirmada no modelo principal, mas não com o controle de porte nem com o erro de Newey-West pela função padrão (p = 0,0718). H4 é exploratória, com sinal positivo compatível com o efeito composição. H5 é confirmada no modelo principal, mas perde significância com o erro de Newey-West pela função padrão (p = 0,2645).
 
@@ -560,7 +557,7 @@ FONTE: O autor (2026), a partir de `resultados_econometricos/autocorrelacao_por_
 FONTE: O autor (2026), a partir de `resultados_econometricos/autocorrelacao_newey_west.csv`. Estimativas de MQO iguais às da TABELA 3; só os erros-padrão mudam.
 
 
-Como verificação, os erros-padrão de Newey-West (HAC) são apresentados na TABELA A.2; a verificação aplica o estimador ao painel empilhado, ordenado por município, e é portanto uma aproximação. A correção não é aplicada ao modelo principal: com dez observações por município, o resultado depende da defasagem (função padrão do sandwich: distância com p = 0,2645; defasagem fixa de 5: p = 0,143; defasagem 1: p = 0,028). Prais-Winsten e Cochrane-Orcutt não são aplicados, porque exigem regressores estritamente exógenos, o que não se sustenta quando o nível persistente de cada município pode estar correlacionado com as variáveis do modelo (HASEGAWA, 2026c).
+Como verificação, os erros-padrão de Newey-West (HAC) são apresentados na TABELA A.2; a verificação aplica o estimador ao painel empilhado, ordenado por município; é um resultado indicativo, não válido para inferência em painel. A correção não é aplicada ao modelo principal: com dez observações por município, o resultado depende da defasagem (função padrão do sandwich: distância com p = 0,2645; defasagem fixa de 5: p = 0,143; defasagem 1: p = 0,028). Prais-Winsten e Cochrane-Orcutt não são aplicados, porque exigem regressores estritamente exógenos, o que não se sustenta quando o nível persistente de cada município pode estar correlacionado com as variáveis do modelo (HASEGAWA, 2026c).
 
 ## APÊNDICE B - Municípios da RMC (código IBGE)
 

@@ -1,5 +1,5 @@
 # =============================================================================
-# Etapa 5: autocorrelação dos resíduos, por município (testes paramétricos)
+# script 5: autocorrelação dos resíduos, por município (testes paramétricos)
 # Trabalho de Econometria I (UFPR).
 #
 # Por que por município: no painel empilhado, a defasagem de uma linha é o município
@@ -180,7 +180,7 @@ resumo_heterogeneidade <- tibble::tibble(
 readr::write_csv(por_municipio, file.path(DIR_RESULTADOS, "autocorrelacao_heterogeneidade_municipios.csv"))
 readr::write_csv(resumo_heterogeneidade, file.path(DIR_RESULTADOS, "autocorrelacao_heterogeneidade_resumo.csv"))
 
-message("Etapa 5 concluída: Durbin-Watson e Breusch-Godfrey por município gravados.")
+message("script 5 concluída: Durbin-Watson e Breusch-Godfrey por município gravados.")
 print(resumo, row.names = FALSE)
 print(resumo_heterogeneidade, row.names = FALSE)
 

@@ -1,5 +1,5 @@
 # =============================================================================
-# Etapa 7: memorial de cálculo matricial do Modelo 2
+# script 7: memorial de cálculo matricial do Modelo 2
 #
 # Reproduz, em forma matricial, a estimação do Modelo 2 por mínimos quadrados
 # ordinários e confere cada resultado contra stats::lm():
