@@ -742,6 +742,40 @@ executar_figura <- function(nome, funcao) {
                  tamanho_kb = tamanho_kb, segundos = round(segundos, 1))
 }
 
+# Mapas em fileira: dois mapas lado a lado em tamanho maior, barras de cor embaixo de cada um,
+# e a legenda de número e município no rodapé. Uma figura por par de variáveis.
+plotar_mapas_em_linha <- function(dados, mapa_sf, variaveis, arquivo) {
+  ultimo_ano <- max(dados$ano)
+  mapa_ano <- juntar_malha(dados |> filter(ano == ultimo_ano), mapa_sf)
+  contorno_curitiba <- mapa_ano |> filter(id_municipio == COD_CURITIBA)
+  if (nrow(contorno_curitiba) != 1) stop("Curitiba não encontrada na malha.", call. = FALSE)
+
+  numeracao <- numerar_municipios(dados)
+  pontos <- pontos_municipios(mapa_sf, numeracao)
+
+  especificacao <- tibble::tribble(
+    ~variavel,                ~titulo,                                           ~nome_legenda,                 ~rotulos,        ~opcao,
+    "salario_medio_real",     "Salário médio real formal",                       "R$ de 2021",                  list(fmt_reais), "C",
+    "prop_superior",          "Vínculos com ensino superior completo",           "% dos vínculos",              list(fmt_pct),   "D",
+    "dom_industrial",         "Dominância industrial (VAB da indústria)",        "% do VAB total",              list(fmt_pct),   "E",
+    "gini_setorial",          "Concentração setorial do emprego (Gini)",         "Índice (0 a 1)",              list(fmt_num2),  "G"
+  )
+  especificacao <- especificacao[match(variaveis, especificacao$variavel), ]
+  if (anyNA(especificacao$variavel)) stop("Variável desconhecida em 'variaveis'.", call. = FALSE)
+
+  mapas <- purrr::pmap(especificacao |> mutate(primeiro = TRUE),
+                       function(variavel, titulo, nome_legenda, rotulos, opcao, primeiro) {
+    mapa_individual(mapa_ano, contorno_curitiba, pontos, variavel, titulo, nome_legenda,
+                    rotulos[[1]], opcao, primeiro)
+  })
+
+  linha <- patchwork::wrap_plots(mapas, ncol = 2)
+  legenda <- painel_legenda(numeracao, titulo = "Legenda: número e município")
+  grafico <- linha / legenda + patchwork::plot_layout(heights = c(6, 1))
+  ggsave(arquivo, grafico, width = 12, height = 8.6, units = "in", dpi = 300, bg = "white")
+  arquivo
+}
+
 gerar_todas_visualizacoes <- function() {
   if (!dir.exists(DIR_FIGURAS)) dir.create(DIR_FIGURAS, recursive = TRUE)
 
@@ -755,6 +789,8 @@ gerar_todas_visualizacoes <- function() {
     "mapa_rmc_2021_quatro_variaveis_versao1.png"                 = function() plotar_mapas_estaticos(dados, mapa_sf),
     "animacao_mapa_salario_real_2012_2021_versao1.gif"                  = function() renderizar_gif_mapa(dados, mapa_sf),
     "legenda_lista_municipios_horizontal.png"                    = function() gravar_legenda(dados),
+    "mapa_linha_1_salario_escolaridade_2021.png"                 = function() plotar_mapas_em_linha(dados, mapa_sf, c("salario_medio_real", "prop_superior"), file.path(DIR_FIGURAS, "mapa_linha_1_salario_escolaridade_2021.png")),
+    "mapa_linha_2_dominancia_gini_2021.png"                     = function() plotar_mapas_em_linha(dados, mapa_sf, c("dom_industrial", "gini_setorial"), file.path(DIR_FIGURAS, "mapa_linha_2_dominancia_gini_2021.png")),
     "animacao_ranking_salario_municipios_2012_2021.gif"      = function() renderizar_gif_ranking(dados)
   )
 

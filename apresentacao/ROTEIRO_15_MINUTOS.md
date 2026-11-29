@@ -4,7 +4,7 @@ Integrantes: João Kleber Kleis Correa (GRR 20231134); Lucas Gabriel da Silva Fe
 
 Data da apresentação: 29 de novembro de 2026. Base: artigo `artigo/ARTIGO_rascunho_v2.md` e envio `envio_professor/`. Os números estão conferidos na tabela final deste arquivo. Cada fala está escrita para ser dita em cerca de 330 palavras (3 minutos). Quem apresenta pode reescrever no próprio tom, desde que mantenha os números e as ressalvas.
 
-**Divisão e tempo:** João (0:00 a 3:00), Marcos (3:00 a 6:00), Guilherme (6:00 a 9:00), Lucas (9:00 a 12:00), Vitor (12:00 a 15:00). Troca de slide: três a seis slides por pessoa. Os slides estão no artefato de Slides, na ordem abaixo (20 slides, com o 6b da legenda entre o mapa e o tempo).
+**Divisão e tempo:** João (0:00 a 3:00), Marcos (3:00 a 6:00), Guilherme (6:00 a 9:00), Lucas (9:00 a 12:00), Vitor (12:00 a 15:00). Troca de slide: três a seis slides por pessoa. Os slides estão no artefato de Slides, na ordem abaixo (19 slides, na ordem numerada neste roteiro).
 
 **Regra geral:** uma mensagem por slide. Os coeficientes são associações: nunca "efeito" nem "causa". Dizer "está associado a". Quando o número tiver quatro casas no artigo, falar com duas casas e dizer o valor exato só se perguntarem.
 
