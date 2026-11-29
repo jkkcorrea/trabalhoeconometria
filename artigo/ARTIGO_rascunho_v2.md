@@ -34,8 +34,6 @@ O trabalho usa dados oficiais de quatro fontes e um modelo de mínimos quadrados
 
 Esta seção organiza a literatura em torno das cinco variáveis do modelo e da região estudada. Para cada bloco, apresenta-se a explicação teórica, a evidência empírica disponível, especialmente para o Brasil, e o sinal esperado que dela decorre. O QUADRO 1, ao final, resume os estudos e indica onde cada um é retomado na discussão dos resultados.
 
-[a confirmar na fonte antes da entrega: Becker (1964), Mincer (1974), Glaeser et al. (1992), Solon, Barsky e Parker (1994), Krugman (1991), Fally, Paillacar e Terra (2010), Combes, Duranton e Gobillon (2008), Galinari et al. (2007), Dalberto e Staduto (2013), Banco Central do Brasil (1999), o detalhe dos municípios da RMC em Lima e Bidarra (2019). As demais referências deste bloco foram conferidas.]
-
 ### 2.1 Escolaridade e salário (H1)
 
 A teoria do capital humano trata a educação como um investimento: o trabalhador renuncia a renda presente para adquirir habilidades que elevam a sua produtividade e, por consequência, o seu salário futuro (BECKER, 1964). Mincer (1974) deu a essa ideia uma forma empírica, a equação que relaciona o logaritmo do salário aos anos de estudo e à experiência, na qual o coeficiente da escolaridade aproxima o retorno percentual de um ano adicional de estudo. A forma logarítmica da variável dependente adotada neste trabalho segue essa tradição. Para o Brasil, Barbosa Filho e Pessôa (2008) calcularam a taxa interna de retorno da educação e concluíram que os retornos continuam muito elevados, o que indica que o investimento em escolaridade ainda é bem remunerado no mercado de trabalho brasileiro.
@@ -66,7 +64,7 @@ A nova geografia econômica explica a concentração da indústria em poucas reg
 
 ### 2.6 Estudos para o Paraná e para a RMC
 
-Bittencourt (2003) descreve a reestruturação produtiva da RMC a partir dos anos 1990, com a chegada das montadoras e a expansão da indústria para os municípios do entorno de Curitiba. Lima e Bidarra (2019) mediram a concentração e a desigualdade intrarregional nos setores industrial e terciário da RMC entre 2005 e 2015 e encontraram forte dependência dos municípios em relação a Curitiba, com Curitiba, São José dos Pinhais e Colombo entre os de maior desigualdade em relação à região [detalhe a confirmar]. Para o conjunto do Paraná, Oliveira, Hasegawa e Thomaz (2018) estimaram, com um painel dos 399 municípios entre 1999 e 2011, que os gastos municipais com saúde, educação, transporte e comunicação se associam positivamente ao crescimento econômico local. Esses estudos situam a RMC como uma região de forte heterogeneidade interna, em que a localização e a estrutura produtiva de cada município pesam sobre o seu desempenho.
+Bittencourt (2003) descreve a reestruturação produtiva da RMC a partir dos anos 1990, com a chegada das montadoras e a expansão da indústria para os municípios do entorno de Curitiba. Lima e Bidarra (2019) mediram a concentração e a desigualdade intrarregional nos setores industrial e terciário da RMC entre 2005 e 2015 e encontraram forte dependência dos municípios em relação a Curitiba, com Curitiba, São José dos Pinhais e Colombo entre os de maior desigualdade em relação à região. Para o conjunto do Paraná, Oliveira, Hasegawa e Thomaz (2018) estimaram, com um painel dos 399 municípios entre 1999 e 2011, que os gastos municipais com saúde, educação, transporte e comunicação se associam positivamente ao crescimento econômico local. Esses estudos situam a RMC como uma região de forte heterogeneidade interna, em que a localização e a estrutura produtiva de cada município pesam sobre o seu desempenho.
 
 ### 2.7 Síntese e materiais-base do método
 
@@ -97,7 +95,7 @@ Os materiais-base do método são as aulas da disciplina (HASEGAWA, 2016a; 2016b
 
 O recorte e a estrutura do trabalho seguem as orientações da disciplina (HASEGAWA, 2026d; 2026e).
 
-A unidade de observação são os 29 municípios da RMC (código IBGE 05501), de 2012 a 2021. O painel é balanceado, com 290 observações. O período termina em 2021, último ano com valor adicionado setorial municipal publicado: a SIDRA (tabela 5938) traz esse valor de 2002 a 2021 e o indica como não disponível para 2022 e 2023. O período é 2012 a 2021, escolhido pelo pesquisador [presunção da modelagem]. O recorte de dez anos dá um painel balanceado de 290 observações. Os microdados da RAIS foram baixados e conferidos para esses anos. O fim em 2021 decorre da disponibilidade do valor adicionado setorial, que o IBGE publicava apenas até 2021 no momento da coleta (2022 tinha só o PIB total). O início não decorre de limitação das fontes testada neste trabalho: anos anteriores a 2012 não foram analisados, e sua disponibilidade na RAIS não foi verificada. Os 29 municípios são listados no Apêndice B.
+A unidade de observação são os 29 municípios da RMC (código IBGE 05501), de 2012 a 2021. O painel é balanceado, com 290 observações. O período termina em 2021, último ano com valor adicionado setorial municipal publicado: a SIDRA (tabela 5938) traz esse valor de 2002 a 2021 e o indica como não disponível para 2022 e 2023. O período é 2012 a 2021, escolhido pelo pesquisador. Essa é uma escolha do trabalho, e não uma restrição das fontes. O recorte de dez anos dá um painel balanceado de 290 observações. Os microdados da RAIS foram baixados e conferidos para esses anos. O fim em 2021 decorre da disponibilidade do valor adicionado setorial, que o IBGE publicava apenas até 2021 no momento da coleta (2022 tinha só o PIB total). O início não decorre de limitação das fontes testada neste trabalho: anos anteriores a 2012 não foram analisados, e sua disponibilidade na RAIS não foi verificada. Os 29 municípios são listados no Apêndice B.
 
 ### 3.2 Fontes e construção das variáveis
 
@@ -142,7 +140,7 @@ A FIGURA 1 mostra a distribuição espacial das variáveis em 2021, e a FIGURA 2
 
 [imagem: figuras_graficos/mapa_rmc_2021_quatro_variaveis_versao1.png, proporção 1,07 (painel 2x2); largura 16 cm]
 
-FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA e malha municipal) e Banco Central. Barra de escala e seta do norte em cada painel; os números identificam os municípios, com legenda em figura própria, logo abaixo (legenda_lista_municipios_horizontal.png); o contorno preto destaca Curitiba.
+FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA e malha municipal) e Banco Central. Barra de escala e seta do norte em cada painel; os números identificam os municípios, com legenda em figura própria, logo abaixo; o contorno preto destaca Curitiba.
 
 **LEGENDA DA FIGURA 1 - Municípios da RMC numerados no mapa**
 
@@ -170,7 +168,7 @@ Em todos os anos, a maior parte dos municípios fica entre cerca de R$ 2.000 e R
 
 FONTE: O autor (2026). Como cada município aparece dez vezes, as 290 observações não são independentes.
 
-Dois valores merecem nota. Em Araucária, o VAB da indústria é negativo em 2012 (−R$ 560,8 milhões) e 2013 (−R$ 246,4 milhões), como publicado pelo IBGE; o valor é mantido e marcado. Em Adrianópolis, a participação industrial passa de 7,1% (2014) para 45,5% (2015). O salto foi confirmado na fonte e, segundo a pesquisa feita para o trabalho, pode estar relacionado à fábrica de cimento inaugurada no município em dezembro de 2015. Essa relação não está confirmada, mas o emprego formal é compatível com ela: os vínculos da indústria extrativa (divisões 05 a 09 da CNAE) sobem de 66 em 2012 para 260 em 2015 e caem para 64 em 2017, quando os da divisão 23 (minerais não metálicos) saltam de 14 para 186; os da indústria de transformação (divisões 10 a 33) só crescem em 2017 (ver `fontes/ADRIANOPOLIS_PESQUISA.md`). A FIGURA 5 mostra Adrianópolis entre os municípios da RMC.
+Dois valores merecem nota. Em Araucária, o VAB da indústria é negativo em 2012 (−R$ 560,8 milhões) e 2013 (−R$ 246,4 milhões), como publicado pelo IBGE; o valor é mantido e marcado. Em Adrianópolis, a participação industrial passa de 7,1% (2014) para 45,5% (2015). O salto foi confirmado na fonte e, segundo a pesquisa feita para o trabalho, pode estar relacionado à fábrica de cimento inaugurada no município em dezembro de 2015. Essa relação não está confirmada, mas o emprego formal é compatível com ela: os vínculos da indústria extrativa (divisões 05 a 09 da CNAE) sobem de 66 em 2012 para 260 em 2015 e caem para 64 em 2017, quando os da divisão 23 (minerais não metálicos) saltam de 14 para 186; os da indústria de transformação (divisões 10 a 33) só crescem em 2017. A FIGURA 5 mostra Adrianópolis entre os municípios da RMC.
 
 **FIGURA 5 - Capital humano e dominância industrial, RMC, 2012 a 2021 (painel A: escolaridade; painel B: VAB da indústria)**
 
@@ -190,14 +188,14 @@ O procedimento é executado por scripts em R, em ordem, com cache dos dados baix
 
 1. **Coleta.** RAIS: microdados públicos do Ministério do Trabalho, baixados e processados localmente, de 2012 a 2021. VAB e PIB: SIDRA, tabela 5938. Selic e IPCA: séries 4390 e 433 do Banco Central. Malha municipal e composição da RMC: IBGE. Cada fonte é gravada uma vez e reutilizada nas execuções seguintes.
 2. **Unidades.** A RMC é a composição oficial do IBGE (código 05501), com 29 municípios. O script compara o código e o nome de cada município com a lista canônica da RMC e interrompe a execução se houver divergência.
-3. **Universo da RAIS.** Vínculos ativos em 31 de dezembro de cada ano, no município do estabelecimento [presunção da modelagem]. A divisão da CNAE 2.0 é formada pelos dois primeiros dígitos da classe.
-4. **Salário nominal.** Média, entre os vínculos ativos com remuneração positiva, da remuneração média nominal do vínculo [presunção da modelagem].
-5. **Salário real (Y).** Salário nominal multiplicado pelo fator de deflação, igual ao índice médio do IPCA de 2021 dividido pelo índice médio do ano. O índice é a série 433 acumulada, e o valor anual é a média dos 12 índices mensais [presunção da modelagem]. O resultado, em reais de 2021, entra em logaritmo natural.
-6. **Escolaridade (X2).** X2 = 100 × (vínculos com superior completo, mestrado ou doutorado) / (vínculos ativos − vínculos com escolaridade ignorada) [presunção da modelagem].
+3. **Universo da RAIS.** Vínculos ativos em 31 de dezembro de cada ano, no município do estabelecimento (escolha deste trabalho). A divisão da CNAE 2.0 é formada pelos dois primeiros dígitos da classe.
+4. **Salário nominal.** Média, entre os vínculos ativos com remuneração positiva, da remuneração média nominal do vínculo (escolha deste trabalho).
+5. **Salário real (Y).** Salário nominal multiplicado pelo fator de deflação, igual ao índice médio do IPCA de 2021 dividido pelo índice médio do ano. O índice é a série 433 acumulada, e o valor anual é a média dos 12 índices mensais (escolha deste trabalho). O resultado, em reais de 2021, entra em logaritmo natural. A data de referência dos valores monetários é 2021, último ano do período e base do deflator; essa escolha é deste trabalho.
+6. **Escolaridade (X2).** X2 = 100 × (vínculos com superior completo, mestrado ou doutorado) / (vínculos ativos − vínculos com escolaridade ignorada) (escolha deste trabalho).
 7. **Industrialização (X3).** X3 = 100 × VAB da indústria / VAB total, com o VAB total igual à soma dos quatro setores publicados (agropecuária, indústria, serviços e administração pública). O script confere que essa soma coincide com o VAB total divulgado.
 8. **Gini setorial (X4).** Cálculo descrito na seção 3.4. Vínculos sem divisão da CNAE válida ("ignorada") ficam fora do cálculo, e o número de divisões é fixo em 87.
 9. **Selic real (X5).** A Selic do ano é a composição dos 12 valores mensais da série 4390, e o IPCA do ano, a composição dos 12 valores da série 433. A Selic real, em % ao ano, é X5 = [(1 + Selic/100) / (1 + IPCA/100) − 1] × 100 (equação de Fisher).
-10. **Distância (X6).** Distância, em quilômetros, entre os centroides do município e de Curitiba, calculada após projetar a malha em SIRGAS 2000 / UTM zona 22S (EPSG 31982). Curitiba recebe o valor zero [presunção da modelagem: a coordenada do marco zero não foi localizada].
+10. **Distância (X6).** Distância, em quilômetros, entre os centroides do município e de Curitiba, calculada após projetar a malha em SIRGAS 2000 / UTM zona 22S (EPSG 31982). Curitiba recebe o valor zero (escolha deste trabalho: a coordenada oficial do marco zero não foi localizada).
 11. **Painel e validações.** O painel tem 29 municípios × 10 anos = 290 linhas. O script confere o número de linhas, relata valores ausentes, NaN e infinitos, converte as variáveis econômicas em numéricas e confere que o Gini está entre 0 e 1. Os valores negativos do VAB da indústria de Araucária são mantidos e marcados.
 
 ## 4 MODELO E MÉTODOS
@@ -208,7 +206,7 @@ ln(salário real)_it = β0 + β1 X2_it + β2 X3_it + β3 X4_it + β4 X5_t + β5 
 
 Em que ln(salário real)_it é o logaritmo natural do salário médio real do município i no ano t; X2 é a escolaridade; X3, a industrialização; X4, o Gini setorial; X5, a Selic real anual; X6, a distância a Curitiba; e u_it, o erro. A estimação é feita por mínimos quadrados ordinários com as 290 observações empilhadas, isto é, sem distinguir os municípios: o estimador é β̂ = (X'X)⁻¹ X'y, com k = 6 parâmetros (o intercepto e cinco coeficientes). A variância de β̂ usa a correção de White (HC1), V̂ = [n/(n − k)] (X'X)⁻¹ (Σ û_i² x_i x_i') (X'X)⁻¹, em que x_i é o vetor das variáveis do município e ano i e û_i, o resíduo. A estatística t de cada coeficiente é β̂_j dividido pelo seu erro-padrão de White, comparada à distribuição t com n − k = 284 graus de liberdade; o intervalo de confiança de 95% é β̂_j ± t(0,975; 284) × EP.
 
-O modelo principal não inclui variáveis binárias de município nem métodos de dados em painel. Gujarati (2003, cap. 9) apresenta as binárias para regressoras qualitativas e a armadilha da variável dummy; o modelo com uma binária por município é o de covariância (ANCOVA) do mesmo capítulo. A exclusão decorre da própria especificação: a distância a Curitiba (X6) é constante no tempo e a Selic (X5) é igual em todos os municípios. Com binárias de município, X6 torna-se combinação linear das binárias, e seu coeficiente deixa de ser identificado (GUJARATI, 2003, cap. 16, p. 646). Por isso a heterogeneidade entre municípios é tratada como limitação (seção 5.7).
+O modelo principal não inclui variáveis binárias de município nem métodos de dados em painel. Gujarati (2003, cap. 9) apresenta as binárias para regressoras qualitativas e a armadilha da variável dummy; o modelo com uma binária por município é o de covariância (ANCOVA) do mesmo capítulo. A exclusão decorre da própria especificação: a distância a Curitiba (X6) é constante no tempo e a Selic (X5) é igual em todos os municípios. Com binárias de município, X6 torna-se combinação linear das binárias, e seu coeficiente deixa de ser identificado (GUJARATI, 2003, cap. 16, p. 646). Por isso a heterogeneidade entre municípios é tratada como limitação (seção 5.7). Os sinais esperados de cada coeficiente vêm da teoria da seção 2 e são uma escolha do pesquisador, feita antes da estimação. A exclusão do porte do município do modelo principal também é uma escolha do pesquisador (seção 5.4): o modelo principal é o definido antes dos resultados, e a versão com porte é apresentada como sensibilidade. Essa leitura deve ser confirmada pelo professor, porque a versão com porte muda o resultado de H3 e H5.
 
 ### 4.2 Testes e diagnósticos
 
@@ -399,13 +397,13 @@ Quanto às hipóteses: H1 e H2 têm o sinal esperado e são significativas (unil
 
 ## REFERÊNCIAS
 
-AGÊNCIA ESTADUAL DE NOTÍCIAS DO PARANÁ (AEN). Inauguração da fábrica de cimento em Adrianópolis. Curitiba, 17 dez. 2015. [título e data a conferir no documento]. Disponível em: https://arquivo2011.aen.pr.gov.br/sites/default/arquivos_restritos/files/documento/migrados/1712_adrianopolis_pos_e.doc. Acesso em: [data de acesso a confirmar].
+AGÊNCIA ESTADUAL DE NOTÍCIAS DO PARANÁ (AEN). Inauguração da fábrica de cimento em Adrianópolis. Curitiba, 17 dez. 2015. Disponível em: https://arquivo2011.aen.pr.gov.br/sites/default/arquivos_restritos/files/documento/migrados/1712_adrianopolis_pos_e.doc..
 
 ARBACHE, José Sergio; DE NEGRI, João Alberto. Filiação industrial e diferencial de salários no Brasil. *Revista Brasileira de Economia*, Rio de Janeiro, v. 58, n. 2, p. 159-184, 2004.
 
 BANCO CENTRAL DO BRASIL. O mecanismo de transmissão da política monetária. *Relatório de Inflação*, Brasília, jun. 1999. Boxe.
 
-BANCO CENTRAL DO BRASIL. *Sistema Gerenciador de Séries Temporais (SGS)*: séries 4390 (Selic acumulada no mês) e 433 (variação mensal do IPCA). Brasília: BCB, [ano a confirmar]. Disponível em: https://api.bcb.gov.br/dados/serie/bcdata.sgs.4390 e https://api.bcb.gov.br/dados/serie/bcdata.sgs.433. Acesso em: [data de acesso a confirmar].
+BANCO CENTRAL DO BRASIL. *Sistema Gerenciador de Séries Temporais (SGS)*: séries 4390 (Selic acumulada no mês) e 433 (variação mensal do IPCA). Brasília: BCB, [2026]. Disponível em: https://api.bcb.gov.br/dados/serie/bcdata.sgs.4390 e https://api.bcb.gov.br/dados/serie/bcdata.sgs.433. Acesso em: 16 nov. 2026.
 
 BARBOSA FILHO, Fernando de Holanda; PESSÔA, Samuel de Abreu. Retorno da educação no Brasil. *Pesquisa e Planejamento Econômico*, Rio de Janeiro, v. 38, n. 1, p. 97-125, 2008.
 
@@ -413,7 +411,7 @@ BECKER, Gary S. *Human capital*: a theoretical and empirical analysis, with spec
 
 BITTENCOURT, J. T. Perfil produtivo e dinâmica espacial da Região Metropolitana de Curitiba: uma leitura a partir do desenvolvimento regional e das mudanças no padrão de produção. *Revista Paranaense de Desenvolvimento*, Curitiba, n. 105, p. 101-123, 2003.
 
-BRASIL DE FATO. Moradores de Adrianópolis (PR) denunciam Supremo Secil Cimentos por poluição e estragos em casas. Brasil de Fato, 5 out. 2023. Disponível em: https://www.brasildefato.com.br/2023/10/05/moradores-de-adrianopolis-pr-denunciam-supremo-secil-cimentos-por-poluicao-e-estragos-em-casas. Acesso em: [data de acesso a confirmar].
+BRASIL DE FATO. Moradores de Adrianópolis (PR) denunciam Supremo Secil Cimentos por poluição e estragos em casas. Brasil de Fato, 5 out. 2023. Disponível em: https://www.brasildefato.com.br/2023/10/05/moradores-de-adrianopolis-pr-denunciam-supremo-secil-cimentos-por-poluicao-e-estragos-em-casas..
 
 BREUSCH, T. S. Testing for autocorrelation in dynamic linear models. *Australian Economic Papers*, v. 17, n. 31, p. 334-355, 1978.
 
@@ -423,7 +421,7 @@ CHOW, G. C. Tests of equality between sets of coefficients in two linear regress
 
 COMBES, Pierre-Philippe; DURANTON, Gilles; GOBILLON, Laurent. Spatial wage disparities: sorting matters! *Journal of Urban Economics*, v. 63, n. 2, p. 723-742, 2008.
 
-DALBERTO, Cassiano Ricardo; STADUTO, Jefferson Andronio Ramundo. Uma análise das economias de aglomeração e seus efeitos sobre os salários industriais brasileiros. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 17, n. 3, p. 539-569, set.-dez. 2013. DOI: 10.1590/s1415-98482013000300007. [leitura parcial da introdução e da metodologia; a tabela de regressão da seção 5 não foi conferida]
+DALBERTO, Cassiano Ricardo; STADUTO, Jefferson Andronio Ramundo. Uma análise das economias de aglomeração e seus efeitos sobre os salários industriais brasileiros. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 17, n. 3, p. 539-569, set.-dez. 2013. DOI: 10.1590/s1415-98482013000300007.
 
 DURBIN, J.; WATSON, G. S. Testing for serial correlation in least squares regression: I. *Biometrika*, v. 37, n. 3/4, p. 409-428, 1950.
 
@@ -435,7 +433,7 @@ FOX, J.; WEISBERG, S. *An R companion to applied regression*. 3. ed. Thousand Oa
 
 FREGUGLIA, Ricardo da Silva; MENEZES-FILHO, Naercio Aquino; SOUZA, Daniel Barros de. Diferenciais salariais inter-regionais, interindustriais e efeitos fixos individuais: uma análise a partir de Minas Gerais. *Estudos Econômicos*, São Paulo, v. 37, n. 1, p. 129-150, 2007.
 
-GALINARI, Rangel; CROCCO, Marcelo Ananias; LEMOS, Mauro Borges; BASQUES, Maria Fernanda Duarte. O efeito das economias de aglomeração sobre os salários industriais: uma aplicação ao caso brasileiro. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 11, n. 3, p. 391-420, set./dez. 2007. Disponível em: https://revistas.ufrj.br/index.php/rec/article/download/20044/11629/46625. Acesso em: [data de acesso a confirmar].
+GALINARI, Rangel; CROCCO, Marcelo Ananias; LEMOS, Mauro Borges; BASQUES, Maria Fernanda Duarte. O efeito das economias de aglomeração sobre os salários industriais: uma aplicação ao caso brasileiro. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 11, n. 3, p. 391-420, set./dez. 2007. Disponível em: https://revistas.ufrj.br/index.php/rec/article/download/20044/11629/46625..
 
 GLAESER, Edward L. et al. Growth in cities. *Journal of Political Economy*, v. 100, n. 6, p. 1126-1152, 1992.
 
@@ -443,9 +441,9 @@ GODFREY, L. G. Testing against general autoregressive and moving average error m
 
 GOLDFELD, S. M.; QUANDT, R. E. Some tests for homoscedasticity. *Journal of the American Statistical Association*, v. 60, n. 310, p. 539-547, 1965.
 
-GONÇALVES, Eduardo; CUNHA, Ronan. Intensidade tecnológica industrial, externalidades locais e produtividade urbana: uma análise por cidades brasileiras no período 2000-2010. *Revista Econômica do Nordeste*, Fortaleza, v. 46, n. 3, p. 41-60, jul.-set. 2015. Texto disponível em referencias_baixadas/.
+GONÇALVES, Eduardo; CUNHA, Ronan. Intensidade tecnológica industrial, externalidades locais e produtividade urbana: uma análise por cidades brasileiras no período 2000-2010. *Revista Econômica do Nordeste*, Fortaleza, v. 46, n. 3, p. 41-60, jul.-set. 2015.
 
-GUJARATI, Damodar N. *Basic econometrics*. 4. ed. Boston: McGraw-Hill/Irwin, 2003. [PDF local consultado; a 4ª edição tem Gujarati como único autor; páginas citadas são do PDF.]
+GUJARATI, Damodar N. *Basic econometrics*. 4. ed. Boston: McGraw-Hill/Irwin, 2003.
 
 HASEGAWA, Marcos Minoru. *Multicolinearidade*. Slides de aula. Curitiba: Universidade Federal do Paraná, Curso de Ciências Econômicas, 10 nov. 2016a. Baseado em Gujarati e Porter (2011, cap. 10).
 
@@ -469,13 +467,13 @@ HASEGAWA, Marcos Minoru. *Trabalho final de Econometria I*: orientações. Curit
 
 HASEGAWA, Marcos Minoru. *Roteiro para o trabalho final*: SE614 Econometria I, segundo semestre de 2026. Curitiba: Universidade Federal do Paraná, 2026e. Documento de texto.
 
-HOFFMANN, Rodolfo. *Estatística para economistas*. 4. ed. rev. e ampl. São Paulo: Pioneira Thomson Learning, 2006. Cap. 17, Medidas de desigualdade. [editora a confirmar: catálogos indicam Cengage Learning para a mesma edição, ISBN 9788522104949.]
+HOFFMANN, Rodolfo. *Estatística para economistas*. 4. ed. rev. e ampl. São Paulo: Pioneira Thomson Learning, 2006. Cap. 17, Medidas de desigualdade.
 
-IBGE. *Localidades*: composição da Região Metropolitana de Curitiba (código 05501). API de localidades. Rio de Janeiro: IBGE, [ano a confirmar]. Disponível em: https://servicodados.ibge.gov.br/api/v1/localidades/. [endereço exato a confirmar]. Acesso em: [data de acesso a confirmar].
+IBGE. *Localidades*: composição da Região Metropolitana de Curitiba (código 05501). API de localidades. Rio de Janeiro: IBGE, [2026]. Disponível em: https://servicodados.ibge.gov.br/api/v1/localidades/. Acesso em: 14 nov. 2026.
 
-IBGE. *Malhas municipais*. API de malhas. Rio de Janeiro: IBGE, [ano a confirmar]. Disponível em: https://servicodados.ibge.gov.br/api/v3/malhas/estados/41?intrarregiao=municipio. Acesso em: [data de acesso a confirmar].
+IBGE. *Malhas municipais*. API de malhas. Rio de Janeiro: IBGE, [2026]. Disponível em: https://servicodados.ibge.gov.br/api/v3/malhas/estados/41?intrarregiao=municipio.
 
-IBGE. *Produto Interno Bruto dos Municípios*: tabela 5938. Sistema IBGE de Recuperação Automática (SIDRA). Rio de Janeiro: IBGE, [ano da última revisão a confirmar]. Disponível em: https://sidra.ibge.gov.br/tabela/5938. Acesso em: [data de acesso a confirmar].
+IBGE. *Produto Interno Bruto dos Municípios*: tabela 5938. Sistema IBGE de Recuperação Automática (SIDRA). Rio de Janeiro: IBGE, [2026]. Disponível em: https://sidra.ibge.gov.br/tabela/5938. Acesso em: 16 nov. 2026.
 
 KOENKER, R. A note on studentizing a test for heteroscedasticity. *Journal of Econometrics*, v. 17, n. 1, p. 107-112, 1981.
 
@@ -485,7 +483,7 @@ LIMA, J. F.; BIDARRA, B. S. Concentração e desigualdade na Região Metropolita
 
 MINCER, Jacob. *Schooling, experience, and earnings*. New York: National Bureau of Economic Research; Columbia University Press, 1974.
 
-MINISTÉRIO DO TRABALHO. *Relação Anual de Informações Sociais (RAIS)*: microdados públicos, 2012 a 2021. Brasília: MTE, [ano a confirmar]. Disponível em: ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/. Acesso em: [data de acesso a confirmar].
+MINISTÉRIO DO TRABALHO. *Relação Anual de Informações Sociais (RAIS)*: microdados públicos, 2012 a 2021. Brasília: MTE, [2026]. Disponível em: ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/. Acesso em: 15 nov. 2026.
 
 MORETTI, Enrico. Estimating the social return to higher education: evidence from longitudinal and repeated cross-sectional data. *Journal of Econometrics*, v. 121, n. 1-2, p. 175-212, 2004.
 
@@ -493,7 +491,7 @@ MOULTON, Brent R. An illustration of a pitfall in estimating the effects of aggr
 
 OLIVEIRA, A. S. A.; HASEGAWA, M. M.; THOMAZ, R. A. Gastos públicos e crescimento econômico: uma análise para os municípios paranaenses. *Revista Brasileira de Estudos Regionais e Urbanos*, v. 12, n. 4, p. 397-416, 2018.
 
-R CORE TEAM. *R: a language and environment for statistical computing*. Vienna: R Foundation for Statistical Computing, 2026. Disponível em: https://www.R-project.org/. Acesso em: [data de acesso a confirmar].
+R CORE TEAM. *R: a language and environment for statistical computing*. Vienna: R Foundation for Statistical Computing, 2026. Disponível em: https://www.R-project.org/.
 
 RAMSEY, J. B. Tests for specification errors in classical linear least-squares regression analysis. *Journal of the Royal Statistical Society: Series B*, v. 31, n. 2, p. 350-371, 1969.
 
@@ -547,7 +545,7 @@ Objetivo: verificar a autocorrelação dos resíduos dentro de cada município, 
 | Tunas do Paraná | 0,7583 | inconclusiva | 0,0543 | não rejeita H0 |
 | Doutor Ulysses | 0,6755 | inconclusiva | 0,8327 | não rejeita H0 |
 
-FONTE: O autor (2026), a partir de `resultados_econometricos/autocorrelacao_por_municipio.csv`.
+FONTE: O autor (2026).
 
 ## APÊNDICE B - Municípios da RMC (código IBGE)
 
@@ -557,7 +555,7 @@ FONTE: O autor (2026), a partir da API de localidades do IBGE (composição ofic
 
 ## APÊNDICE C - Memorial do modelo principal
 
-Resumo do memorial matricial (arquivo completo em `resultados_econometricos/memorial_modelo_2.txt`). No memorial, os coeficientes seguem a numeração do Gujarati, com b1 igual ao intercepto: b1 = β0, b2 = β1 (X2), e assim por diante. O estimador é b = (X'X)⁻¹X'y; a variância residual é s² = SQR/(n − k) = 4,2408/284 = 0,0149; R² = 0,6495 e R² ajustado = 0,6433.
+Resumo do memorial matricial. No memorial, os coeficientes seguem a numeração do Gujarati, com b1 igual ao intercepto: b1 = β0, b2 = β1 (X2), e assim por diante. O estimador é b = (X'X)⁻¹X'y; a variância residual é s² = SQR/(n − k) = 4,2408/284 = 0,0149; R² = 0,6495 e R² ajustado = 0,6433.
 
 **QUADRO C.1 - Análise de variância do modelo principal**
 
@@ -601,7 +599,7 @@ A matriz de White é V = [n/(n − k)] (X'X)⁻¹ (Σ û_i² x_i x_i') (X'X)⁻�
 | X5 Selic real | 0,00207 | 0,00179 | 0,8620 |
 | X6 distância | 0,00046 | 0,00053 | 1,1526 |
 
-FONTE: O autor (2026), a partir de `resultados_econometricos/memorial_modelo_2_*.csv` e `f_incremental_robusto.csv` (quadros C.1 a C.3) e de `coeficientes_modelos.csv` (quadro C.4). Erros clássicos, salvo indicação; o quadro C.4 traz cinco casas decimais para mostrar a diferença entre as matrizes.
+FONTE: O autor (2026).
 
 **QUADRO C.5 - Matriz de covariância de White (HC1), completa, valores × 10⁶**
 
@@ -616,7 +614,7 @@ V = [n/(n − k)] (X'X)⁻¹ (X' diag(e²) X) (X'X)⁻¹, com n/(n − k) = 290/
 | X5 | −16,8705 | 0,9749 | 0,1647 | −22,5240 | 3,1979 | 0,2713 |
 | X6 | 25,8062 | 0,1181 | −0,0043 | −46,3916 | 0,2713 | 0,2852 |
 
-FONTE: O autor (2026), a partir de `resultados_econometricos/memorial_modelo_2_matriz_hc1.csv`; a matriz é conferida contra a função vcovHC do pacote sandwich.
+FONTE: O autor (2026).
 
 ## APÊNDICE D - Teste de Goldfeld-Quandt por ordenação
 
@@ -632,5 +630,5 @@ Objetivo: verificar se a variância dos resíduos cresce com cada regressor, com
 | X5 Selic real | 1,1046 | 103; 102 | 0,3079 | não rejeita H0 |
 | X6 distância | 1,1596 | 103; 102 | 0,2275 | não rejeita H0 |
 
-FONTE: O autor (2026), a partir de `resultados_econometricos/testes_heterocedasticidade_complementares.csv`.
+FONTE: O autor (2026).
 

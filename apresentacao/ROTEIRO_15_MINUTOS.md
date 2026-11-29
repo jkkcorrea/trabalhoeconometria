@@ -30,6 +30,8 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 5, dados.** 29 municípios × 10 anos = 290 observações, em painel balanceado. Fontes: RAIS (salário, escolaridade e setor), SIDRA tabela 5938 (valor adicionado), Banco Central (Selic e IPCA) e IBGE (malha e centroides). Y está em reais de 2021.
 
+Escolhas do pesquisador, a dizer em voz alta: período 2012 a 2021; valores em reais de 2021; deflação pela média anual do IPCA; Curitiba com distância zero (a coordenada oficial do marco zero não foi localizada).
+
 **Slide 6, mapa.** Figura do salário médio real de 2021 nos 29 municípios, com Curitiba destacada.
 
 **Slide 6b, legenda.** Legenda dos números dos municípios, em slide próprio, separada do mapa.
