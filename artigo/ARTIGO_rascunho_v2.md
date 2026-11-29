@@ -1,6 +1,6 @@
 # Salário médio real formal e estrutura produtiva nos municípios da Região Metropolitana de Curitiba, 2012 a 2021
 
-**Autores:** João Kleber Kleis Correa (GRR 20231134); Lucas Gabriel da Silva Fernandes (GRR a informar); Guilherme Vieira Martins (GRR 20231093); Vitor José da Silva Oliveira (GRR 20245416); Marcos Felipe Lopes Rodrigues (GRR 20242677)
+**Autores:** João Kleber Kleis Correa (GRR 20231134); Lucas Gabriel da Silva Fernandes (GRR 20231143); Guilherme Vieira Martins (GRR 20231093); Vitor José da Silva Oliveira (GRR 20245416); Marcos Felipe Lopes Rodrigues (GRR 20242677)
 
 **Rascunho v3 (29/11/2026).** Marcações: [revisar] = interpretação ou texto para o pesquisador confirmar; [a inserir] = referência ou seção ainda não produzida; Números vêm de `envio_professor/documentacao/` e `resultados_econometricos/`.
 

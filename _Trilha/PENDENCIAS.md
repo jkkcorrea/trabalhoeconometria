@@ -8,7 +8,7 @@
 
 ## Do grupo (fazer ao final)
 - [x] Nomes completos de cada integrante (informados em 29/11/2026)
-- [x] GRR de cada integrante (informados; falta o GRR de Lucas Gabriel da Silva Fernandes)
+- [x] GRR de cada integrante (informados em 29/11/2026, incluindo Lucas Gabriel da Silva Fernandes, GRR 20231143)
 - [ ] Turma de cada integrante, se o grupo for de turmas diferentes
 
 ## Entrega (manual)

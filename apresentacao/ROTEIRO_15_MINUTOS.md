@@ -1,6 +1,6 @@
 # Roteiro da apresentação de 15 minutos (5 pessoas × 3 minutos)
 
-Integrantes: João Kleber Kleis Correa (GRR 20231134); Lucas Gabriel da Silva Fernandes (GRR a informar); Guilherme Vieira Martins (GRR 20231093); Vitor José da Silva Oliveira (GRR 20245416); Marcos Felipe Lopes Rodrigues (GRR 20242677).
+Integrantes: João Kleber Kleis Correa (GRR 20231134); Lucas Gabriel da Silva Fernandes (GRR 20231143); Guilherme Vieira Martins (GRR 20231093); Vitor José da Silva Oliveira (GRR 20245416); Marcos Felipe Lopes Rodrigues (GRR 20242677).
 
 Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números são os do envio (`envio_professor/`) e estão conferidos na tabela final deste arquivo. Os trechos entre colchetes são instruções de apresentação; as falas são sugestões, para cada pessoa reescrever no próprio tom.
 
