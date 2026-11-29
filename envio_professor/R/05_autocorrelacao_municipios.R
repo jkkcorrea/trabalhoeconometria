@@ -6,8 +6,8 @@
 # anterior, e não o ano anterior. Os testes são aplicados à série de dez anos de cada
 # município, com os resíduos do modelo principal (Modelo 2).
 #
-# Testes paramétricos (Gujarati, 4ª ed., cap. 12; slides autocorrel; Guia P2):
-#   - Durbin-Watson, com as cinco zonas de decisão do Guia P2;
+# Testes paramétricos (Gujarati, 4ª ed., cap. 12; cap. 12; material da disciplina):
+#   - Durbin-Watson, com as cinco zonas de decisão do Gujarati, tabela D.5A;
 #   - Breusch-Godfrey de ordem 1 (lmtest::bgtest, preenchimento zero como no material de 2026; n - p como sensibilidade), qui-quadrado com 1 gl;
 #   - ρ por regressão auxiliar AR(1) sem constante (descritivo).
 #
@@ -70,7 +70,7 @@ analisar_municipio <- function(df) {
   d <- sum(diff(e)^2) / sum(e^2)
   rho <- unname(stats::coef(stats::lm(e[-1] ~ 0 + e[-n])))
   # Breusch-Godfrey: o principal preenche o primeiro resíduo defasado com zero (lmtest padrão); a
-  # sensibilidade descarta esse resíduo (n - p observações, estatística (n - p) R^2, como em Gujarati, 2004).
+  # sensibilidade descarta esse resíduo (n - p observações, estatística (n - p) R^2, como em Gujarati, 2003).
   bg <- lmtest::bgtest(stats::lm(e ~ 1), order = 1)   # principal: primeiro defasado igual a zero (preenchimento do lmtest e do material de 2026 do professor)
   bg_n_p <- lmtest::bgtest(stats::lm(e ~ 1), order = 1, fill = NA)   # sensibilidade: n - p observações, como em Gujarati (2004)
   tibble::tibble(
@@ -93,7 +93,7 @@ autocorrelacao <- painel |>
   purrr::map_dfr(analisar_municipio) |>
   dplyr::mutate(
     modelo = "Modelo 2 (principal)",
-    hipotese_dw = "H0: ρ = 0 (sem autocorrelação de 1ª ordem); Ha: ρ > 0 ou ρ < 0 (zonas do Guia P2)",
+    hipotese_dw = "H0: ρ = 0 (sem autocorrelação de 1ª ordem); Ha: ρ > 0 ou ρ < 0 (zonas de decisão)",
     hipotese_bg = "H0: sem autocorrelação até a ordem 1; Ha: há autocorrelação de ordem 1 (qui-quadrado, 1 gl)"
   )
 

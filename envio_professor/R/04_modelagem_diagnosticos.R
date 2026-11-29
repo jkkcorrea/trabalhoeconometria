@@ -216,7 +216,7 @@ f_geral_robusto <- function(modelo) {
   b <- stats::coef(modelo)[-1]
   v <- sandwich::vcovHC(modelo, type = "HC1")[-1, -1, drop = FALSE]
   f_rob <- as.numeric(t(b) %*% solve(v, b)) / length(b)
-  gl_res <- modelo$df.residual   # antes do tibble: a coluna "modelo" ofuscaria o objeto
+  gl_res <- modelo$df.residual
   tibble::tibble(
     modelo = "Modelo 2 (principal)", matriz = c("clássica", "White (HC1)"),
     estatistica_f = c(cl$estatistica_f, f_rob), gl_numerador = c(cl$gl_numerador, length(b)),

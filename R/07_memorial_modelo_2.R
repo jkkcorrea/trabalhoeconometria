@@ -182,7 +182,7 @@ prev <- dplyr::bind_rows(
 
 
 # -----------------------------------------------------------------------------
-# Passo a passo de dois diagnósticos
+# Passo a passo do teste de Breusch-Pagan-Godfrey (versão estudentizada)
 # Breusch-Pagan studentizado: LM = n R^2 da regressão auxiliar de e^2 sobre X (k - 1 graus de liberdade).
 e_m <- as.numeric(y - X %*% beta)
 aux_bp <- stats::lm.fit(X, e_m^2)
@@ -191,6 +191,8 @@ LM_bp <- n * R2_bp
 gl_bp <- k - 1
 crit_bp <- stats::qchisq(1 - ALFA, gl_bp)
 p_bp <- stats::pchisq(LM_bp, gl_bp, lower.tail = FALSE)
+
+# -----------------------------------------------------------------------------
 # Memorial em texto (quatro casas decimais)
 # -----------------------------------------------------------------------------
 # Matrizes multiplicadas por 1e6 e impressas com quatro casas decimais: a escala das

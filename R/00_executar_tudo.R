@@ -44,10 +44,10 @@ CACHE_RAIS <- ""
 
 # 5. Refazer a coleta (script 01). TRUE baixa cerca de 3,5 GB da RAIS e consulta
 #    as APIs do IBGE, do Banco Central e do Ministério do Trabalho.
-#    FALSE (padrão): usa os dados já incluídos em dados_brutos/ (versionados no git).
+#    FALSE (padrão): usa os dados já incluídos em dados_brutos/ (incluídos em dados_brutos/).
 INCLUIR_EXTRACAO <- FALSE
 
-# 6. Plano B: usar só os dados já baixados (se as APIs falharem).
+# 6. Uso só dos dados já baixados, se as APIs falharem.
 #    Para ativar, DESCOMENTE a linha abaixo (apague o "# " do início da linha).
 #    Não consulta APIs nem baixa a RAIS; usa os arquivos de dados_brutos/, e o script
 #    para se algum deles estiver faltando. Os scripts 02 a 07 já leem essa pasta.
@@ -95,7 +95,7 @@ if (!nzchar(CACHE_RAIS)) {
 if (!dir.exists(BIBLIOTECA_PACOTES)) dir.create(BIBLIOTECA_PACOTES, recursive = TRUE, showWarnings = FALSE)
 
 # Os scripts filhos leem estes valores do ambiente. R_LIBS_USER só é definida se
-# o professor informou a biblioteca: definida vazia, substituiria a do próprio R.
+# se a biblioteca for informada: definida vazia, substituiria a do próprio R.
 # Se a biblioteca foi informada, as bibliotecas padrão do R continuam na lista.
 if (biblioteca_informada) {
   Sys.setenv(R_LIBS_USER = paste(unique(c(BIBLIOTECA_PACOTES, .libPaths())), collapse = .Platform$path.sep))

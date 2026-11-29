@@ -373,12 +373,12 @@ tratar_dados_mercado_trabalho <- function(dados_rais_raw) {
   }
 
   # Índice de Gini da participação setorial no emprego do município (concentração).
-  # Fórmula ensinada no Guia P2 (questão 3): G = (2 / (n^2 mu)) * soma(i * x_(i)) - 1/n - 1,
+  # Fórmula discreta do Gini (Hoffmann, 2006, cap. 17; Hasegawa, 2020): G = (2 / (n^2 mu)) * soma(i * x_(i)) - 1/n - 1,
   # com x = participação de cada divisão no total de vínculos, ordenada de forma crescente.
   # Como sum(x) = 1, mu = 1/n e a fórmula vira G = (2/n) * soma(i * x_(i)) - (n + 1)/n.
   # As 87 divisões entram com participação zero quando não têm vínculo. Usar n = 87 e tratar
   # as divisões como indivíduos segue a aula de medidas de desigualdade (Hasegawa, 2020) e
-  # Hoffmann (2006, cap. 17); o total de 87 divisões da CNAE 2.0 foi conferido no IBGE.
+  # Hoffmann (2006, cap. 17); a CNAE 2.0 tem 87 divisões, com zeros incluídos.
   if (s_divisoes > N_DIVISOES_CNAE) {
     stop("rais: ", s_divisoes, " divisões válidas, acima de ", N_DIVISOES_CNAE, " (CNAE 2.0).", call. = FALSE)
   }

@@ -36,7 +36,7 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 ## Pessoa 3 — Metodologia e diagnósticos (6:00 a 9:00)
 
-**Slide 7, modelo.** ln(salário real) = β1 + β2 X2 + β3 X3 + β4 X4 + β5 X5 + β6 X6 + u. X2 é a proporção de vínculos com superior; X3 é a participação da indústria no VAB; X4 é o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5 é a Selic real; X6 é a distância a Curitiba, em km. Estimação por MQO empilhado, com erro de White HC1.
+**Slide 7, modelo.** ln(salário real) = β0 + β1 X2 + β2 X3 + β3 X4 + β4 X5 + β5 X6 + u. X2 é a proporção de vínculos com superior; X3 é a participação da indústria no VAB; X4 é o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5 é a Selic real; X6 é a distância a Curitiba, em km. Estimação por MQO empilhado, com erro de White HC1.
 
 **Slide 8, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,33 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
 
@@ -86,7 +86,7 @@ R² ajustado de 0,6433.
 | Número no roteiro | Valor | Fonte no envio |
 |---|---|---|
 | Observações | 290 | `resultados_econometricos/coeficientes_modelos.csv` |
-| R² ajustado | 0,6433 | `resultados_econometricos/testes_diagnostico.csv` |
+| R² ajustado | 0,6433 | `resultados_econometricos/anova_f_modelo.csv` |
 | Escolaridade (White) | 0,0150, p < 0,0001 | `coeficientes_modelos.csv` (modelo principal, matriz white) |
 | Indústria (White) | 0,0055, p < 0,0001 | `coeficientes_modelos.csv` |
 | Gini (White) | −0,6548, p = 0,0001 | `coeficientes_modelos.csv` |
@@ -99,7 +99,7 @@ R² ajustado de 0,6433.
 | RESET | F = 14,49, p < 0,0001 | `resultados_econometricos/especificacao_reset.csv` |
 | Durbin-Watson, mediana | 0,25; positiva em 14 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Breusch-Godfrey (zero), municípios | 3 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
-| Previsão 2021 (média) | R$ 2.621,97 | `resultados_econometricos/previsao_media_2021.csv` e `projecao_selic_m2.csv` |
+| Previsão 2021 (média) | R$ 2.621,97 | `resultados_econometricos/projecao_selic_m2.csv` (coluna salario_previsto_corrigido, média das 29 linhas) |
 | IC da média 2021 | R$ 2.555,42 a R$ 2.688,53 | `resultados_econometricos/previsao_media_ic_2021.csv` (método delta com a matriz de White) |
 
 **Pendências deste roteiro:** nenhuma sobre números. Os slides foram montados a partir deste roteiro (ver `apresentacao/deck_fonte/project/deck.json`, com 17 slides na mesma ordem).

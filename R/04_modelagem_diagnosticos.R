@@ -9,7 +9,7 @@
 #   - heterocedasticidade: Breusch-Pagan-Godfrey na versão estudentizada de Koenker, n R^2 (bptest, studentized);
 #     a versão do Gujarati, ESS/2, dá 44,7388 (p < 0,0001) e a mesma decisão; teste de White e Goldfeld-Quandt (cap. 11);
 #     o Goldfeld-Quandt ordena as observações pela variável indicada e, havendo empate, mantém a ordem do painel;
-#   - normalidade dos resíduos: Shapiro-Wilk e gráfico Q-Q (orientação do professor);
+#   - normalidade dos resíduos: Shapiro-Wilk e gráfico Q-Q;
 #   - inferência: erros-padrão clássicos e de White (HC1), com t de n - k graus de liberdade.
 #
 # Lê:    ./dados_processados/dados_painel_rmc.rds
@@ -231,7 +231,7 @@ f_geral_robusto <- function(modelo) {
   b <- stats::coef(modelo)[-1]
   v <- sandwich::vcovHC(modelo, type = "HC1")[-1, -1, drop = FALSE]
   f_rob <- as.numeric(t(b) %*% solve(v, b)) / length(b)
-  gl_res <- modelo$df.residual   # antes do tibble: a coluna "modelo" ofuscaria o objeto
+  gl_res <- modelo$df.residual
   tibble::tibble(
     modelo = "Modelo 2 (principal)", matriz = c("clássica", "White (HC1)"),
     estatistica_f = c(cl$estatistica_f, f_rob), gl_numerador = c(cl$gl_numerador, length(b)),

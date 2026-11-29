@@ -265,7 +265,7 @@ gravar("04_diagnosticos.md", c(
   md(tab_mres), "",
   "A cauda positiva dos resíduos vem de Adrianópolis (2012 a 2016) e de Araucária (2012 a 2014), municípios com participação industrial atípica; isso ajuda a explicar a assimetria e a curtose que o Shapiro-Wilk rejeita.", "",
   "## Intervalo da média da previsão de 2021 (ponto médio dos regressores)", "", md(tab_pmed), "",
-  "Os intervalos acima são de ln(salário) para um município com os regressores nas médias de 2021. Não se aplicam às médias em reais das 29 previsões municipais (tabela de previsão por cenário), que não têm intervalo: são dois objetos distintos, e a retransformação por exp() do intervalo não leva a correção de viés.", "",
+  paste0("Os intervalos acima são de ln(salário) para um município com os regressores nas médias de 2021. A média das 29 previsões municipais, em reais, tem intervalo de 95% de R$ ", f2(res("previsao_media_ic_2021.csv")$ic95_inf[1]), " a R$ ", f2(res("previsao_media_ic_2021.csv")$ic95_sup[1]), " (método delta com a matriz de White; previsao_media_ic_2021.csv). Os dois objetos são distintos, e a retransformação por exp() do intervalo do ponto médio não leva a correção de viés."), "",
   "## Reespecificação da forma funcional", "", md(tab_reesp), "",
   "Os quadrados de X2 e X3 usam as variáveis centradas na média. A inclusão do logaritmo dos vínculos ativos (porte do município) reduz bastante a estatística do RESET, o que indica que parte da não linearidade vem de uma variável omitida. O RESET ainda rejeita em todas as versões. O modelo principal permanece como o definido nas orientações; as versões ampliadas são sensibilidade.", ""
 ))
@@ -335,7 +335,7 @@ gravar("../LEIAME.md", c(
   "# Trabalho de Econometria I: envio", "",
   "Modelo principal: MQO empilhado para 29 municípios da RMC, 2012 a 2021 (290 observações), com erros-padrão de White.", "",
   "## Como reproduzir", "",
-  "1. Rode `Rscript R/00_executar_tudo.R` a partir desta pasta; ele executa os scripts 02 a 07 em ordem.",
+  "1. Preencha `CAMINHO_DO_PROJETO` no início de `R/00_executar_tudo.R` com a pasta desta cópia, e rode `Rscript R/00_executar_tudo.R`; ele executa os scripts 02 a 07 em ordem.",
   "2. Os dados brutos estão em `dados_brutos/` (cache das APIs e da RAIS); os scripts não consultam a internet quando o cache existe.", "",
   "## Conteúdo", "",
   "- `R/`: scripts 02 a 07 (tratamento, figuras, modelo, autocorrelação, especificação e memorial).",

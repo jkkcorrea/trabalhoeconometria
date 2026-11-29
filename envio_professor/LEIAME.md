@@ -4,7 +4,7 @@ Modelo principal: MQO empilhado para 29 municípios da RMC, 2012 a 2021 (290 obs
 
 ## Como reproduzir
 
-1. Rode `Rscript R/00_executar_tudo.R` a partir desta pasta; ele executa os scripts 02 a 07 em ordem.
+1. Preencha `CAMINHO_DO_PROJETO` no início de `R/00_executar_tudo.R` com a pasta desta cópia, e rode `Rscript R/00_executar_tudo.R`; ele executa os scripts 02 a 07 em ordem.
 2. Os dados brutos estão em `dados_brutos/` (cache das APIs e da RAIS); os scripts não consultam a internet quando o cache existe.
 
 ## Conteúdo

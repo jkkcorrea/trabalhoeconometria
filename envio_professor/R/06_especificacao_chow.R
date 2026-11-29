@@ -5,17 +5,18 @@
 # Modelo principal: MQO empilhado (Modelo 2).
 #
 # Conteúdo:
-#   - gráfico das variáveis no tempo (escolha do corte do teste de Chow, orientação do professor);
+#   - gráfico das variáveis no tempo (escolha do corte do teste de Chow);
 #   - RESET de Ramsey (Gujarati, cap. 13) e LM para tendência linear do ano;
 #   - teste de Chow com o corte indicado pelo gráfico (2017) e com o corte anterior (2016), para comparação;
 #   - robustez da X4: Gini com 87 divisões e Gini só com as divisões com vínculo;
 #   - projeção para 2021 com a Selic observada e ±1 p.p. (previsão matricial), com a correção
-#     do viés da retransformação exp(ln) pelo fator exp(s²/2) (orientação do professor de explicar a correção).
+#     do viés da retransformação exp(ln) pelo fator exp(s²/2).
 #
 # Lê:    ./dados_processados/dados_painel_rmc.rds; ./dados_brutos/rais.rds (checagem do Gini)
 # Grava: ./resultados_econometricos/especificacao_reset.csv, especificacao_lm_tendencia.csv,
 #        chow_quebra_periodo.csv, medida_gini_checagem.csv, robustez_x4_definicao_gini.csv, robustez_porte_e_negativos.csv, reespecificacao_forma_funcional.csv,
-#        projecao_selic_m2.csv, previsao_media_2021.csv, efeito_selic_m2.csv
+#        projecao_selic_m2.csv, previsao_media_2021.csv, previsao_media_ic_2021.csv,
+#        previsao_ponto_medio_2021.csv, efeito_selic_m2.csv
 #        ./figuras_graficos/diag6_variaveis_no_tempo.png
 # =============================================================================
 
@@ -115,7 +116,7 @@ chow_corte <- function(corte) {
   sqr_sr <- sum(stats::residuals(m1)^2) + sum(stats::residuals(m2)^2)
   k <- length(stats::coef(modelo2))
   n1 <- nrow(parte1); n2 <- nrow(parte2)
-  indicado <- corte == ANO_CORTE   # calculado antes do tibble, para não ser ofuscado pela coluna 'corte'
+  indicado <- corte == ANO_CORTE   # calculado antes do tibble.
   f <- ((sqr_r - sqr_sr) / k) / (sqr_sr / (n1 + n2 - 2 * k))
   gl_1 <- k; gl_2 <- n1 + n2 - 2 * k
   p <- stats::pf(f, gl_1, gl_2, lower.tail = FALSE)
@@ -291,6 +292,19 @@ ic_media <- purrr::map_dfr(seq_len(nrow(cenarios)), function(k) {
   )
 })
 readr::write_csv(ic_media, file.path(DIR_RESULTADOS, "previsao_media_ic_2021.csv"))
+
+# Ponto médio: regressores nas médias de 2021 (um município com a média dos regressores). Intervalo
+# de 95% de ln(salário) com a matriz de White e com a matriz clássica; retransformação por exp().
+x_medio <- colMeans(stats::model.matrix(stats::delete.response(stats::terms(modelo2)), data = dplyr::filter(painel, ano == ano_ref)))
+ln_medio <- sum(x_medio * stats::coef(modelo2))
+ep_w <- sqrt(as.numeric(t(x_medio) %*% V_white %*% x_medio))
+ep_c <- sqrt(as.numeric(t(x_medio) %*% stats::vcov(modelo2) %*% x_medio))
+ponto_medio <- tibble::tibble(
+  matriz = c("white", "classica"), ln_previsto = ln_medio, ep_ln = c(ep_w, ep_c),
+  ic95_inf_ln = ln_medio - t_previsao * c(ep_w, ep_c), ic95_sup_ln = ln_medio + t_previsao * c(ep_w, ep_c),
+  salario_exp_inf = exp(ic95_inf_ln), salario_exp_central = exp(ln_medio), salario_exp_sup = exp(ic95_sup_ln)
+)
+readr::write_csv(ponto_medio, file.path(DIR_RESULTADOS, "previsao_ponto_medio_2021.csv"))
 
 # Efeito da Selic: coeficiente com erro de White (HC1), gl = n - k; efeito percentual = exp(b) - 1.
 ct_w <- lmtest::coeftest(modelo2, vcov. = sandwich::vcovHC(modelo2, type = "HC1"))
