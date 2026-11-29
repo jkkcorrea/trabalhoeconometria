@@ -42,9 +42,9 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 8, modelo.** Justificativas: o Gini sobre divisões setoriais é a fórmula discreta de Hoffmann (cap. 17) aplicada a divisões; sem binárias de município, porque a distância é constante no tempo e a Selic é igual em todos os municípios (Gujarati, cap. 9). ln(salário real) = β0 + β1 X2 + β2 X3 + β3 X4 + β4 X5 + β5 X6 + u. X2 é a proporção de vínculos com superior; X3 é a participação da indústria no VAB; X4 é o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5 é a Selic real; X6 é a distância a Curitiba, em km. Estimação por MQO empilhado, com erro de White HC1.
 
-**Slide 9, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,33 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
+**Slide 9, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,3265 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
 
-**Slide 10, autocorrelação.** Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
+**Slide 10, autocorrelação.** Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 4. Autocorrelação declarada como limitação.
 
 *Fala sugerida:* "Os erros-padrão de White corrigem a heterocedasticidade. A autocorrelação e a forma funcional não são corrigidas e entram como limitações."
 
@@ -63,7 +63,7 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 R² ajustado de 0,6433.
 
-**Slide 12, robustez.** Gini e porte: o log dos vínculos ativos reduz o RESET de 14,49 para 3,98 e torna o Gini e a distância não significativos. Diversificação e localização não resistem ao controle de porte.
+**Slide 12, robustez.** Gini e porte: o log dos vínculos ativos reduz o RESET de 14,4857 para 3,9843 e torna o Gini e a distância não significativos. Diversificação e localização não resistem ao controle de porte.
 
 **Slide 13, previsão de 2021.** Média prevista de R$ 2.621,97 para a Selic observada (−5,11%), e intervalo de 95% do ponto médio dos regressores de 2021 de R$ 2.502 a R$ 2.633 (matriz de White). Previsão dentro da amostra, sem validação fora dela.
 
@@ -98,11 +98,11 @@ R² ajustado de 0,6433.
 | Gini (White) | −0,6548, p = 0,0001 | `coeficientes_modelos.csv` |
 | Selic real (White) | 0,0065, p = 0,0003 | `coeficientes_modelos.csv` |
 | Distância (White) | −0,0016, p = 0,0033 | `coeficientes_modelos.csv` |
-| FIV máximo | 2,33 | `resultados_econometricos/vif_tolerancia.csv` |
+| FIV máximo | 2,3265 | `resultados_econometricos/vif_tolerancia.csv` |
 | Breusch-Pagan | p = 0,0363 | `resultados_econometricos/testes_diagnostico.csv` |
-| Goldfeld-Quandt, X3 (25%) | F = 1,64, p = 0,0067 | `resultados_econometricos/testes_heterocedasticidade_complementares.csv` |
+| Goldfeld-Quandt, X3 (25%) | F = 1,6365, p = 0,0067 | `resultados_econometricos/testes_heterocedasticidade_complementares.csv` |
 | Shapiro-Wilk | W = 0,8618 | `resultados_econometricos/normalidade_residuos.csv` |
-| RESET | F = 14,49, p < 0,0001 | `resultados_econometricos/especificacao_reset.csv` |
+| RESET | F = 14,4857, p < 0,0001 | `resultados_econometricos/especificacao_reset.csv` |
 | Durbin-Watson, mediana | 0,25; positiva em 14 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Breusch-Godfrey (zero), municípios | 3 de 29 | `resultados_econometricos/autocorrelacao_resumo.csv` |
 | Previsão 2021 (média) | R$ 2.621,97 | `resultados_econometricos/projecao_selic_m2.csv` (coluna salario_previsto_corrigido, média das 29 linhas) |

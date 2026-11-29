@@ -28,7 +28,7 @@ Critério: rejeita-se H0 no coeficiente quando p < 0,05.
 | MQO e álgebra matricial | estimação e memorial | caps. 6 e 7 |
 | Erros-padrão de White (HC1) | inferência | cap. 11, p. 442 em diante |
 | Multicolinearidade (FIV e tolerância) | diagnóstico | cap. 10 |
-| Breusch-Pagan-Godfrey (versão estudentizada, n R²) | heterocedasticidade | cap. 11, pp. 439 e 440; a versão ESS/2 do livro dá 44,74, com a mesma decisão |
+| Breusch-Pagan-Godfrey (versão estudentizada, n R²) | heterocedasticidade | cap. 11, pp. 439 e 440; a versão ESS/2 do livro dá 44,7388, com a mesma decisão |
 | Goldfeld-Quandt | heterocedasticidade | cap. 11, pp. 436 a 440 |
 | Teste geral de White | heterocedasticidade | cap. 11 e aula de heterocedasticidade |
 | Shapiro-Wilk e gráfico Q-Q | normalidade dos resíduos | Shapiro-Wilk e Jarque-Bera (HASEGAWA, 2026a) |

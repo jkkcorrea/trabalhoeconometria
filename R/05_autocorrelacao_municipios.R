@@ -81,7 +81,9 @@ analisar_municipio <- function(df) {
   # Breusch-Godfrey: o principal preenche o primeiro resíduo defasado com zero (lmtest padrão); a
   # sensibilidade descarta esse resíduo (n - p observações, estatística (n - p) R^2, como em Gujarati, 2003).
   bg <- lmtest::bgtest(stats::lm(e ~ 1), order = 1)   # principal: primeiro defasado igual a zero (preenchimento do lmtest e do material de 2026 do professor)
-  bg_n_p <- lmtest::bgtest(stats::lm(e ~ 1), order = 1, fill = NA)   # sensibilidade: n - p observações, como em Gujarati (2003)
+  # sensibilidade: (n - p) R² da regressão de e_t sobre uma constante e e_{t-1}, com n - p = 9 pares (Gujarati, cap. 12)
+  r2_np <- summary(stats::lm(e[-1] ~ e[-n]))$r.squared
+  bg_n_p_p <- stats::pchisq((n - 1) * r2_np, 1, lower.tail = FALSE)
   tibble::tibble(
     id_municipio = df$id_municipio[1],
     nome_municipio = df$nome_municipio[1],
@@ -93,7 +95,7 @@ analisar_municipio <- function(df) {
     breusch_godfrey_gl = unname(bg$parameter),
     breusch_godfrey_p = bg$p.value,
     breusch_godfrey_decisao = ifelse(bg$p.value < 0.05, "rejeita H0", "não rejeita H0"),
-    breusch_godfrey_p_sensibilidade_n_p = bg_n_p$p.value
+    breusch_godfrey_p_sensibilidade_n_p = bg_n_p_p
   )
 }
 

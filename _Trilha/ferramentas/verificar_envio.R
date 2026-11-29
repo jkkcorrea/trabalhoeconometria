@@ -316,6 +316,25 @@ registrar("D2", "Estatística de Shapiro-Wilk escrita na documentação igual ao
           sprintf("valor esperado %s", f4(nor$estatistica[1])))
 
 # ============================== E. Resumo final ==================================
+# Chow robusto (binárias de período, interações e HC1, seis restrições) e intervalo individual no ponto médio
+dch <- painel; dch$D <- as.numeric(dch$ano > 2017)
+mch <- stats::lm(ln_salario_real ~ D + prop_superior + dom_industrial + gini_setorial + selic_real + dist_curitiba_km + D:prop_superior + D:dom_industrial + D:gini_setorial + D:selic_real + D:dist_curitiba_km, data = dch)
+nch <- grep("^D(:|$)", names(stats::coef(mch)), value = TRUE)
+bch <- stats::coef(mch)[nch]
+F_chow_rob <- as.numeric(t(bch) %*% solve(sandwich::vcovHC(mch, type = "HC1")[nch, nch, drop = FALSE]) %*% bch) / length(nch)
+chr <- le("resultados_econometricos/chow_robusto_binarias_periodo.csv")
+registrar("C21", "Chow robusto (binárias de período, HC1, seis restrições) recalculado",
+          abs(F_chow_rob - chr$estatistica_f[1]) < 1e-06,
+          sprintf("calculado %.4f; no arquivo %.4f", F_chow_rob, chr$estatistica_f[1]))
+x21 <- colMeans(X[painel$ano == 2021, ])
+ep_cm <- sqrt(as.numeric(t(x21) %*% (s2 * XtX_inv) %*% x21))
+ep_ind <- sqrt(s2 + ep_cm^2)
+pmr <- le("resultados_econometricos/previsao_ponto_medio_2021.csv")
+pmc <- pmr[pmr$matriz == "classica", ]
+registrar("C22", "Intervalo individual do ponto médio de 2021 (erro clássico) recalculado",
+          abs((sum(x21 * b) - stats::qt(0.975, gl) * ep_ind) - pmc$ic95_individual_inf_ln) < 1e-08,
+          sprintf("limite inferior calculado %.4f; no arquivo %.4f", sum(x21 * b) - stats::qt(0.975, gl) * ep_ind, pmc$ic95_individual_inf_ln))
+
 status_ok <- sum(resultado$situacao == "APROVADA"); total <- nrow(resultado)
 rodape <- sprintf("%d de %d verificações aprovadas.", status_ok, total)
 cab <- c("# Verificação do envio", "",

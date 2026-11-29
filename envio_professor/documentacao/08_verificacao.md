@@ -33,5 +33,7 @@ Verificação independente. Recalcula por álgebra matricial e pelas fórmulas e
 | C18 | Intervalo da média da previsão (matriz de White, regressores médios de 2021) recalculado | APROVADA | limite inferior calculado 7.8250; no arquivo 7.8250 |
 | D1 | Coeficiente de X2 (erro de White) escrito na documentação igual ao CSV | APROVADA | valor esperado 0,0150 |
 | D2 | Estatística de Shapiro-Wilk escrita na documentação igual ao CSV | APROVADA | valor esperado 0,8618 |
+| C21 | Chow robusto (binárias de período, HC1, seis restrições) recalculado | APROVADA | calculado 1.5396; no arquivo 1.5396 |
+| C22 | Intervalo individual do ponto médio de 2021 (erro clássico) recalculado | APROVADA | limite inferior calculado 7.6077; no arquivo 7.6077 |
 
-29 de 29 verificações aprovadas.
+31 de 31 verificações aprovadas.

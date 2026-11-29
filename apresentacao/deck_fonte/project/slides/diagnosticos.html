@@ -2,14 +2,14 @@
 <h2>Os testes do modelo</h2>
 <table class="compacta">
 <tr><th>Teste</th><th>Resultado</th><th>Decisão a 5%</th></tr>
-<tr><td>FIV máximo</td><td>2,33</td><td>sem multicolinearidade</td></tr>
-<tr><td>White (20 termos)</td><td>χ² = 94,15, p &lt; 0,0001</td><td>heterocedasticidade</td></tr>
+<tr><td>FIV máximo</td><td>2,3265</td><td>sem multicolinearidade</td></tr>
+<tr><td>White (20 termos)</td><td>χ² = 94,1532, p &lt; 0,0001</td><td>heterocedasticidade</td></tr>
 <tr><td>Breusch-Pagan</td><td>p = 0,0363</td><td>heterocedasticidade</td></tr>
 <tr><td>Goldfeld-Quandt, ordenado por X3 (fração de 0,25)</td><td>p = 0,0067</td><td>heterocedasticidade</td></tr>
 <tr><td>Goldfeld-Quandt, ordenado pela distância (fração de 0,25)</td><td>p = 0,2275</td><td>não rejeita</td></tr>
-<tr><td>Jarque-Bera (assimetria e curtose)</td><td>JB = 514,42, p &lt; 0,0001</td><td>normalidade rejeitada</td></tr>
+<tr><td>Jarque-Bera (assimetria e curtose)</td><td>JB = 514,4155, p &lt; 0,0001</td><td>normalidade rejeitada</td></tr>
 <tr><td>Shapiro-Wilk</td><td>W = 0,8618</td><td>normalidade rejeitada</td></tr>
-<tr><td>RESET</td><td>F = 14,49, p &lt; 0,0001</td><td>forma linear rejeitada</td></tr>
+<tr><td>RESET</td><td>F = 14,4857, p &lt; 0,0001</td><td>forma linear rejeitada</td></tr>
 </table>
 <p class="legenda">Erros-padrão de White corrigem a heterocedasticidade. Normalidade e forma funcional ficam como limitações.</p>
 <aside>Guilherme (7:00 a 8:00). Os valores são os do envio (documentacao/04_diagnosticos.md). O Goldfeld-Quandt usa fração central de 0,25 omitida, como nos materiais da disciplina.</aside>

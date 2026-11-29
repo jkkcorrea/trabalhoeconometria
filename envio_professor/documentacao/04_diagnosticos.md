@@ -44,6 +44,15 @@ A autocorrelação é declarada como limitação. Não há correção de painel 
 | 2012-2017 x 2018-2021 | indicado pelo gráfico | 1,6026 | 6; 278 | 0,1463 | não rejeita H0 |
 | 2012-2016 x 2017-2021 | comparação | 1,7863 | 6; 278 | 0,1018 | não rejeita H0 |
 
+Chow robusto: o mesmo teste com binárias de período e interações de cada regressor com o período (seis restrições, incluindo o intercepto), com a matriz HC1 no lugar da clássica. Com erro clássico, o resultado coincide com o do Chow acima.
+
+| Corte | F robusto (HC1) | gl | p-valor | Decisão |
+|---|---|---|---|---|
+| 2017 | 1,5396 | 6; 278 | 0,1652 | não rejeita H0 |
+| 2016 | 1,3723 | 6; 278 | 0,2257 | não rejeita H0 |
+
+Intervalo individual no ponto médio dos regressores de 2021 (erro clássico): ln previsto = 7,8505; intervalo de 95% para o valor individual de ln(salário) = [7,6077; 8,0933], ou R$ 2013,55 a R$ 3272,46 por exp(). A linha da matriz de White usa o erro de White da média e é apresentada só como comparação.
+
 O corte de 2017 foi escolhido a partir do gráfico das variáveis médias no tempo (figuras_graficos/figura02_medias_anuais_variaveis_2012_2021.png). O corte de 2016 aparece para comparação; em nenhum dos dois há quebra a 5%.
 
 LM para tendência linear do ano: estatística 0,3768, gl 1, p-valor 0,5393 (não rejeita H0).
@@ -54,7 +63,7 @@ F = 14,4857 (gl 2; 282), p-valor < 0,0001: rejeita a forma funcional linear. Dec
 
 ## Normalidade dos resíduos
 
-Shapiro-Wilk W = 0,8618, p-valor < 0,0001: rejeita a normalidade. O gráfico Q-Q (figuras_graficos/figura06_qq_residuos_modelo_principal.png) mostra desvio nas duas caudas. A aproximação de amostras grandes também exige observações independentes, o que não vale aqui: a maior parte da soma de quadrados dos resíduos está entre municípios. A limitação é declarada.
+Shapiro-Wilk W = 0,8618, p-valor < 0,0001: rejeita a normalidade. O gráfico Q-Q (figuras_graficos/figura06_qq_residuos_modelo_principal.png) mostra desvio nas duas caudas. A aproximação de amostras grandes também exige observações independentes, o que não vale aqui: a dependência entre observações de um mesmo município não é tratada pelo erro de White. A limitação é declarada.
 
 ## Heterocedasticidade
 

@@ -312,9 +312,8 @@ ponto_medio <- tibble::tibble(
 )
 # Intervalo individual (valor previsto para um município): ep² = σ² + ep_clássico², porque a
 # previsão individual soma a variância do erro à variância da média prevista (Gujarati, cap. 5).
-ep_individual <- sqrt(stats::sigma(modelo2)^2 + ep_c^2)
 ponto_medio <- dplyr::mutate(ponto_medio,
-  ep_individual_classico = ep_individual,
+  ep_individual = sqrt(stats::sigma(modelo2)^2 + ep_ln^2),
   ic95_individual_inf_ln = ln_previsto - t_previsao * ep_individual,
   ic95_individual_sup_ln = ln_previsto + t_previsao * ep_individual,
   individual_exp_inf = exp(ic95_individual_inf_ln), individual_exp_sup = exp(ic95_individual_sup_ln)

@@ -28,6 +28,10 @@ anova <- res("anova_f_modelo.csv")
 reset <- res("especificacao_reset.csv")
 lm_t <- res("especificacao_lm_tendencia.csv")
 chow <- res("chow_quebra_periodo.csv")
+chow_rob <- res("chow_robusto_binarias_periodo.csv")
+pm <- res("previsao_ponto_medio_2021.csv")
+tab_chow_rob <- data.frame(Corte = chow_rob$corte, `F robusto (HC1)` = f4(chow_rob$estatistica_f), gl = chow_rob$gl, `p-valor` = fp(chow_rob$p_valor), Decisão = chow_rob$decisao_5pct, check.names = FALSE)
+pm_classica <- pm[pm$matriz == "classica", ]
 gini_chk <- res("medida_gini_checagem.csv")
 rob <- res("robustez_x4_definicao_gini.csv")
 rob2 <- res("robustez_porte_e_negativos.csv")
@@ -194,7 +198,7 @@ gravar("02_especificacao_e_metodos.md", c(
   "| MQO e álgebra matricial | estimação e memorial | caps. 6 e 7 |",
   "| Erros-padrão de White (HC1) | inferência | cap. 11, p. 442 em diante |",
   "| Multicolinearidade (FIV e tolerância) | diagnóstico | cap. 10 |",
-  "| Breusch-Pagan-Godfrey (versão estudentizada, n R²) | heterocedasticidade | cap. 11, pp. 439 e 440; a versão ESS/2 do livro dá 44,74, com a mesma decisão |",
+  "| Breusch-Pagan-Godfrey (versão estudentizada, n R²) | heterocedasticidade | cap. 11, pp. 439 e 440; a versão ESS/2 do livro dá 44,7388, com a mesma decisão |",
   "| Goldfeld-Quandt | heterocedasticidade | cap. 11, pp. 436 a 440 |",
   "| Teste geral de White | heterocedasticidade | cap. 11 e aula de heterocedasticidade |",
   "| Shapiro-Wilk e gráfico Q-Q | normalidade dos resíduos | Shapiro-Wilk e Jarque-Bera (HASEGAWA, 2026a) |",
@@ -220,7 +224,7 @@ gravar("03_resultados_modelos.md", c(
           f4(efeito$ic95_sup_ln[1]), efeito$gl[1], fp(efeito$p_valor[1])), "",
   "## Robustez da X4: definição do Gini", "", md(tab_rob), "",
   "## Robustez adicional: porte do município e VAB da indústria negativo", "", md(tab_rob2), "",
-  sprintf("O Gini setorial tem correlação de %s com o logaritmo dos vínculos ativos do município: ele acompanha o porte. Com esse controle, o coeficiente do Gini perde a significância e muda de sinal, e o da distância perde a significância. Sem as duas observações de Araucária com VAB da indústria negativo, o sinal e a significância do Gini se mantêm.", format(round(rob2$cor_gini_ln_vinculos[1], 2), decimal.mark = ",")), "",
+  sprintf("O Gini setorial tem correlação de %s com o logaritmo dos vínculos ativos do município: ele acompanha o porte. Com esse controle, o coeficiente do Gini perde a significância e muda de sinal, e o da distância perde a significância. Sem as duas observações de Araucária com VAB da indústria negativo, o sinal e a significância do Gini se mantêm.", f4(rob2$cor_gini_ln_vinculos[1])), "",
   "A definição com as 87 divisões (zeros incluídos) é a usada no modelo principal. A versão só com as divisões que têm vínculo é apresentada como verificação; a definição adotada é a da aula sobre medidas de desigualdade (HASEGAWA, 2020) e de Hoffmann (2006, cap. 17).", "",
   sprintf("Correlação entre o Gini e o número de divisões com vínculo: %s.", f4(gini_chk$valor[1])), "",
   "## Projeção de 2021", "", md(tab_proj), "",
@@ -240,13 +244,17 @@ gravar("04_diagnosticos.md", c(
   md(tab_aut_res), "",
   "A autocorrelação é declarada como limitação. Não há correção de painel no modelo principal.", "",
   "## Quebra estrutural (Chow)", "", md(tab_chow), "",
+  "Chow robusto: o mesmo teste com binárias de período e interações de cada regressor com o período (seis restrições, incluindo o intercepto), com a matriz HC1 no lugar da clássica. Com erro clássico, o resultado coincide com o do Chow acima.", "",
+  md(tab_chow_rob), "",
+  sprintf("Intervalo individual no ponto médio dos regressores de 2021 (erro clássico): ln previsto = %s; intervalo de 95%% para o valor individual de ln(salário) = [%s; %s], ou R$ %s a R$ %s por exp(). A linha da matriz de White usa o erro de White da média e é apresentada só como comparação.",
+          f4(pm_classica$ln_previsto[1]), f4(pm_classica$ic95_individual_inf_ln[1]), f4(pm_classica$ic95_individual_sup_ln[1]), f2(pm_classica$individual_exp_inf[1]), f2(pm_classica$individual_exp_sup[1])), "",
   "O corte de 2017 foi escolhido a partir do gráfico das variáveis médias no tempo (figuras_graficos/figura02_medias_anuais_variaveis_2012_2021.png). O corte de 2016 aparece para comparação; em nenhum dos dois há quebra a 5%.", "",
   sprintf("LM para tendência linear do ano: estatística %s, gl %s, p-valor %s (%s).",
           f4(lm_t$estatistica[1]), lm_t$gl[1], fp(lm_t$p_valor[1]), lm_t$decisao_5pct[1]), "",
   "## Forma funcional (RESET)", "",
   sprintf("F = %s (gl %s), p-valor %s: rejeita a forma funcional linear. Declarado como limitação do modelo.", f4(reset$estatistica_f[1]), reset$gl[1], fp(reset$p_valor[1])), "",
   "## Normalidade dos resíduos", "",
-  sprintf("Shapiro-Wilk W = %s, p-valor %s: rejeita a normalidade. O gráfico Q-Q (figuras_graficos/figura06_qq_residuos_modelo_principal.png) mostra desvio nas duas caudas. A aproximação de amostras grandes também exige observações independentes, o que não vale aqui: a maior parte da soma de quadrados dos resíduos está entre municípios. A limitação é declarada.",
+  sprintf("Shapiro-Wilk W = %s, p-valor %s: rejeita a normalidade. O gráfico Q-Q (figuras_graficos/figura06_qq_residuos_modelo_principal.png) mostra desvio nas duas caudas. A aproximação de amostras grandes também exige observações independentes, o que não vale aqui: a dependência entre observações de um mesmo município não é tratada pelo erro de White. A limitação é declarada.",
           f4(norm$estatistica[1]), fp(norm$p_valor[1])), "",
   "## Heterocedasticidade", "", md(tab_test), "",
   "A inferência usa erros-padrão de White (HC1), que não dependem da forma da variância.", "",
@@ -270,9 +278,9 @@ gravar("05_limitacoes.md", c(
   "# Limitações", "",
   "- Desenho observacional: os coeficientes indicam associações, não efeitos causais.",
   "- A forma funcional linear é rejeitada pelo RESET; os coeficientes devem ser lidos com essa ressalva.",
-  "- A normalidade dos resíduos é rejeitada pelo Shapiro-Wilk e pelo Jarque-Bera (assimetria 1,74; curtose 8,52). Os desvios são grandes, não pequenos; por isso a inferência t e F é aproximada e a não normalidade é tratada como limitação.",
-  "- O porte do município é uma variável omitida relevante: o Gini setorial tem correlação de -0,88 com o logaritmo dos vínculos ativos e, com esse controle, perde a significância e muda de sinal (robustez_porte_e_negativos.csv). Salário e escolaridade podem se determinar juntos, e o VAB da indústria contém a massa salarial; os resultados são associações.",
-  "- O Breusch-Godfrey é aplicado à série de resíduos de cada município (constante e resíduo defasado), versão reduzida, porque a série tem dez anos; rejeita em 3 municípios com o primeiro resíduo defasado preenchido com zero (teste principal); com n − p observações, como em Gujarati, rejeita em 5. O resultado é sensível a esse tratamento com apenas dez observações.",
+  sprintf("- A normalidade dos resíduos é rejeitada pelo Shapiro-Wilk e pelo Jarque-Bera (assimetria %s; curtose %s). Em amostras grandes, a rejeição pode refletir desvios sem importância prática; por isso a não normalidade é tratada como limitação, e a inferência t e F é apoiada na aproximação de amostras grandes.", f4(norm$assimetria[1]), f4(norm$curtose[1])),
+  "- O porte do município é uma variável omitida relevante: o Gini setorial tem correlação de -0,8843 com o logaritmo dos vínculos ativos e, com esse controle, perde a significância e muda de sinal (robustez_porte_e_negativos.csv). Salário e escolaridade podem se determinar juntos, e o VAB da indústria contém a massa salarial; os resultados são associações.",
+  sprintf("- O Breusch-Godfrey é aplicado à série de resíduos de cada município (constante e resíduo defasado), versão reduzida, porque a série tem dez anos; rejeita em 3 municípios com o primeiro resíduo defasado preenchido com zero (teste principal); com n − p = 9 pares (regressão de e_t sobre constante e e_t−1, (n − p)·R², como em Gujarati), rejeita em %s. O resultado é sensível a esse tratamento com apenas dez observações.", aut_res$breusch_godfrey_rejeita_n_p[1]),
   "- Autocorrelação dentro dos municípios: o Durbin-Watson e o Breusch-Godfrey indicam autocorrelação em parte dos municípios. Não há correção no modelo principal; a limitação é declarada.",
   "- O Gini (X4) usa as 87 divisões da CNAE como unidades, com zeros incluídos. A aula e Hoffmann aplicam a medida a indivíduos; a adaptação é nossa. O índice depende do número de divisões com vínculo (correlação de −0,95).",
   "- A Selic (X5) tem 10 valores distintos, um por ano. Seu coeficiente trata 290 observações como independentes e tende a superestimar a precisão.",
