@@ -12,9 +12,11 @@ Data da apresentação: 29 de novembro de 2026. Base: artigo `artigo/ARTIGO_rasc
 
 ## Bloco 1 — Introdução e hipóteses (0:00 a 3:00) — João Kleber Kleis Correa
 
+**Slides que lê:** 1 (título), 2 (pergunta) e 3 (hipóteses).
+
 **Slide 1, título.** Salário médio real formal e estrutura produtiva dos municípios da RMC, 2012 a 2021.
 
-*Fala:* "Bom dia. Somos o grupo de Econometria I da UFPR. Este trabalho estima a associação entre o salário médio real formal e a estrutura produtiva dos 29 municípios da Região Metropolitana de Curitiba, de 2012 a 2021. Eu sou o João. Apresento a pergunta e as hipóteses, e depois passo a palavra aos colegas."
+*Fala:* "Somos o grupo de Econometria I da UFPR. Este trabalho estima a associação entre o salário médio real formal e a estrutura produtiva dos 29 municípios da Região Metropolitana de Curitiba, de 2012 a 2021. Eu sou o João. Apresento a pergunta e as hipóteses, e depois passo a palavra aos colegas."
 
 **Slide 2, pergunta.** "Por que o salário médio formal varia tanto dentro de uma mesma região metropolitana?" O salário médio real foi de R$ 1.792,70 no menor município e de R$ 4.501,12 no maior, entre 2012 e 2021.
 
@@ -29,6 +31,8 @@ Data da apresentação: 29 de novembro de 2026. Base: artigo `artigo/ARTIGO_rasc
 ---
 
 ## Bloco 2 — Revisão da literatura e dados (3:00 a 6:00) — Marcos Felipe Lopes Rodrigues
+
+**Slides que lê:** 4 (literatura), 5 (dados), 6 (mapa) e 7 (gráfico no tempo).
 
 **Slide 4, literatura.** Tabela com os blocos de H1 a H5 e um estudo central por bloco: Becker (1964) e Mincer (1974), com Moretti (2004), para escolaridade; Arbache e De Negri (2004) para a indústria; Glaeser et al. (1992) e Gonçalves e Cunha (2015) para diversificação; Solon, Barsky e Parker (1994) para juros e composição; Krugman (1991) e Fally, Paillacar e Terra (2010) para localização.
 
@@ -46,10 +50,6 @@ Data da apresentação: 29 de novembro de 2026. Base: artigo `artigo/ARTIGO_rasc
 
 *Fala:* "Este é o mapa de 2021. Cada painel tem a sua escala de cor, e Curitiba está com o contorno preto. Não leia o mapa como causa: ele mostra onde estão os valores de cada variável naquele ano."
 
-**Slide 6b, legenda.** Números dos municípios e nomes, em figura separada do mapa.
-
-*Fala:* "Os números do mapa estão nesta legenda. Ela fica separada para o mapa não ficar carregado."
-
 **Slide 7, o que o gráfico no tempo mostra.** Média simples dos 29 municípios: R$ 2.488,78 em 2012, pico de R$ 2.740,91 em 2017 e R$ 2.564,37 em 2021, 3% acima de 2012. A Selic real chega a 7,28% em 2016 e 6,81% em 2017, e fica negativa em 2020 e 2021. A linha tracejada marca o corte de Chow em 2017, que não rejeita quebra estrutural (p = 0,1463).
 
 *Fala:* "A linha de média sobe até 2017 e cai depois. A Selic real sobe até 2016 e 2017 e fica negativa em 2020 e 2021. Entre 2014 e 2017, o total de vínculos ativos cai 7,7%. Testamos uma quebra estrutural em 2017 e não encontramos quebra. Passo para o Guilherme, que explica o modelo."
@@ -59,6 +59,8 @@ Data da apresentação: 29 de novembro de 2026. Base: artigo `artigo/ARTIGO_rasc
 ---
 
 ## Bloco 3 — Metodologia e diagnósticos (6:00 a 9:00) — Guilherme Vieira Martins
+
+**Slides que lê:** 8 (modelo), 9 (testes) e 10 (autocorrelação).
 
 **Slide 8, modelo.** Equação: ln(salário real) = β0 + β1 X2 + β2 X3 + β3 X4 + β4 X5 + β5 X6 + u. X2 é a proporção de vínculos com superior completo; X3, a participação da indústria no valor adicionado; X4, o Gini setorial, com 87 divisões da CNAE e zeros incluídos; X5, a Selic real; X6, a distância a Curitiba, em km. Estimação por MQO com as 290 observações empilhadas, com erro de White (HC1).
 
@@ -80,6 +82,8 @@ Data da apresentação: 29 de novembro de 2026. Base: artigo `artigo/ARTIGO_rasc
 
 ## Bloco 4 — Resultados, robustez e previsão (9:00 a 12:00) — Lucas Gabriel da Silva Fernandes
 
+**Slides que lê:** 11 (resultados), 12 (robustez) e 13 (previsão).
+
 **Slide 11, resultados.** Tabela com os cinco coeficientes do modelo principal, com erro de White: escolaridade +0,0150 (p < 0,0001); indústria +0,0055 (p < 0,0001); Gini −0,6548 (p = 0,0001); Selic real +0,0065 (p = 0,0003); distância −0,0016 (p = 0,0033). R² ajustado de 0,6433.
 
 *Fala:* "Lemos a tabela linha a linha. Escolaridade: mais um ponto percentual de vínculos com superior associa-se a salário cerca de 1,5% maior. Indústria: mais um ponto percentual de participação no valor adicionado associa-se a salário cerca de 0,55% maior (as duas leituras seguem a regra 100 × coeficiente da seção 3.2 do artigo). O Gini tem sinal negativo, com coeficiente de −0,6548. A Selic está associada a salário cerca de 0,66% maior por ponto percentual. A distância está associada a salário cerca de 1,6% menor a cada 10 km (100 × 10 × −0,0016, pela mesma regra). O R² ajustado é 0,6433."
@@ -97,6 +101,8 @@ Data da apresentação: 29 de novembro de 2026. Base: artigo `artigo/ARTIGO_rasc
 ---
 
 ## Bloco 5 — Discussão, limitações e conclusão (12:00 a 15:00) — Vitor José da Silva Oliveira
+
+**Slides que lê:** 14 (discussão), 15 (Adrianópolis), 16 (limitações), 17 (contribuição), 18 (conclusão) e 19 (referências).
 
 **Slide 14, discussão.** Uma linha por hipótese. H1 (escolaridade): estável; concorda com o capital humano e com Moretti (2004), com a ressalva de composição. H2 (indústria): estável; concorda com Arbache e De Negri (2004); o VAB inclui a massa salarial. H3 (Gini): não resiste ao porte; mede principalmente o tamanho do mercado local (correlação de −0,9497 com o número de divisões). H4 (Selic): positiva, compatível com o efeito composição. H5 (distância): não resiste ao controle de porte; os municípios distantes são também os menores.
 
@@ -189,4 +195,4 @@ Data da apresentação: 29 de novembro de 2026. Base: artigo `artigo/ARTIGO_rasc
 | Intervalo individual, ponto médio (clássico) | R$ 2.014 a R$ 3.272 | `resultados_econometricos/previsao_ponto_medio_2021.csv` |
 | Adrianópolis, VAB industrial | 7,1% (2014) e 45,5% (2015) | `fontes/ADRIANOPOLIS_PESQUISA.md` (fonte interna, não citada) |
 
-**Pendências deste roteiro:** nenhuma sobre números. A ordem dos slides segue o `apresentacao/deck_fonte/project/deck.json`, com 20 slides: o 6b é a legenda separada do mapa.
+**Pendências deste roteiro:** nenhuma sobre números. A ordem dos slides segue o `apresentacao/deck_fonte/project/deck.json`, com 19 slides, numerados de 1 a 19 neste roteiro.
