@@ -1,6 +1,6 @@
 # Salário médio real formal e estrutura produtiva nos municípios da Região Metropolitana de Curitiba, 2012 a 2021
 
-**Autores:** [nomes completos e GRR de cada integrante: a levantar do grupo; serão preenchidos ao final]
+**Autores:** João Kleber Kleis Correa (GRR 20231134); Lucas Gabriel da Silva Fernandes (GRR a informar); Guilherme Vieira Martins (GRR 20231093); Vitor José da Silva Oliveira (GRR 20245416); Marcos Felipe Lopes Rodrigues (GRR 20242677)
 
 **Rascunho v3 (29/11/2026).** Marcações: [revisar] = interpretação ou texto para o pesquisador confirmar; [a inserir] = referência ou seção ainda não produzida; Números vêm de `envio_professor/documentacao/` e `resultados_econometricos/`.
 
@@ -126,8 +126,8 @@ A TABELA 2 apresenta as estatísticas descritivas das variáveis.
 
 | Variável | Média | Desvio-padrão | Mínimo | Máximo |
 |---|---|---|---|
-| Salário médio real (R$ de 2021) | 2.651,25 | 564,88 | 1.792,70 | 4.501,12 |
-| ln do salário real | 7,8609 | 0,2050 | 7,4915 | 8,4121 |
+| Salário médio real (R$ de 2021) | 2.651,25 | 589,05 | 1.792,70 | 4.501,12 |
+| ln do salário real | 7,8609 | 0,2046 | 7,4915 | 8,4121 |
 | X2 escolaridade (%) | 15,2523 | 5,7988 | 2,7798 | 35,9181 |
 | X3 industrialização (%) | 25,6705 | 16,4609 | −14,0686 | 67,5915 |
 | X4 Gini setorial | 0,8537 | 0,0668 | 0,7328 | 0,9740 |
@@ -174,7 +174,7 @@ FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA) e Banco Central. Os triân
 
 ### 3.4 Construção do Gini setorial
 
-Para cada município e ano, cada divisão da CNAE recebe a participação x_i de seus vínculos ativos no total do município; divisões sem vínculo recebem zero. As 87 participações são ordenadas em ordem crescente, e o índice é calculado pela fórmula G = (2/n) Σ i·x_i − (n+1)/n, com n = 87 (HOFFMANN, 2006, p. 340-341; HASEGAWA, 2020, slides 21 e 22). O índice vai de 0 (vínculos igualmente distribuídos entre as divisões) a valores próximos de 1 (máximo de 86/87 = 0,989). A medida é uma adaptação: Hoffmann a aplica a pessoas ou empresas, e aqui as unidades são divisões setoriais. Ela depende fortemente do número de divisões com vínculo (correlação de −0,95). Como verificação, o Gini foi calculado só com as divisões que têm vínculo; o coeficiente é −0,638 (p = 0,0011), com o mesmo sinal e significância.
+Para cada município e ano, cada divisão da CNAE recebe a participação x_i de seus vínculos ativos no total do município; divisões sem vínculo recebem zero. As 87 participações são ordenadas em ordem crescente, e o índice é calculado pela fórmula G = (2/n) Σ i·x_i − (n+1)/n, com n = 87 (HOFFMANN, 2006, p. 340-341; HASEGAWA, 2020, slides 21 e 22). O índice vai de 0 (vínculos igualmente distribuídos entre as divisões) a valores próximos de 1 (máximo de 86/87 = 0,9885). A medida é uma adaptação: Hoffmann a aplica a pessoas ou empresas, e aqui as unidades são divisões setoriais. Ela depende fortemente do número de divisões com vínculo (correlação de −0,95). Como verificação, o Gini foi calculado só com as divisões que têm vínculo; o coeficiente é −0,638 (p = 0,0011), com o mesmo sinal e significância.
 
 A aplicação do Gini às divisões setoriais segue a fórmula discreta apresentada na aula sobre medidas de desigualdade (HASEGAWA, 2020, slides 21 e 22) e em Hoffmann (2006, cap. 17). Hoffmann (2006, cap. 17) define o índice discreto para qualquer variável ordenada e não negativa; a renda é apenas o exemplo mais usado. Aqui X_i é o número de vínculos de cada divisão, e o índice mede a dispersão relativa do emprego entre divisões. Essa leitura é uma adaptação: o princípio de Pigou-Dalton, que a aula usa para desigualdade entre pessoas (HASEGAWA, 2020), não se transfere diretamente para divisões setoriais. Por isso o Gini é lido como concentração setorial, e a adaptação é declarada como limitação (seção 5.7).
 

@@ -7,8 +7,8 @@
 - [ ] Porte fora do modelo principal (escolha do pesquisador; o professor deve confirmar a leitura).
 
 ## Do grupo (fazer ao final)
-- [ ] Nomes completos de cada integrante
-- [ ] GRR (número da universidade) de cada integrante
+- [x] Nomes completos de cada integrante (informados em 29/11/2026)
+- [x] GRR de cada integrante (informados; falta o GRR de Lucas Gabriel da Silva Fernandes)
 - [ ] Turma de cada integrante, se o grupo for de turmas diferentes
 
 ## Entrega (manual)
