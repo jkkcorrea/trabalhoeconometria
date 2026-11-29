@@ -97,7 +97,7 @@ Os materiais-base do método são as aulas da disciplina (HASEGAWA, 2016a; 2016b
 
 O recorte e a estrutura do trabalho seguem as orientações da disciplina (HASEGAWA, 2026d; 2026e).
 
-A unidade de observação são os 29 municípios da RMC (código IBGE 05501), de 2012 a 2021. O painel é balanceado, com 290 observações. O período termina em 2021, último ano com valor adicionado setorial municipal publicado: a SIDRA (tabela 5938) traz esse valor de 2002 a 2021 e o indica como não disponível para 2022 e 2023. O início em 2012 é escolha do pesquisador. Os 29 municípios são listados no Apêndice B.
+A unidade de observação são os 29 municípios da RMC (código IBGE 05501), de 2012 a 2021. O painel é balanceado, com 290 observações. O período termina em 2021, último ano com valor adicionado setorial municipal publicado: a SIDRA (tabela 5938) traz esse valor de 2002 a 2021 e o indica como não disponível para 2022 e 2023. O início em 2012 é escolha do pesquisador [presunção da modelagem], e tem três razões: os microdados da RAIS foram baixados e conferidos para os anos de 2012 a 2021; o recorte de dez anos dá um painel balanceado de 290 observações, com as mesmas variáveis em todos os anos; e em 2022 o IBGE publicava apenas o PIB total, sem o valor adicionado setorial de que X3 depende. Anos anteriores a 2012 não foram analisados. Os 29 municípios são listados no Apêndice B.
 
 ### 3.2 Fontes e construção das variáveis
 
@@ -140,9 +140,15 @@ A FIGURA 1 mostra a distribuição espacial das variáveis em 2021, e a FIGURA 2
 
 **FIGURA 1 - Distribuição espacial das variáveis centrais dos 29 municípios da RMC, 2021**
 
-[imagem: figuras_graficos/figura01_mapa_rmc_2021_quatro_variaveis.png, proporção 1,07 (painel 2x2); largura 16 cm]
+[imagem: figuras_graficos/mapa_rmc_2021_quatro_variaveis_versao1.png, proporção 1,07 (painel 2x2); largura 16 cm]
 
-FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA e malha municipal) e Banco Central. Barra de escala e seta do norte em cada painel; os números identificam os municípios, com legenda em figura própria (legenda_lista_municipios_vertical.png); o contorno preto destaca Curitiba.
+FONTE: O autor (2026), a partir de RAIS, IBGE (SIDRA e malha municipal) e Banco Central. Barra de escala e seta do norte em cada painel; os números identificam os municípios, com legenda em figura própria, logo abaixo (legenda_lista_municipios_horizontal.png); o contorno preto destaca Curitiba.
+
+**LEGENDA DA FIGURA 1 - Municípios da RMC numerados no mapa**
+
+[imagem: figuras_graficos/legenda_lista_municipios_horizontal.png; largura 16 cm]
+
+FONTE: O autor (2026). Numeração dos municípios usada no mapa da FIGURA 1.
 
 **FIGURA 2 - Médias anuais das variáveis do modelo, RMC, 2012 a 2021**
 
@@ -212,8 +218,8 @@ Em cada teste, H0 e Ha são explicitadas e a decisão é tomada a 5%:
 - **Heterocedasticidade:** Breusch-Pagan-Godfrey (BREUSCH; PAGAN, 1979; KOENKER, 1981; GUJARATI; PORTER, 2011 apud HASEGAWA, 2016b), na versão estudentizada (n·R²; a versão ESS/2 de GUJARATI, 2003, p. 439 do PDF, dá 44,74, p < 0,0001, com a mesma decisão), com H0 de variância constante e Ha de variância que depende das regressoras, o teste geral de White (regressão auxiliar com os regressores, seus quadrados e produtos cruzados) e Goldfeld-Quandt (GUJARATI; PORTER, 2011 apud HASEGAWA, 2016b), com a amostra ordenada pela distância e, como verificação, por cada regressor, e fração central de 0,25 omitida (HASEGAWA, 2026b).
 - **Normalidade dos resíduos:** Shapiro-Wilk (SHAPIRO; WILK, 1965), com H0 de normalidade e Ha de não normalidade, complementado pelo gráfico quantil-quantil (Q-Q). Quando a normalidade é rejeitada, a assimetria e a curtose são examinadas em conjunto pelo teste de Jarque-Bera (HASEGAWA, 2026a), que testa assimetria igual a zero e curtose igual a 3. A transformação logarítmica de Y, já adotada, é a correção indicada para assimetria à direita. Em amostras grandes, a rejeição pode refletir desvios sem importância prática (HASEGAWA, 2026a); por isso a não normalidade é tratada como limitação, e a inferência t e F é apoiada na aproximação de amostras grandes (seção 5.3).
 - **Forma funcional:** RESET de Ramsey (RAMSEY, 1969; HASEGAWA, 2022; GUJARATI, 2003, cap. 13), com potências 2 e 3 dos valores ajustados, com H0 de forma linear correta. Como o RESET rejeita, o modelo é reestimado com os quadrados de X2 e X3 (centrados na média) e com o logaritmo dos vínculos ativos como controle de porte, e o RESET é repetido (TABELA 6); os resíduos são examinados contra cada regressor (FIGURA 7). Conforme a aula de especificação, a rejeição do RESET é tratada revisando a especificação, com termos quadráticos e variáveis omitidas (HASEGAWA, 2022). Esses ajustes são testados na TABELA 6; o modelo principal mantém a especificação definida antes dos resultados, e a rejeição é declarada como limitação (seção 5.3).
-- **Estabilidade:** teste de Chow para quebra estrutural (CHOW, 1960; HASEGAWA, 2024), com o corte em 2017 escolhido a partir do gráfico das médias anuais (FIGURA 2), e em 2016 para comparação; teste LM de acréscimo da tendência linear do ano, que trata a tendência omitida como acréscimo de variável (HASEGAWA, 2022). O corte de 2017 foi escolhido pelo gráfico das médias anuais (FIGURA 2); o corte de 2016 é apresentado para comparação.
-- **Autocorrelação:** Durbin-Watson (DURBIN; WATSON, 1950; 1951; GUJARATI; PORTER, 2011 apud HASEGAWA, 2017), com dL = 0,243 e dU = 2,822 da tabela D.5A de Gujarati (2003) (n = 10, k = 5, 5%), e Breusch-Godfrey de ordem 1 (BREUSCH, 1978; GODFREY, 1978; GUJARATI; PORTER, 2011 apud HASEGAWA, 2017), com o primeiro resíduo defasado preenchido com zero no teste principal, aplicados à série de cada município (APÊNDICE A). Como verificação, o Durbin-Watson também é calculado com os resíduos centrados na média de cada município, para separar a dependência de um ano para o seguinte da diferença persistente entre municípios.
+- **Estabilidade:** teste de Chow para quebra estrutural (CHOW, 1960; HASEGAWA, 2024), com o corte em 2017 escolhido a partir do gráfico das médias anuais (FIGURA 2), e em 2016 para comparação; teste LM de acréscimo da tendência linear do ano, que trata a tendência omitida como acréscimo de variável (HASEGAWA, 2022). O corte de 2017 foi escolhido pelo gráfico das médias anuais (FIGURA 2); o corte de 2016 é apresentado para comparação. O teste é repetido com binárias de período e interações de cada regressor com o período (Chow robusto: seis restrições, incluindo o intercepto, com a matriz HC1 de White); com erro clássico, o resultado coincide com o do Chow acima (HASEGAWA, 2024).
+- **Autocorrelação:** Durbin-Watson (DURBIN; WATSON, 1950; 1951; GUJARATI; PORTER, 2011 apud HASEGAWA, 2017), com dL = 0,243 e dU = 2,822 da tabela D.5A de Gujarati (2003) (n = 10, k = 5, 5%), e Breusch-Godfrey de ordem 1 (BREUSCH, 1978; GODFREY, 1978; GUJARATI; PORTER, 2011 apud HASEGAWA, 2017), com o primeiro resíduo defasado preenchido com zero no teste principal, aplicados à série de cada município (APÊNDICE A).
 
 As estatísticas e as regras de decisão de cada teste são as seguintes (n = 290, k = 6, salvo indicação):
 
@@ -224,7 +230,7 @@ As estatísticas e as regras de decisão de cada teste são as seguintes (n = 29
 - **RESET:** F do acréscimo das potências 2 e 3 dos valores ajustados ao modelo, com 2 e 282 graus de liberdade. Rejeita H0 (forma linear correta) se o p-valor for menor que 5%.
 - **Chow:** F = [(SQR_R − SQR₁ − SQR₂) / k] / [(SQR₁ + SQR₂) / (n − 2k)], com SQR_R do modelo para todo o período e SQR₁ e SQR₂ dos modelos de 2012 a 2017 e de 2018 a 2021 (corte em 2017; o corte de 2016 compara 2012 a 2016 com 2017 a 2021); graus de liberdade 6 e 278. H0: os coeficientes são iguais nos dois períodos.
 - **Durbin-Watson:** d = Σ_{t=2}^{10} (û_t − û_{t−1})² / Σ_{t=1}^{10} û_t², calculado com os resíduos de cada município. Zonas de decisão: d < dL, autocorrelação positiva; d > 4 − dL, autocorrelação negativa; dU < d < 4 − dU, não se rejeita a ausência de autocorrelação; nas demais, o teste é inconclusivo. Como dU = 2,822 é maior que 2, a zona de não rejeição é vazia para n = 10 e k' = 5. A tabela supõe uma regressão com 10 observações e 5 regressores; aqui os resíduos vêm do modelo de 290 observações, e dL e dU são aproximações. Pela relação aproximada d ≈ 2(1 − ρ), a mediana de 0,25 corresponde a ρ ≈ 0,87, enquanto a ρ auxiliar mediana é 0,73 (Apêndice A).
-- **Breusch-Godfrey de ordem 1:** LM da regressão auxiliar do resíduo de cada município sobre uma constante e o resíduo defasado, com o primeiro resíduo defasado preenchido com zero (padrão do `lmtest`, usado no teste principal; HASEGAWA, 2026c), e distribuição qui-quadrado de 1 grau de liberdade. Como sensibilidade, a regressão usa n − p = 9 observações e estatística (n − p)·R², como em GUJARATI (2003, cap. 12). É uma versão reduzida do teste, sem os regressores, porque a série de cada município tem dez anos. Com preenchimento zero, rejeitam 3 municípios; com n − p, rejeitam 5, o que mostra a sensibilidade do teste com dez observações. Os resíduos entram centrados na média de cada município (regressão de e sobre uma constante); a centragem remove o nível de cada município e mede a dependência dentro da série, por isso o resultado não é diretamente comparável ao do Durbin-Watson, que usa os resíduos sem centrar.
+- **Breusch-Godfrey de ordem 1:** LM da regressão auxiliar do resíduo de cada município sobre uma constante e o resíduo defasado, com o primeiro resíduo defasado preenchido com zero (padrão do `lmtest`, usado no teste principal; HASEGAWA, 2026c), e distribuição qui-quadrado de 1 grau de liberdade. Como sensibilidade, a regressão usa n − p = 9 observações e estatística (n − p)·R², como em GUJARATI (2003, cap. 12). É uma versão reduzida do teste, sem os regressores, porque a série de cada município tem dez anos. Com preenchimento zero, rejeitam 3 municípios; com n − p, rejeitam 5, o que mostra a sensibilidade do teste com dez observações.
 - **White:** (WHITE, 1980) LM = n·R² da regressão auxiliar de û² sobre os regressores, seus quadrados e produtos cruzados (20 termos), com distribuição qui-quadrado de 20 graus de liberdade.
 - **F geral com erro de White:** F = b'V⁻¹b / q, com b as q = 5 inclinações e V o bloco correspondente da matriz HC1.
 
@@ -255,11 +261,11 @@ O F geral com a matriz de White (HC1) é 92,8340 (gl 5 e 284; p < 0,0001), próx
 
 ### 5.2 Hipóteses
 
-A decisão de cada hipótese usa o teste t com erro de White, a 5%. Ressalva geral: as observações de um mesmo município não são independentes (72,9% da soma de quadrados dos resíduos está entre municípios), e o erro de White não trata essa dependência; os p-valores, sobretudo os de X5 (10 valores distintos) e X6 (29 valores), tendem a ser otimistas.
+A decisão de cada hipótese usa o teste t com erro de White, a 5%. Ressalva geral: o erro de White não trata a correlação entre observações de um mesmo município, e os p-valores, sobretudo os de X5 (10 valores distintos) e X6 (29 valores), tendem a ser otimistas.
 
 - **H1 (escolaridade, positiva):** rejeita-se H0 (p < 0,0001), com o sinal esperado. Coeficiente de +0,0150.
 - **H2 (industrialização, positiva):** rejeita-se H0 (p < 0,0001), com o sinal esperado. Coeficiente de +0,0055.
-- **H3 (diversificação, Gini negativo):** rejeita-se H0 no modelo principal (p = 0,0001), com o sinal esperado. Coeficiente de −0,6548; com as divisões com vínculo, −0,638 (p = 0,0011). Ressalva: com o logaritmo dos vínculos ativos como controle de porte, o coeficiente deixa de ser significativo e muda de sinal (seção 5.4); com o erro de Newey-West pela função padrão, o p-valor é 0,0718 (Apêndice A).
+- **H3 (diversificação, Gini negativo):** rejeita-se H0 no modelo principal (p = 0,0001), com o sinal esperado. Coeficiente de −0,6548; com as divisões com vínculo, −0,638 (p = 0,0011). Ressalva: com o logaritmo dos vínculos ativos como controle de porte, o coeficiente deixa de ser significativo e muda de sinal (seção 5.4).
 - **H4 (Selic, exploratória):** rejeita-se H0 (p = 0,0003), com coeficiente positivo de +0,0065 (cerca de 0,66% por ponto percentual). Ressalva: a Selic tem 10 valores distintos (um por ano), o que limita a precisão do coeficiente.
 - **H5 (distância, negativa):** rejeita-se H0 no modelo principal (p = 0,0033), com o sinal esperado. Coeficiente de −0,0016 por km. Ressalva: com o controle de porte, o coeficiente cai para −0,0007 (p = 0,1748) e deixa de ser significativo (seção 5.4).
 
@@ -282,9 +288,10 @@ A TABELA 4 resume os diagnósticos do modelo principal; o APÊNDICE D traz o Gol
 | RESET | F = 14,4857 (gl 2 e 282), p < 0,0001 | rejeita forma linear |
 | Chow (corte em 2017) | F = 1,6026 (gl 6 e 278), p = 0,1463 | não rejeita quebra |
 | Chow (corte em 2016) | F = 1,7863, p = 0,1018 | não rejeita quebra |
+| Chow robusto, binárias de período e HC1 (corte em 2017) | F = 1,5396 (gl 6 e 278), p = 0,1652 | não rejeita quebra |
+| Chow robusto, binárias de período e HC1 (corte em 2016) | F = 1,3723 (gl 6 e 278), p = 0,2257 | não rejeita quebra |
 | LM de acréscimo de tendência linear (ano) | LM = 0,3768 (gl 1), p = 0,5393 | não rejeita |
 | Durbin-Watson por município | mediana 0,2504 | positiva em 14 de 29 municípios; 15 inconclusivos |
-| Durbin-Watson com resíduos centrados por município | mediana 1,1598 | 1 município abaixo de dL |
 | Breusch-Godfrey por município (preenchimento zero) | rejeita em 3 de 29 | APÊNDICE A |
 
 FONTE: O autor (2026). Detalhes por município no APÊNDICE A.
@@ -301,7 +308,7 @@ FONTE: O autor (2026).
 
 - **Heterocedasticidade (rejeitada):** os estimadores de mínimos quadrados continuam não tendenciosos, mas perdem eficiência e os testes t e F usuais podem deixar de valer (HASEGAWA, 2016b; 2017). Por isso a inferência usa erros-padrão de White. O Breusch-Pagan e o White rejeitam a homocedasticidade; o Goldfeld-Quandt ordenado pela distância não rejeita, mas tem pouco poder quando a variância não cresce com essa variável, e ordenado pela industrialização (X3) ele rejeita (p = 0,0067), indício de que a variância dos resíduos está ligada à industrialização; das cinco ordenações, só essa rejeita.
 - **Forma funcional (RESET rejeita):** a relação linear em logaritmo pode omitir termos ou variáveis (HASEGAWA, 2022). Os coeficientes são lidos como aproximações lineares. O porte do município explica parte da não linearidade: ao incluir o logaritmo dos vínculos ativos, o F do RESET cai de 14,49 para 3,98 e o R² ajustado sobe de 0,6433 para 0,6744, mas o RESET ainda rejeita (TABELA 6).
-- **Autocorrelação positiva (14 de 29 municípios; 15 inconclusivos):** os estimadores de MQO deixam de ser eficientes, e a não tendenciosidade depende de as regressoras serem estritamente exógenas, condição que não se verifica com segurança aqui, a variância residual tende a ser subestimada e os testes t e F perdem validade (HASEGAWA, 2017). Como dU = 2,822 é maior que 2, a tabela D.5A não tem zona de não rejeição para n = 10 e k' = 5, e cada município fica em autocorrelação positiva ou inconclusivo; por isso há 15 inconclusivos. Parte da autocorrelação aparente vem de o modelo empilhado não captar diferenças persistentes entre municípios: em 16 dos 29 municípios os dez resíduos têm o mesmo sinal, o que ajuda a explicar por que o Durbin-Watson aponta 14 municípios e o Breusch-Godfrey 3. Com os resíduos centrados na média de cada município, o Durbin-Watson mediano passa de 0,25 para 1,16 e só 1 município fica abaixo de dL; 72,9% da soma de quadrados dos resíduos está entre municípios. Os valores dL e dU da tabela D.5A são aproximados neste caso: a tabela supõe uma regressão com 10 observações e 5 regressores, e os resíduos vêm do modelo de 290 observações, com X6 constante e X5 comum a todos os municípios.
+- **Autocorrelação positiva (14 de 29 municípios; 15 inconclusivos):** os estimadores de MQO deixam de ser eficientes, e a não tendenciosidade depende de as regressoras serem estritamente exógenas, condição que não se verifica com segurança aqui, a variância residual tende a ser subestimada e os testes t e F perdem validade (HASEGAWA, 2017). Como dU = 2,822 é maior que 2, a tabela D.5A não tem zona de não rejeição para n = 10 e k' = 5, e cada município fica em autocorrelação positiva ou inconclusivo; por isso há 15 inconclusivos. O Breusch-Godfrey, que não depende dessas zonas, rejeita em 3 municípios (APÊNDICE A). Os valores dL e dU da tabela D.5A são aproximados neste caso: a tabela supõe uma regressão com 10 observações e 5 regressores, e os resíduos vêm do modelo de 290 observações, com X6 constante e X5 comum a todos os municípios.
 - **Tendência omitida (LM):** o acréscimo do ano ao modelo principal dá LM = 0,377 (gl 1), p = 0,539, e não rejeita a ausência de tendência linear.
 - **Estabilidade (Chow não rejeita em 2016 nem em 2017):** o teste, sob as hipóteses de variâncias iguais e erros independentes que este trabalho põe em dúvida, não indica mudança nos coeficientes entre os dois subperíodos; a leitura é cautelosa.
 
@@ -360,7 +367,7 @@ A TABELA 7 apresenta a previsão de 2021 para três cenários da Selic.
 
 FONTE: O autor (2026). Previsão dentro da amostra; correção de viés exp(s²/2) = 1,0075.
 
-Os valores da TABELA 7 são médias das 29 previsões municipais, em reais, e não têm intervalo de confiança próprio. O intervalo a seguir refere-se a outro objeto: o salário médio previsto para um município com os regressores nas médias de 2021 (o ponto médio), que difere da média das previsões por causa da não linearidade do logaritmo e da retransformação sem correção. No ponto médio dos regressores de 2021 e no cenário base, a previsão de ln(salário) é 7,8505, ou R$ 2.567 por exp(), e o intervalo de 95% da média de ln(salário) vai de 7,8250 a 7,8760 com a matriz de White (R$ 2.502 a R$ 2.633) e de 7,8172 a 7,8838 com a matriz clássica (R$ 2.483 a R$ 2.654). Em municípios isolados a diferença pode ser maior: em Adrianópolis, o intervalo com White é de 7,7923 a 7,9346, contra 7,8072 a 7,9197 com a matriz clássica, e em 9 dos 29 municípios o intervalo com White é o mais largo. A correção de viés eleva a média em 0,75% em relação à previsão sem correção. A variação de ±1 ponto na Selic altera a previsão média em cerca de 0,66%. A correção exp(s²/2) é aproximada, porque a normalidade é rejeitada; o seu efeito sobre a média é de 0,75% (seção 4.3).
+Os valores da TABELA 7 são médias das 29 previsões municipais, em reais, e não têm intervalo de confiança próprio. O intervalo a seguir refere-se a outro objeto: o salário médio previsto para um município com os regressores nas médias de 2021 (o ponto médio), que difere da média das previsões por causa da não linearidade do logaritmo e da retransformação sem correção. No ponto médio dos regressores de 2021 e no cenário base, a previsão de ln(salário) é 7,8505, ou R$ 2.567 por exp(), e o intervalo de 95% da média de ln(salário) vai de 7,8250 a 7,8760 com a matriz de White (R$ 2.502 a R$ 2.633) e de 7,8172 a 7,8838 com a matriz clássica (R$ 2.483 a R$ 2.654). Em municípios isolados a diferença pode ser maior: em Adrianópolis, o intervalo com White é de 7,7923 a 7,9346, contra 7,8072 a 7,9197 com a matriz clássica, e em 9 dos 29 municípios o intervalo com White é o mais largo. A correção de viés eleva a média em 0,75% em relação à previsão sem correção. A variação de ±1 ponto na Selic altera a previsão média em cerca de 0,66%. A correção exp(s²/2) é aproximada, porque a normalidade é rejeitada; o seu efeito sobre a média é de 0,75% (seção 4.3). O intervalo de 95% para o valor individual de um município no ponto médio é mais largo, porque soma a variância do erro à da média prevista: com erro clássico, o valor previsto fica entre R$ 2.014 e R$ 3.272 (ln entre 7,6077 e 8,0933).
 
 ### 5.6 Discussão à luz da literatura
 
@@ -372,11 +379,11 @@ Os valores da TABELA 7 são médias das 29 previsões municipais, em reais, e n�
 
 **Taxa Selic real (H4).** O coeficiente da Selic real é positivo e significativo em todas as especificações. O sinal é contrário ao que o canal da atividade sugere (BANCO CENTRAL DO BRASIL, 1999), mas é o previsto pelo efeito composição: nos anos de juros reais altos, que se seguiram à recessão de 2015 e 2016, os vínculos de menor remuneração tendem a ser os primeiros a desaparecer, e o salário médio dos que permanecem sobe (SOLON; BARSKY; PARKER, 1994). Na RMC, 2021 é o ano de menor Selic real (−5,11%) e de queda do salário médio (FIGURA 2). A evidência sobre H4 é, contudo, mais frágil do que o valor-p sugere. A Selic real assume apenas dez valores, um por ano, e o coeficiente reflete a comparação entre anos, e não entre municípios. Variáveis agregadas incluídas em regressões com unidades menores tendem a ter erros-padrão de MQO subestimados, porque os erros das unidades observadas no mesmo período não são independentes (MOULTON, 1990). E a autocorrelação positiva dos resíduos dentro dos municípios agrava essa subestimação. O resultado é lido, portanto, como associação compatível com o efeito composição, e não como efeito dos juros sobre os salários.
 
-**Distância a Curitiba (H5).** A distância ao polo associa-se negativamente ao salário médio no modelo principal, como preveem os modelos de centro e periferia (KRUGMAN, 1991) e a evidência de que o acesso ao mercado explica parte dos diferenciais salariais entre estados brasileiros (FALLY; PAILLACAR; TERRA, 2010). Assim como o Gini, a distância perde significância quando o porte entra no modelo, porque os municípios mais distantes de Curitiba são também os menores. Com o erro de Newey-West pela função padrão do pacote sandwich (NeweyWest, a usada no material do professor), o p-valor é 0,2645; com defasagem fixa de 5 é 0,143, e com defasagem 1 é 0,028. Por isso a distância é tratada como resultado instável. O resultado concorda com Combes, Duranton e Gobillon (2008), para quem o que sobra das diferenças espaciais depois do controle pela qualificação se deve sobretudo à densidade do emprego. Há ainda uma limitação de medida: a RAIS registra o vínculo no município do estabelecimento, e não no de residência; trabalhadores que moram no entorno e trabalham em Curitiba entram no salário médio de Curitiba. A distância capta, assim, a geografia dos empregos, e não a dos trabalhadores.
+**Distância a Curitiba (H5).** A distância ao polo associa-se negativamente ao salário médio no modelo principal, como preveem os modelos de centro e periferia (KRUGMAN, 1991) e a evidência de que o acesso ao mercado explica parte dos diferenciais salariais entre estados brasileiros (FALLY; PAILLACAR; TERRA, 2010). Assim como o Gini, a distância perde significância quando o porte entra no modelo, porque os municípios mais distantes de Curitiba são também os menores. Por isso a distância é tratada como resultado instável. O resultado concorda com Combes, Duranton e Gobillon (2008), para quem o que sobra das diferenças espaciais depois do controle pela qualificação se deve sobretudo à densidade do emprego. Há ainda uma limitação de medida: a RAIS registra o vínculo no município do estabelecimento, e não no de residência; trabalhadores que moram no entorno e trabalham em Curitiba entram no salário médio de Curitiba. A distância capta, assim, a geografia dos empregos, e não a dos trabalhadores.
 
 ### 5.7 Limitações e pontos de atenção
 
-Três pontos merecem atenção. Primeiro, a associação negativa entre o Gini setorial e o salário mantém o sinal nas duas definições da variável, mas depende da forma como ela é construída e não resiste ao controle do porte. Segundo, escolaridade, industrialização e distância têm sinais estáveis nas estimativas (a significância da distância não resiste ao controle de porte nem ao erro de Newey-West pela função padrão, p = 0,2645; Apêndice A), mas o modelo linear é rejeitado pelo RESET, e os coeficientes devem ser lidos como aproximações. Terceiro, o salto industrial de Adrianópolis em 2015 é um dado publicado, mas a causa não está confirmada; a fábrica de cimento inaugurada no município em dezembro de 2015 é uma hipótese plausível, não confirmada.
+Três pontos merecem atenção. Primeiro, a associação negativa entre o Gini setorial e o salário mantém o sinal nas duas definições da variável, mas depende da forma como ela é construída e não resiste ao controle do porte. Segundo, escolaridade, industrialização e distância têm sinais estáveis nas estimativas (a significância da distância não resiste ao controle de porte, p = 0,1748), mas o modelo linear é rejeitado pelo RESET, e os coeficientes devem ser lidos como aproximações. Terceiro, o salto industrial de Adrianópolis em 2015 é um dado publicado, mas a causa não está confirmada; a fábrica de cimento inaugurada no município em dezembro de 2015 é uma hipótese plausível, não confirmada.
 
 **Endogeneidade e variável omitida.** Há três razões para não ler os coeficientes como efeitos. Primeira, simultaneidade: salário e escolaridade se determinam juntos, porque municípios que pagam mais tendem a atrair trabalhadores mais escolarizados, e o VAB da indústria inclui a massa salarial do setor, o que liga X3 ao salário pela própria definição. Segunda, variável omitida: o porte do município tem correlação de −0,88 com o Gini e se associa ao salário, e sua inclusão muda o resultado de H3 (TABELA 5); outros fatores locais, como a composição por ocupação, não estão no modelo. Terceira, medição: a Selic real tem um só valor por ano e a distância é medida entre centroides. Sem instrumentos nem diferenças entre municípios no modelo, que ficam fora do escopo da disciplina, os resultados são associações, não efeitos causais. 
 
@@ -386,9 +393,9 @@ O trabalho contribui em três pontos. O primeiro é um painel municipal da RMC p
 
 ## 6 CONCLUSÃO
 
-Este trabalho estimou a associação entre o salário médio real dos vínculos formais e cinco características dos 29 municípios da RMC, entre 2012 e 2021, por mínimos quadrados ordinários com erros-padrão de White. A escolaridade e a participação industrial têm associações estáveis, de acordo com a literatura sobre capital humano e diferenciais entre indústrias. A concentração setorial e a distância a Curitiba deixam de ser significativas com o controle de porte (a distância também com o erro de Newey-West pela função padrão), e a Selic real tem associação positiva compatível com o efeito composição, apoiada em dez valores anuais. Para H4, rejeita-se H0 de coeficiente nulo a 5% (p = 0,0003). As limitações de forma funcional, normalidade e autocorrelação, e a natureza associativa dos resultados, impedem leitura causal. Para pesquisas futuras, sugere-se usar microdados individuais da RAIS para separar o efeito de composição do retorno da escolaridade, e estender a análise a outras regiões metropolitanas. 
+Este trabalho estimou a associação entre o salário médio real dos vínculos formais e cinco características dos 29 municípios da RMC, entre 2012 e 2021, por mínimos quadrados ordinários com erros-padrão de White. A escolaridade e a participação industrial têm associações estáveis, de acordo com a literatura sobre capital humano e diferenciais entre indústrias. A concentração setorial e a distância a Curitiba deixam de ser significativas com o controle de porte, e a Selic real tem associação positiva compatível com o efeito composição, apoiada em dez valores anuais. Para H4, rejeita-se H0 de coeficiente nulo a 5% (p = 0,0003). As limitações de forma funcional, normalidade e autocorrelação, e a natureza associativa dos resultados, impedem leitura causal. Para pesquisas futuras, sugere-se usar microdados individuais da RAIS para separar o efeito de composição do retorno da escolaridade, e estender a análise a outras regiões metropolitanas. 
 
-Quanto às hipóteses: H1 e H2 são confirmadas no modelo principal e nas verificações de robustez, com os sinais esperados. H3 é confirmada no modelo principal, mas não com o controle de porte nem com o erro de Newey-West pela função padrão (p = 0,0718). H4 é exploratória, com sinal positivo compatível com o efeito composição. H5 é confirmada no modelo principal, mas perde significância com o erro de Newey-West pela função padrão (p = 0,2645).
+Quanto às hipóteses: H1 e H2 são confirmadas no modelo principal e nas verificações de robustez, com os sinais esperados. H3 é confirmada no modelo principal, mas não com o controle de porte. H4 é exploratória, com sinal positivo compatível com o efeito composição. H5 é confirmada no modelo principal, mas perde significância com o controle de porte (p = 0,1748).
 
 ## REFERÊNCIAS
 
@@ -484,8 +491,6 @@ MORETTI, Enrico. Estimating the social return to higher education: evidence from
 
 MOULTON, Brent R. An illustration of a pitfall in estimating the effects of aggregate variables on micro units. *The Review of Economics and Statistics*, v. 72, n. 2, p. 334-338, 1990.
 
-NEWEY, W. K.; WEST, K. D. A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. *Econometrica*, v. 55, n. 3, p. 703-708, 1987.
-
 OLIVEIRA, A. S. A.; HASEGAWA, M. M.; THOMAZ, R. A. Gastos públicos e crescimento econômico: uma análise para os municípios paranaenses. *Revista Brasileira de Estudos Regionais e Urbanos*, v. 12, n. 4, p. 397-416, 2018.
 
 R CORE TEAM. *R: a language and environment for statistical computing*. Vienna: R Foundation for Statistical Computing, 2026. Disponível em: https://www.R-project.org/. Acesso em: [data de acesso a confirmar].
@@ -543,21 +548,6 @@ Objetivo: verificar a autocorrelação dos resíduos dentro de cada município, 
 | Doutor Ulysses | 0,6755 | inconclusiva | 0,8327 | não rejeita H0 |
 
 FONTE: O autor (2026), a partir de `resultados_econometricos/autocorrelacao_por_municipio.csv`.
-**TABELA A.2 - Erros-padrão de White (HC1) e de Newey-West, modelo principal (painel ordenado por município e ano)**
-
-| Variável | EP (White) | p (White) | p (Newey-West, função padrão) | p (Newey-West, defasagem 5) | p (Newey-West, defasagem 1) |
-|---|---|---|---|---|---|
-| Intercepto | 0,1533 | < 0,0001 | < 0,0001 | < 0,0001 | < 0,0001 |
-| X2 escolaridade | 0,0015 | < 0,0001 | < 0,0001 | < 0,0001 | < 0,0001 |
-| X3 industrialização | 0,0007 | < 0,0001 | < 0,0001 | < 0,0001 | < 0,0001 |
-| X4 Gini setorial | 0,1678 | 0,0001 | 0,0718 | 0,0254 | 0,0026 |
-| X5 Selic real | 0,0018 | 0,0003 | 0,0068 | 0,0035 | 0,0022 |
-| X6 distância | 0,0005 | 0,0033 | 0,2645 | 0,1434 | 0,0276 |
-
-FONTE: O autor (2026), a partir de `resultados_econometricos/autocorrelacao_newey_west.csv`. Estimativas de MQO iguais às da TABELA 3; só os erros-padrão mudam.
-
-
-Como verificação, os erros-padrão de Newey-West (HAC) são apresentados na TABELA A.2; a verificação aplica o estimador ao painel empilhado, ordenado por município; é um resultado indicativo, não válido para inferência em painel. A correção não é aplicada ao modelo principal: com dez observações por município, o resultado depende da defasagem (função padrão do sandwich: distância com p = 0,2645; defasagem fixa de 5: p = 0,143; defasagem 1: p = 0,028). Prais-Winsten e Cochrane-Orcutt não são aplicados, porque exigem regressores estritamente exógenos, o que não se sustenta quando o nível persistente de cada município pode estar correlacionado com as variáveis do modelo (HASEGAWA, 2026c).
 
 ## APÊNDICE B - Municípios da RMC (código IBGE)
 
@@ -612,6 +602,21 @@ A matriz de White é V = [n/(n − k)] (X'X)⁻¹ (Σ û_i² x_i x_i') (X'X)⁻�
 | X6 distância | 0,00046 | 0,00053 | 1,1526 |
 
 FONTE: O autor (2026), a partir de `resultados_econometricos/memorial_modelo_2_*.csv` e `f_incremental_robusto.csv` (quadros C.1 a C.3) e de `coeficientes_modelos.csv` (quadro C.4). Erros clássicos, salvo indicação; o quadro C.4 traz cinco casas decimais para mostrar a diferença entre as matrizes.
+
+**QUADRO C.5 - Matriz de covariância de White (HC1), completa, valores × 10⁶**
+
+V = [n/(n − k)] (X'X)⁻¹ (X' diag(e²) X) (X'X)⁻¹, com n/(n − k) = 290/284. A diagonal, dividida por 10⁶, é o quadrado do erro-padrão de White de cada coeficiente (QUADRO C.4); os demais elementos são covariâncias entre os coeficientes.
+
+| Termo | Intercepto | X2 | X3 | X4 | X5 | X6 |
+|---|---|---|---|---|---|---|
+| Intercepto | 23.511,5888 | −81,0288 | −78,5698 | −24.676,1766 | −16,8705 | 25,8062 |
+| X2 | −81,0288 | 2,1530 | 0,3438 | 37,7371 | 0,9749 | 0,1181 |
+| X3 | −78,5698 | 0,3438 | 0,4619 | 70,8583 | 0,1647 | −0,0043 |
+| X4 | −24.676,1766 | 37,7371 | 70,8583 | 28.168,5819 | −22,5240 | −46,3916 |
+| X5 | −16,8705 | 0,9749 | 0,1647 | −22,5240 | 3,1979 | 0,2713 |
+| X6 | 25,8062 | 0,1181 | −0,0043 | −46,3916 | 0,2713 | 0,2852 |
+
+FONTE: O autor (2026), a partir de `resultados_econometricos/memorial_modelo_2_matriz_hc1.csv`; a matriz é conferida contra a função vcovHC do pacote sandwich.
 
 ## APÊNDICE D - Teste de Goldfeld-Quandt por ordenação
 

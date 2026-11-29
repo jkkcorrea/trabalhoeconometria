@@ -708,7 +708,7 @@ executar_etapa_2 <- function() {
     stop("Falha ao gravar descritivas ou correlação: ", conditionMessage(e), call. = FALSE)
   })
   message("\nDescritivas e correlação gravadas em ", caminho_desc, " e ", caminho_cor, ".")
-  message("script 2 concluída.")
+  message("R/02 concluído.")
 
   invisible(list(painel = painel, descritivas = descritivas, correlacao = correlacao))
 }

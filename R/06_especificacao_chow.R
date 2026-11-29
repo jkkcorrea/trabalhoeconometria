@@ -133,6 +133,30 @@ chow_corte <- function(corte) {
 tabela_chow <- dplyr::bind_rows(chow_corte(ANO_CORTE), chow_corte(ANO_CORTE - 1L))
 readr::write_csv(tabela_chow, file.path(DIR_RESULTADOS, "chow_quebra_periodo.csv"))
 
+# Chow robusto: o mesmo teste com binárias de período (D = 1 depois do corte) e interações de D com
+# cada regressor (seis restrições, com o intercepto); o F é de Wald com a matriz HC1 (erro de White).
+# Com erro clássico, esse F coincide com o F do Chow acima; a diferença é só a matriz.
+chow_robusto_corte <- function(corte) {
+  dados_chow <- painel |> dplyr::mutate(D = as.numeric(ano > corte))
+  m_int <- stats::lm(ln_salario_real ~ D + prop_superior + dom_industrial + gini_setorial + selic_real +
+                       dist_curitiba_km + D:prop_superior + D:dom_industrial + D:gini_setorial +
+                       D:selic_real + D:dist_curitiba_km, data = dados_chow)
+  nomes_int <- grep("^D(:|$)", names(stats::coef(m_int)), value = TRUE)
+  b_int <- stats::coef(m_int)[nomes_int]
+  V_int <- sandwich::vcovHC(m_int, type = "HC1")[nomes_int, nomes_int, drop = FALSE]
+  q <- length(nomes_int)
+  gl_2 <- nrow(dados_chow) - length(stats::coef(m_int))
+  f_rob <- as.numeric(t(b_int) %*% solve(V_int) %*% b_int) / q
+  p_rob <- stats::pf(f_rob, q, gl_2, lower.tail = FALSE)
+  tibble::tibble(
+    modelo = "Modelo 2 (principal)", corte = corte, matriz = "White (HC1)",
+    estatistica_f = f_rob, gl = paste(q, gl_2, sep = "; "), p_valor = p_rob,
+    decisao_5pct = ifelse(p_rob < ALFA, "rejeita H0", "não rejeita H0")
+  )
+}
+tabela_chow_robusto <- dplyr::bind_rows(chow_robusto_corte(ANO_CORTE), chow_robusto_corte(ANO_CORTE - 1L))
+readr::write_csv(tabela_chow_robusto, file.path(DIR_RESULTADOS, "chow_robusto_binarias_periodo.csv"))
+
 # -----------------------------------------------------------------------------
 # 4. Checagem da X4 e robustez: Gini com 87 divisões e Gini só com as divisões com vínculo
 # -----------------------------------------------------------------------------
@@ -286,6 +310,15 @@ ponto_medio <- tibble::tibble(
   ic95_inf_ln = ln_medio - t_previsao * c(ep_w, ep_c), ic95_sup_ln = ln_medio + t_previsao * c(ep_w, ep_c),
   salario_exp_inf = exp(ic95_inf_ln), salario_exp_central = exp(ln_medio), salario_exp_sup = exp(ic95_sup_ln)
 )
+# Intervalo individual (valor previsto para um município): ep² = σ² + ep_clássico², porque a
+# previsão individual soma a variância do erro à variância da média prevista (Gujarati, cap. 5).
+ep_individual <- sqrt(stats::sigma(modelo2)^2 + ep_c^2)
+ponto_medio <- dplyr::mutate(ponto_medio,
+  ep_individual_classico = ep_individual,
+  ic95_individual_inf_ln = ln_previsto - t_previsao * ep_individual,
+  ic95_individual_sup_ln = ln_previsto + t_previsao * ep_individual,
+  individual_exp_inf = exp(ic95_individual_inf_ln), individual_exp_sup = exp(ic95_individual_sup_ln)
+)
 readr::write_csv(ponto_medio, file.path(DIR_RESULTADOS, "previsao_ponto_medio_2021.csv"))
 
 # Efeito da Selic: coeficiente com erro de White (HC1), gl = n - k; efeito percentual = exp(b) - 1.
@@ -302,6 +335,6 @@ efeito <- tibble::tibble(
 )
 readr::write_csv(efeito, file.path(DIR_RESULTADOS, "efeito_selic_m2.csv"))
 
-message("script 6 concluída: gráfico no tempo, RESET, LM, Chow (", ANO_CORTE, " e ", ANO_CORTE - 1L,
+message("R/06 concluído: gráfico no tempo, RESET, LM, Chow (", ANO_CORTE, " e ", ANO_CORTE - 1L,
         "), robustez da X4, projeção de 2021 e efeito da Selic gravados.")
 print(tabela_chow[, c("corte", "estatistica_f", "gl", "p_valor", "decisao_5pct")], row.names = FALSE)

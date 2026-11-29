@@ -44,7 +44,7 @@ CACHE_RAIS <- ""
 
 # 5. Refazer a coleta (script 01). TRUE baixa cerca de 3,5 GB da RAIS e consulta
 #    as APIs do IBGE, do Banco Central e do Ministério do Trabalho.
-#    FALSE (padrão): usa os dados já incluídos em dados_brutos/ (incluídos em dados_brutos/).
+#    FALSE (padrão): usa os dados já incluídos em dados_brutos/ 
 INCLUIR_EXTRACAO <- FALSE
 
 # 6. Uso só dos dados já baixados, se as APIs falharem.
@@ -137,7 +137,7 @@ if (length(ausentes) > 0) {
 message("\nPasta do projeto:        ", getwd())
 message("Biblioteca de pacotes:   ", BIBLIOTECA_PACOTES)
 message("Cache da RAIS (.7z):     ", CACHE_RAIS, if (isTRUE(INCLUIR_EXTRACAO)) "" else "  (não usado: INCLUIR_EXTRACAO é FALSE)")
-message("dados_brutos/           : dados das APIs e da RAIS, usados pela etapa 2")
+message("dados_brutos/           : dados das APIs e da RAIS, usados pelo tratamento do painel")
 message("dados_processados/      : painel de 290 observações e estatísticas descritivas")
 message("figuras_graficos/       : figuras e animações (scripts 3 a 6)")
 message("resultados_econometricos/: tabelas dos modelos e dos testes (scripts 4 a 7)\n")

@@ -6,7 +6,7 @@
 # anterior, e não o ano anterior. Os testes são aplicados à série de dez anos de cada
 # município, com os resíduos do modelo principal (Modelo 2).
 #
-# Testes paramétricos (Gujarati, 4ª ed., cap. 12; cap. 12; material da disciplina):
+# Testes paramétricos (Gujarati, 4ª ed., cap. 12; material da disciplina):
 #   - Durbin-Watson, com as cinco zonas de decisão do Gujarati, tabela D.5A;
 #   - Breusch-Godfrey de ordem 1 (lmtest::bgtest, preenchimento zero como no material de 2026; n - p como sensibilidade), qui-quadrado com 1 gl;
 #   - ρ por regressão auxiliar AR(1) sem constante (descritivo).
@@ -81,7 +81,7 @@ analisar_municipio <- function(df) {
   # Breusch-Godfrey: o principal preenche o primeiro resíduo defasado com zero (lmtest padrão); a
   # sensibilidade descarta esse resíduo (n - p observações, estatística (n - p) R^2, como em Gujarati, 2003).
   bg <- lmtest::bgtest(stats::lm(e ~ 1), order = 1)   # principal: primeiro defasado igual a zero (preenchimento do lmtest e do material de 2026 do professor)
-  bg_n_p <- lmtest::bgtest(stats::lm(e ~ 1), order = 1, fill = NA)   # sensibilidade: n - p observações, como em Gujarati (2004)
+  bg_n_p <- lmtest::bgtest(stats::lm(e ~ 1), order = 1, fill = NA)   # sensibilidade: n - p observações, como em Gujarati (2003)
   tibble::tibble(
     id_municipio = df$id_municipio[1],
     nome_municipio = df$nome_municipio[1],
@@ -117,7 +117,8 @@ resumo <- autocorrelacao |>
     dw_inconclusiva = sum(decisao_dw_tabela == "inconclusiva"),
     dw_nao_rejeita = sum(decisao_dw_tabela == "não rejeita H0"),
     dw_negativa = sum(grepl("^negativa", decisao_dw_tabela)),
-    breusch_godfrey_rejeita = sum(breusch_godfrey_decisao == "rejeita H0")
+    breusch_godfrey_rejeita = sum(breusch_godfrey_decisao == "rejeita H0"),
+    breusch_godfrey_rejeita_n_p = sum(breusch_godfrey_p_sensibilidade_n_p < 0.05)
   )
 
 readr::write_csv(autocorrelacao, file.path(DIR_RESULTADOS, "autocorrelacao_por_municipio.csv"))
@@ -141,73 +142,5 @@ g <- ggplot2::ggplot(pares, ggplot2::aes(residuo_defasado, residuo)) +
   ggplot2::theme_bw(base_size = 11)
 ggplot2::ggsave(file.path(DIR_FIGURAS, "diagnostico_residuos_contra_residuo_defasado_municipio.png"), g, width = 7, height = 5, dpi = 200, bg = "white")
 
-# -----------------------------------------------------------------------------
-# 3. Heterogeneidade entre municípios (o modelo empilhado não tem termo de município)
-# -----------------------------------------------------------------------------
-# Se os resíduos de um município ficam todos de um mesmo lado, parte do que o Durbin-Watson
-# lê como autocorrelação é diferença persistente entre municípios, e não dependência de um
-# ano para o seguinte. Para separar, calcula-se o mesmo d com os resíduos centrados na média
-# do município. As zonas de decisão usam dL e dU da tabela D.5A, que são aproximadas aqui,
-# porque o modelo é empilhado e X6 não varia no tempo dentro do município.
-por_municipio <- painel |>
-  dplyr::group_split(id_municipio) |>
-  purrr::map_dfr(function(df) {
-    df <- dplyr::arrange(df, ano)
-    e <- df$residuo
-    ec <- e - mean(e)
-    tibble::tibble(
-      id_municipio = df$id_municipio[1], nome_municipio = df$nome_municipio[1],
-      residuo_medio = mean(e), todos_mesmo_sinal = all(e > 0) || all(e < 0),
-      durbin_watson = sum(diff(e)^2) / sum(e^2),
-      durbin_watson_centrado = sum(diff(ec)^2) / sum(ec^2)
-    )
-  }) |>
-  dplyr::mutate(decisao_dw = decidir_dw(durbin_watson), decisao_dw_centrado = decidir_dw(durbin_watson_centrado))
-
-soma_entre <- sum(10 * por_municipio$residuo_medio^2)
-resumo_heterogeneidade <- tibble::tibble(
-  durbin_watson_mediano = stats::median(por_municipio$durbin_watson),
-  durbin_watson_centrado_mediano = stats::median(por_municipio$durbin_watson_centrado),
-  abaixo_dl = sum(por_municipio$durbin_watson < DW_DL),
-  abaixo_dl_centrado = sum(por_municipio$durbin_watson_centrado < DW_DL),
-  municipios_mesmo_sinal = sum(por_municipio$todos_mesmo_sinal),
-  # Breusch-Godfrey com n - p observações (Gujarati), para sensibilidade
-  bg_rejeita_n_p = sum(vapply(split(painel$residuo, painel$id_municipio), function(e) {
-    lmtest::bgtest(stats::lm(e ~ 1), order = 1, fill = NA)$p.value < 0.05
-  }, logical(1))),
-  parcela_soma_quadrados_entre_municipios = soma_entre / sum(painel$residuo^2)
-)
-readr::write_csv(por_municipio, file.path(DIR_RESULTADOS, "autocorrelacao_heterogeneidade_municipios.csv"))
-readr::write_csv(resumo_heterogeneidade, file.path(DIR_RESULTADOS, "autocorrelacao_heterogeneidade_resumo.csv"))
-
-message("script 5 concluída: Durbin-Watson e Breusch-Godfrey por município gravados.")
+message("R/05 concluído: Durbin-Watson e Breusch-Godfrey por município gravados.")
 print(resumo, row.names = FALSE)
-print(resumo_heterogeneidade, row.names = FALSE)
-
-# -----------------------------------------------------------------------------
-# 4. Verificação: erros-padrão de Newey-West (HAC) no painel ordenado por município e ano.
-# Três versões: função padrão do pacote sandwich (NeweyWest, a usada no material do professor),
-# defasagem fixa de 5 e defasagem 1 (sensibilidade).
-# Mantém as estimativas de MQO do modelo principal e corrige apenas a matriz de covariâncias.
-# A verificação não substitui o modelo principal: com dez observações por município, o
-# truncamento do HAC só capta a dependência de curto prazo dentro de cada série.
-# -----------------------------------------------------------------------------
-modelo_nw <- stats::lm(ln_salario_real ~ prop_superior + dom_industrial + gini_setorial +
-                         selic_real + dist_curitiba_km, data = painel)
-lag_nw <- floor(4 * (nrow(painel) / 100)^(2 / 9))
-V_nw <- sandwich::NeweyWest(modelo_nw, lag = lag_nw, prewhite = FALSE, adjust = TRUE)
-ct_nw <- lmtest::coeftest(modelo_nw, vcov. = V_nw)
-ct_w  <- lmtest::coeftest(modelo_nw, vcov. = sandwich::vcovHC(modelo_nw, type = "HC1"))
-tabela_nw <- tibble::tibble(
-  termo = rownames(ct_nw), estimativa = ct_nw[, 1],
-  ep_newey_west = ct_nw[, 2], p_newey_west = ct_nw[, 4],
-  ep_white_hc1 = ct_w[, 2], p_white_hc1 = ct_w[, 4],
-  lag_newey_west = lag_nw, n = nrow(painel)
-) |> dplyr::mutate(
-  ep_newey_west_padrao = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw))[, 2],
-  p_newey_west_padrao = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw))[, 4],
-  ep_newey_west_lag1 = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw, lag = 1, prewhite = FALSE, adjust = TRUE))[, 2],
-  p_newey_west_lag1 = lmtest::coeftest(modelo_nw, vcov. = sandwich::NeweyWest(modelo_nw, lag = 1, prewhite = FALSE, adjust = TRUE))[, 4]
-)
-readr::write_csv(tabela_nw, file.path(DIR_RESULTADOS, "autocorrelacao_newey_west.csv"))
-message("Verificação Newey-West gravada (lag = ", lag_nw, ").")

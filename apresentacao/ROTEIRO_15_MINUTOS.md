@@ -44,7 +44,7 @@ Início: 29/11/2026. Versão de trabalho, para revisão do grupo. Os números s�
 
 **Slide 9, testes.** Tabela com os diagnósticos e a decisão de cada um: FIV máximo 2,33 (sem multicolinearidade); Breusch-Pagan p = 0,0363 e White p < 0,0001 (heterocedasticidade); Goldfeld-Quandt com fração central de 0,25 omitida, rejeita só ordenado por X3 (p = 0,0067); Shapiro-Wilk W = 0,8618 (rejeita normalidade); RESET p < 0,0001 (rejeita forma linear).
 
-**Slide 10, autocorrelação.** Verificação com erro de Newey-West: a distância muda de significância conforme a defasagem (p = 0,2645 pela função padrão do Newey-West; p = 0,028 com defasagem 1). Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
+**Slide 10, autocorrelação.** Durbin-Watson por município: mediana 0,25, positiva em 14 de 29; Breusch-Godfrey com preenchimento zero rejeita em 3 de 29 municípios. Com n − p, rejeita em 5. Autocorrelação declarada como limitação.
 
 *Fala sugerida:* "Os erros-padrão de White corrigem a heterocedasticidade. A autocorrelação e a forma funcional não são corrigidas e entram como limitações."
 

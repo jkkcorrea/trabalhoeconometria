@@ -315,7 +315,7 @@ executar_etapa_4 <- function() {
   readr::write_csv(f_incremental_robusto(modelo), file.path(DIR_RESULTADOS, "f_incremental_robusto.csv"))
   readr::write_csv(exame_residuos(modelo, painel), file.path(DIR_RESULTADOS, "maiores_residuos.csv"))
 
-  message("script 4 concluída: coeficientes, heterocedasticidade (inclusive White), normalidade (Shapiro-Wilk), FIV, ANOVA, F robusto e figuras gravados.")
+  message("R/04 concluído: coeficientes, heterocedasticidade (inclusive White), normalidade (Shapiro-Wilk), FIV, ANOVA, F robusto e figuras gravados.")
   invisible(list(modelo = modelo))
 }
 

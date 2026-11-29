@@ -4,7 +4,7 @@ Verificação independente. Recalcula por álgebra matricial e pelas fórmulas e
 
 | Id | Verificação | Situação | Detalhe |
 |---|---|---|---|
-| A1 | Arquivos essenciais presentes | APROVADA | 77 arquivos esperados presentes; 77 arquivos na pasta |
+| A1 | Arquivos essenciais presentes | APROVADA | 76 arquivos esperados presentes; 76 arquivos na pasta |
 | A1b | Sem arquivos de versões anteriores nos resultados, figuras e dados brutos | APROVADA | nenhum arquivo antigo |
 | A2 | Nenhum método fora do escopo ensinado nos scripts e documentos | APROVADA | 20 arquivos varridos |
 | A3 | Sem identificadores internos de trabalho nem caminhos pessoais | APROVADA | limpo |
@@ -28,11 +28,10 @@ Verificação independente. Recalcula por álgebra matricial e pelas fórmulas e
 | C13 | Teste de White recalculado (n R2 da regressão auxiliar com quadrados e produtos cruzados) | APROVADA | calculado 94.1532 (gl 20); no arquivo 94.1532 (gl 20) |
 | C20 | Goldfeld-Quandt unilateral ordenado por X3 recalculado (fração central 0,25 omitida) | APROVADA | calculado F = 1.6365, p = 0.0067; no arquivo F = 1.6365, p = 0.0067 |
 | C14 | F geral com erro de White (HC1) recalculado | APROVADA | calculado 92.8340; no arquivo 92.8340 |
-| C15 | Durbin-Watson com resíduos centrados por município e municípios de mesmo sinal recalculados | APROVADA | mesmo sinal 16; abaixo de dL com resíduos centrados 1 |
 | C16 | Reespecificação com o porte do município: RESET e coeficiente do Gini recalculados | APROVADA | RESET calculado 3.9843, no arquivo 3.9843; Gini 0.2579 |
 | C17 | F incremental com erro de White (bloco X3 e X4) recalculado | APROVADA | calculado 98.3401; no arquivo 98.3401 |
 | C18 | Intervalo da média da previsão (matriz de White, regressores médios de 2021) recalculado | APROVADA | limite inferior calculado 7.8250; no arquivo 7.8250 |
 | D1 | Coeficiente de X2 (erro de White) escrito na documentação igual ao CSV | APROVADA | valor esperado 0,0150 |
 | D2 | Estatística de Shapiro-Wilk escrita na documentação igual ao CSV | APROVADA | valor esperado 0,8618 |
 
-30 de 30 verificações aprovadas.
+29 de 29 verificações aprovadas.

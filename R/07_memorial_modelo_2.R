@@ -285,6 +285,18 @@ linhas <- c(
 )
 writeLines(linhas, file.path(DIR_RESULTADOS, "memorial_modelo_2.txt"), useBytes = TRUE)
 
+# Matriz de covariância de White (HC1) completa, pelo mesmo caminho matricial:
+# V_HC1 = [n/(n - k)] (X'X)^-1 (X' diag(e^2) X) (X'X)^-1. Conferida contra sandwich::vcovHC.
+e_mem <- as.numeric(y - X %*% beta)
+V_hc1 <- (n / (n - k)) * XtX_inv %*% crossprod(X * e_mem) %*% XtX_inv
+dimnames(V_hc1) <- list(nomes_termos, nomes_termos)
+conf_hc1 <- max(abs(sqrt(diag(V_hc1)) - sqrt(diag(sandwich::vcovHC(m_lm, type = "HC1")))))
+if (conf_hc1 > 1e-8) stop("Matriz HC1 diverge de sandwich::vcovHC(): ", signif(conf_hc1, 3), call. = FALSE)
+readr::write_csv(tibble::as_tibble(V_hc1, rownames = "termo"), file.path(DIR_RESULTADOS, "memorial_modelo_2_matriz_hc1.csv"))
+cat(c("", "16. Matriz de covariância de White (HC1), completa; valores × 10^6",
+      "   V_HC1 = [n/(n - k)] (X'X)^-1 (X' diag(e^2) X) (X'X)^-1, com n/(n - k) = 290/284",
+      matriz_texto(V_hc1)), file = file.path(DIR_RESULTADOS, "memorial_modelo_2.txt"), sep = "\n", append = TRUE)
+
 coef_tab <- tibble::tibble(
   termo = nomes_termos, estimativa = as.numeric(beta), erro_padrao_classico = ep,
   estatistica_t = t_val, p_valor = p_t, ic_inf_95 = ic_inf, ic_sup_95 = ic_sup,

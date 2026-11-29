@@ -174,3 +174,34 @@ X6 (distância a Curitiba)                 0,0316                    0,2147
    R2_ajustado    1.05e-10
    F_global       4.79e-08
    SQR            1.25e-09
+
+16. Matriz de covariância de White (HC1), completa; valores × 10^6
+   V_HC1 = [n/(n - k)] (X'X)^-1 (X' diag(e^2) X) (X'X)^-1, com n/(n - k) = 290/284
+                                  Intercepto X2 (ensino superior)
+Intercepto                        23511,5888             -81,0288
+X2 (ensino superior)                -81,0288               2,1530
+X3 (dominância industrial)          -78,5698               0,3438
+X4 (concentração setorial, Gini) -24676,1766              37,7371
+X5 (Selic real)                     -16,8705               0,9749
+X6 (distância a Curitiba)            25,8062               0,1181
+                                 X3 (dominância industrial)
+Intercepto                                         -78,5698
+X2 (ensino superior)                                 0,3438
+X3 (dominância industrial)                           0,4619
+X4 (concentração setorial, Gini)                    70,8583
+X5 (Selic real)                                      0,1647
+X6 (distância a Curitiba)                           -0,0043
+                                 X4 (concentração setorial, Gini)
+Intercepto                                            -24676,1766
+X2 (ensino superior)                                      37,7371
+X3 (dominância industrial)                                70,8583
+X4 (concentração setorial, Gini)                       28168,5819
+X5 (Selic real)                                          -22,5240
+X6 (distância a Curitiba)                                -46,3916
+                                 X5 (Selic real) X6 (distância a Curitiba)
+Intercepto                              -16,8705                   25,8062
+X2 (ensino superior)                      0,9749                    0,1181
+X3 (dominância industrial)                0,1647                   -0,0043
+X4 (concentração setorial, Gini)        -22,5240                  -46,3916
+X5 (Selic real)                           3,1979                    0,2713
+X6 (distância a Curitiba)                 0,2713                    0,2852

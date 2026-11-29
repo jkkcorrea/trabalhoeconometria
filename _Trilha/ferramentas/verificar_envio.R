@@ -27,8 +27,7 @@ esperado <- c("LEIAME.md", paste0("R/", SCRIPTS, ".R"),
                                         "medida_gini_checagem.csv", "robustez_x4_definicao_gini.csv", "robustez_porte_e_negativos.csv",
                                         "reespecificacao_forma_funcional.csv", "testes_heterocedasticidade_complementares.csv",
                                         "f_geral_robusto.csv", "maiores_residuos.csv",
-                                        "autocorrelacao_heterogeneidade_municipios.csv", "autocorrelacao_heterogeneidade_resumo.csv",
-                                        "f_incremental_robusto.csv", "previsao_media_2021.csv", "previsao_ponto_medio_2021.csv", "autocorrelacao_newey_west.csv",
+                                        "f_incremental_robusto.csv", "chow_robusto_binarias_periodo.csv", "memorial_modelo_2_matriz_hc1.csv", "previsao_media_2021.csv", "previsao_ponto_medio_2021.csv",
                                         "projecao_selic_m2.csv", "efeito_selic_m2.csv",
                                         "memorial_modelo_2.txt", "memorial_modelo_2_anova.csv",
                                         "memorial_modelo_2_coeficientes.csv", "memorial_modelo_2_determinacao_parcial.csv",
@@ -275,15 +274,6 @@ fr <- le("resultados_econometricos/f_geral_robusto.csv")
 registrar("C14", "F geral com erro de White (HC1) recalculado", abs(F_rob - fr$estatistica_f[fr$matriz == "White (HC1)"]) < 1e-6,
           sprintf("calculado %.4f; no arquivo %.4f", F_rob, fr$estatistica_f[fr$matriz == "White (HC1)"]))
 
-# Durbin-Watson com os resíduos centrados na média do município e contagem de municípios de mesmo sinal
-dwc_ref <- sapply(split(e, painel$id_municipio), function(u) { uc <- u - mean(u); sum(diff(uc)^2) / sum(uc^2) })
-het <- le("resultados_econometricos/autocorrelacao_heterogeneidade_municipios.csv")
-hres <- le("resultados_econometricos/autocorrelacao_heterogeneidade_resumo.csv")
-mesmo_ref <- sum(sapply(split(e, painel$id_municipio), function(u) all(u > 0) || all(u < 0)))
-registrar("C15", "Durbin-Watson com resíduos centrados por município e municípios de mesmo sinal recalculados",
-          max(abs(dwc_ref - het$durbin_watson_centrado[match(names(dwc_ref), het$id_municipio)])) < 1e-8 &&
-            mesmo_ref == hres$municipios_mesmo_sinal && sum(dwc_ref < 0.243) == hres$abaixo_dl_centrado,
-          sprintf("mesmo sinal %d; abaixo de dL com resíduos centrados %d", mesmo_ref, sum(dwc_ref < 0.243)))
 
 # Reespecificação com o logaritmo dos vínculos ativos: RESET e coeficiente do Gini recalculados
 Xp <- cbind(X, log(painel$vinculos_ativos))

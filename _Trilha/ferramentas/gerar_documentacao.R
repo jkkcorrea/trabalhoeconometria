@@ -34,7 +34,6 @@ rob2 <- res("robustez_porte_e_negativos.csv")
 hc <- res("testes_heterocedasticidade_complementares.csv")
 frob <- res("f_geral_robusto.csv")
 mres <- res("maiores_residuos.csv")
-het_res <- res("autocorrelacao_heterogeneidade_resumo.csv")
 reesp <- res("reespecificacao_forma_funcional.csv")
 finc <- res("f_incremental_robusto.csv")
 pmed <- res("previsao_media_2021.csv")
@@ -42,8 +41,6 @@ proj <- res("projecao_selic_m2.csv")
 efeito <- res("efeito_selic_m2.csv")
 aut <- res("autocorrelacao_por_municipio.csv")
 aut_res <- res("autocorrelacao_resumo.csv")
-nw <- res("autocorrelacao_newey_west.csv")
-tab_nw <- data.frame(Variável = nw$termo, `EP White` = f4(nw$ep_white_hc1), `p White` = fp(nw$p_white_hc1), `EP Newey-West (lag 5)` = f4(nw$ep_newey_west), `p NW (lag 5)` = fp(nw$p_newey_west), `p NW (lag 1)` = fp(nw$p_newey_west_lag1), check.names = FALSE)
 
 rot <- c(prop_superior = "X2 escolaridade (proporção com superior completo, %)",
          dom_industrial = "X3 industrialização (VAB da indústria / VAB total, %)",
@@ -54,7 +51,7 @@ rot <- c(prop_superior = "X2 escolaridade (proporção com superior completo, %)
 cw <- wh[match(names(rot), wh$termo), ]
 ct <- cl[match(names(rot), cl$termo), ]
 tab_coef <- data.frame(Variável = rot, Coeficiente = f4(cw$estimativa), `EP (White)` = f4(cw$erro_padrao),
-                       `t` = f2(cw$estatistica_t), `p-valor` = fp(cw$p_valor),
+                       `t` = f4(cw$estatistica_t), `p-valor` = fp(cw$p_valor),
                        `IC 95% inferior` = f4(cw$ic_inf_95), `IC 95% superior` = f4(cw$ic_sup_95), check.names = FALSE)
 tab_coef_cl <- data.frame(Variável = rot, Coeficiente = f4(ct$estimativa), `EP (clássico)` = f4(ct$erro_padrao),
                           `p-valor (clássico)` = fp(ct$p_valor), check.names = FALSE)
@@ -62,25 +59,25 @@ p_wh <- function(termo) cw$p_valor[cw$termo == termo]
 gl_m <- unique(cw$gl)
 
 # ---- Testes
-tab_test <- data.frame(Teste = testes$teste, Estatística = f2(testes$estatistica), gl = testes$gl,
+tab_test <- data.frame(Teste = testes$teste, Estatística = f4(testes$estatistica), gl = testes$gl,
                        `p-valor` = fp(testes$p_valor), Decisão = testes$decisao_5pct, check.names = FALSE)
 tab_hipo <- rbind(
   data.frame(Teste = testes$teste, H0 = testes$hipotese_nula, Ha = testes$hipotese_alternativa,
-             Estatística = f2(testes$estatistica), `p-valor` = fp(testes$p_valor), Decisão = testes$decisao_5pct, check.names = FALSE),
+             Estatística = f4(testes$estatistica), `p-valor` = fp(testes$p_valor), Decisão = testes$decisao_5pct, check.names = FALSE),
   data.frame(Teste = norm$teste, H0 = norm$hipotese_nula, Ha = norm$hipotese_alternativa,
-             Estatística = ifelse(grepl("Jarque", norm$teste), f2(norm$estatistica), f4(norm$estatistica)), `p-valor` = fp(norm$p_valor), Decisão = ifelse(norm$p_valor < 0.05, "rejeita H0", "não rejeita H0"), check.names = FALSE),
+             Estatística = ifelse(grepl("Jarque", norm$teste), f4(norm$estatistica), f4(norm$estatistica)), `p-valor` = fp(norm$p_valor), Decisão = ifelse(norm$p_valor < 0.05, "rejeita H0", "não rejeita H0"), check.names = FALSE),
   data.frame(Teste = reset$teste, H0 = reset$hipotese_nula, Ha = reset$hipotese_alternativa,
-             Estatística = f2(reset$estatistica_f), `p-valor` = fp(reset$p_valor), Decisão = reset$decisao_5pct, check.names = FALSE),
+             Estatística = f4(reset$estatistica_f), `p-valor` = fp(reset$p_valor), Decisão = reset$decisao_5pct, check.names = FALSE),
   data.frame(Teste = lm_t$teste, H0 = lm_t$hipotese_nula, Ha = lm_t$hipotese_alternativa,
-             Estatística = f2(lm_t$estatistica), `p-valor` = fp(lm_t$p_valor), Decisão = lm_t$decisao_5pct, check.names = FALSE),
+             Estatística = f4(lm_t$estatistica), `p-valor` = fp(lm_t$p_valor), Decisão = lm_t$decisao_5pct, check.names = FALSE),
   data.frame(Teste = chow$teste, H0 = chow$hipotese_nula, Ha = chow$hipotese_alternativa,
-             Estatística = f2(chow$estatistica_f), `p-valor` = fp(chow$p_valor), Decisão = chow$decisao_5pct, check.names = FALSE)
+             Estatística = f4(chow$estatistica_f), `p-valor` = fp(chow$p_valor), Decisão = chow$decisao_5pct, check.names = FALSE)
 )
 
 tab_vif <- data.frame(Variável = vif$variavel, FIV = f4(vif$fiv), Tolerância = f4(vif$tolerancia),
                       Decisão = vif$decisao_fiv_10, check.names = FALSE)
 tab_chow <- data.frame(Corte = chow$corte, Papel = ifelse(grepl("indicado", chow$teste), "indicado pelo gráfico", "comparação"),
-                       `F` = f2(chow$estatistica_f), gl = chow$gl, `p-valor` = fp(chow$p_valor),
+                       `F` = f4(chow$estatistica_f), gl = chow$gl, `p-valor` = fp(chow$p_valor),
                        Decisão = chow$decisao_5pct, check.names = FALSE)
 tab_aut_res <- data.frame(Modelo = "Modelo 2 (principal)", Municípios = aut_res$municipios,
                           `DW mediano` = f4(aut_res$durbin_watson_mediano), `ρ auxiliar mediano` = f4(aut_res$rho_auxiliar_mediano),
@@ -100,22 +97,22 @@ fator_vies <- efeito$fator_correcao_vies[1]
 
 # ---- Robustez do Gini
 tab_rob <- data.frame(Definição = rob$definicao_x4, Coeficiente = f4(rob$coef_x4), `p-valor` = fp(rob$p_valor_x4),
-                      `R2 ajustado` = f4(rob$r2_ajustado), AIC = f2(rob$aic), check.names = FALSE)
+                      `R2 ajustado` = f4(rob$r2_ajustado), AIC = f4(rob$aic), check.names = FALSE)
 tab_hc <- data.frame(Teste = ifelse(is.na(hc$ordenado_por) | hc$ordenado_por == "", hc$teste,
                                     paste0(hc$teste, ", ordenado por ", hc$ordenado_por)),
-                     Estatística = f2(hc$estatistica), gl = hc$gl, `p-valor` = fp(hc$p_valor),
+                     Estatística = f4(hc$estatistica), gl = hc$gl, `p-valor` = fp(hc$p_valor),
                      Decisão = hc$decisao_5pct, check.names = FALSE)
-tab_frob <- data.frame(Matriz = frob$matriz, F = f2(frob$estatistica_f), `gl` = paste(frob$gl_numerador, frob$gl_denominador, sep = "; "),
+tab_frob <- data.frame(Matriz = frob$matriz, F = f4(frob$estatistica_f), `gl` = paste(frob$gl_numerador, frob$gl_denominador, sep = "; "),
                        `p-valor` = fp(frob$p_valor), Decisão = frob$decisao_5pct, check.names = FALSE)
-tab_finc <- data.frame(Bloco = finc$bloco, Restrições = finc$restricoes, `F (White)` = f2(finc$estatistica_f_white),
+tab_finc <- data.frame(Bloco = finc$bloco, Restrições = finc$restricoes, `F (White)` = f4(finc$estatistica_f_white),
                        `p-valor` = fp(finc$p_valor_white), Decisão = finc$decisao_5pct, check.names = FALSE)
 tab_pmed <- data.frame(Cenário = pmed$cenario, `Selic (% a.a.)` = f2(pmed$selic),
                        `IC 95% clássico (ln)` = paste0("[", f4(pmed$ic_inf_ln_classico), "; ", f4(pmed$ic_sup_ln_classico), "]"),
                        `IC 95% com White (ln)` = paste0("[", f4(pmed$ic_inf_ln_white), "; ", f4(pmed$ic_sup_ln_white), "]"), check.names = FALSE)
 tab_mres <- data.frame(Município = mres$nome_municipio, Ano = mres$ano, Resíduo = f4(mres$residuo),
-                       `Resíduo / erro-padrão` = f2(mres$residuo_sobre_s), check.names = FALSE)
-tab_reesp <- data.frame(Especificação = reesp$especificacao, `R2 ajustado` = f4(reesp$r2_ajustado), AIC = f2(reesp$aic),
-                        `RESET F` = f2(reesp$reset_f), `RESET p-valor` = fp(reesp$reset_p), `Shapiro-Wilk W` = f4(reesp$shapiro_w),
+                       `Resíduo / erro-padrão` = f4(mres$residuo_sobre_s), check.names = FALSE)
+tab_reesp <- data.frame(Especificação = reesp$especificacao, `R2 ajustado` = f4(reesp$r2_ajustado), AIC = f4(reesp$aic),
+                        `RESET F` = f4(reesp$reset_f), `RESET p-valor` = fp(reesp$reset_p), `Shapiro-Wilk W` = f4(reesp$shapiro_w),
                         `Gini: coeficiente (p)` = paste0(f4(reesp$coef_gini), " (", fp(reesp$p_gini), ")"), check.names = FALSE)
 rob2 <- rob2[rob2$termo %in% c("gini_setorial", "dist_curitiba_km", "ln_vinculos_ativos"), ]
 tab_rob2 <- data.frame(Especificação = rob2$especificacao, Termo = rob2$termo, Coeficiente = f4(rob2$coeficiente),
@@ -141,17 +138,17 @@ gravar("00_resumo.md", c(
   "Variável dependente: logaritmo natural do salário médio formal real (reais de 2021).", "",
   "## Coeficientes (erro de White)", "", md(tab_coef), "",
   sprintf("R² ajustado = %s; F geral = %s (gl 5 e %s), p-valor %s.",
-          f4(anova$r2_ajustado[1]), f2(anova$estatistica_f[1]), anova$gl_denominador[1], fp(anova$p_valor[1])), "",
+          f4(anova$r2_ajustado[1]), f4(anova$estatistica_f[1]), anova$gl_denominador[1], fp(anova$p_valor[1])), "",
   "## Diagnósticos", "",
-  sprintf("- Multicolinearidade: FIV máximo = %s (limite 10).", f2(max(vif$fiv))),
+  sprintf("- Multicolinearidade: FIV máximo = %s (limite 10).", f4(max(vif$fiv))),
   sprintf("- Heterocedasticidade: Breusch-Pagan-Godfrey p = %s (rejeita); Goldfeld-Quandt ordenado pela distância p = %s (unilateral, não rejeita; ordenado pela industrialização, rejeita). O teste de White rejeita (ver 04_diagnosticos). Inferência com erros de White.",
           fp(testes$p_valor[grepl("Breusch", testes$teste)]), fp(testes$p_valor[grepl("Goldfeld", testes$teste)])),
   sprintf("- Normalidade dos resíduos: Shapiro-Wilk W = %s, p-valor %s (rejeita).", f4(norm$estatistica[1]), fp(norm$p_valor[1])),
-  sprintf("- Forma funcional: RESET F = %s (gl %s), p-valor %s (rejeita).", f2(reset$estatistica_f[1]), reset$gl[1], fp(reset$p_valor[1])),
+  sprintf("- Forma funcional: RESET F = %s (gl %s), p-valor %s (rejeita).", f4(reset$estatistica_f[1]), reset$gl[1], fp(reset$p_valor[1])),
   sprintf("- Autocorrelação por município: mediana do Durbin-Watson = %s; o teste rejeita a ausência de autocorrelação positiva em %s de %s municípios.",
           f4(aut_res$durbin_watson_mediano[1]), aut_res$dw_positiva[1], aut_res$municipios[1]),
   sprintf("- Quebra estrutural (Chow, corte em 2017, indicado pelo gráfico): F = %s, p-valor %s (não rejeita).",
-          f2(chow$estatistica_f[grepl("indicado", chow$teste)]), fp(chow$p_valor[grepl("indicado", chow$teste)])), "",
+          f4(chow$estatistica_f[grepl("indicado", chow$teste)]), fp(chow$p_valor[grepl("indicado", chow$teste)])), "",
   "## Projeção de 2021 (previsão dentro da amostra)", "", md(tab_proj), "",
   "## Escolhas de construção", "",
   "- Gini (X4): fórmula da aula sobre medidas de desigualdade (Hasegawa, 2020) e de Hoffmann (2006, cap. 17), com as 87 divisões da CNAE e zeros incluídos. Verificação complementar só com as divisões que têm vínculo.",
@@ -241,15 +238,13 @@ gravar("04_diagnosticos.md", c(
   "## Autocorrelação por município", "",
   "Os testes são aplicados à série de dez anos de cada município, com os resíduos do modelo principal. Durbin-Watson com dL = 0,243 e dU = 2,822 (Tabela D.5A, n = 10, k = 5, 5%). Zonas de decisão: d < dL, autocorrelação positiva; d > 4 − dL, autocorrelação negativa; dU < d < 4 − dU, não se rejeita a ausência de autocorrelação; nas demais zonas, o teste é inconclusivo. Como dU = 2,822 é maior que 2, a zona de não rejeição é vazia: cada município fica em autocorrelação positiva ou em inconclusivo, e os resultados inconclusivos decorrem da tabela, e não de falta de dados. A tabela supõe uma regressão com 10 observações e 5 regressores; aqui os resíduos vêm do modelo de 290 observações, e dL e dU são apenas aproximações. O Breusch-Godfrey principal preenche com zero o primeiro resíduo defasado (padrão do lmtest, material de 2026 do professor); a sensibilidade usa n − p observações e (n − p) R², como em Gujarati (cap. 12).", "",
   md(tab_aut_res), "",
-  md(tab_nw), "",
-  "Verificação com erros-padrão de Newey-West (HAC), defasagem 5 e defasagem 1: o modelo principal mantém os estimadores de MQO e o erro de White. Pela função padrão do pacote sandwich, a distância deixa de ser significativa (p = 0,2645) e o Gini também (p = 0,0718); com defasagem 5, a distância tem p = 0,1434; com defasagem 1, p = 0,0276. Esses erros são aplicados ao painel empilhado, ordenado por município; a verificação é indicativa e não é válida para inferência em painel. A dependência é declarada como limitação.", "",
   "A autocorrelação é declarada como limitação. Não há correção de painel no modelo principal.", "",
   "## Quebra estrutural (Chow)", "", md(tab_chow), "",
   "O corte de 2017 foi escolhido a partir do gráfico das variáveis médias no tempo (figuras_graficos/figura02_medias_anuais_variaveis_2012_2021.png). O corte de 2016 aparece para comparação; em nenhum dos dois há quebra a 5%.", "",
   sprintf("LM para tendência linear do ano: estatística %s, gl %s, p-valor %s (%s).",
-          f2(lm_t$estatistica[1]), lm_t$gl[1], fp(lm_t$p_valor[1]), lm_t$decisao_5pct[1]), "",
+          f4(lm_t$estatistica[1]), lm_t$gl[1], fp(lm_t$p_valor[1]), lm_t$decisao_5pct[1]), "",
   "## Forma funcional (RESET)", "",
-  sprintf("F = %s (gl %s), p-valor %s: rejeita a forma funcional linear. Declarado como limitação do modelo.", f2(reset$estatistica_f[1]), reset$gl[1], fp(reset$p_valor[1])), "",
+  sprintf("F = %s (gl %s), p-valor %s: rejeita a forma funcional linear. Declarado como limitação do modelo.", f4(reset$estatistica_f[1]), reset$gl[1], fp(reset$p_valor[1])), "",
   "## Normalidade dos resíduos", "",
   sprintf("Shapiro-Wilk W = %s, p-valor %s: rejeita a normalidade. O gráfico Q-Q (figuras_graficos/figura06_qq_residuos_modelo_principal.png) mostra desvio nas duas caudas. A aproximação de amostras grandes também exige observações independentes, o que não vale aqui: a maior parte da soma de quadrados dos resíduos está entre municípios. A limitação é declarada.",
           f4(norm$estatistica[1]), fp(norm$p_valor[1])), "",
@@ -260,10 +255,6 @@ gravar("04_diagnosticos.md", c(
   "## F geral com erro de White", "", md(tab_frob), "",
   "## F incremental por bloco, com erro de White", "", md(tab_finc), "",
   "O F geral com a matriz de White (HC1) usa F = b'V^-1 b / q para as q = 5 inclinações. A conclusão é a mesma do F clássico.", "",
-  "## Heterogeneidade entre municípios e o Durbin-Watson", "",
-  sprintf("Com os resíduos do modelo empilhado, o Durbin-Watson mediano é %s e %s municípios ficam abaixo de dL. Com os resíduos centrados na média de cada município, a mediana passa a %s e apenas %s município fica abaixo de dL. Em %s dos 29 municípios os dez resíduos têm o mesmo sinal, e %s%% da soma de quadrados dos resíduos está entre municípios. Parte do que o Durbin-Watson lê como autocorrelação é, portanto, diferença persistente entre municípios que o modelo empilhado não capta. Os valores dL e dU da Tabela D.5A são aproximados neste caso, porque X6 não varia no tempo dentro do município.",
-          f4(het_res$durbin_watson_mediano[1]), het_res$abaixo_dl[1], f4(het_res$durbin_watson_centrado_mediano[1]),
-          het_res$abaixo_dl_centrado[1], het_res$municipios_mesmo_sinal[1], f2(100 * het_res$parcela_soma_quadrados_entre_municipios[1])), "",
   "## Exame dos resíduos", "",
   "As figuras figuras_graficos/diagnostico_residuos_contra_valores_ajustados.png, diagnostico_residuos_por_municipio.png e figura07_residuos_contra_cada_regressora.png mostram os resíduos contra os valores ajustados, por município e contra cada regressor. Os dez maiores resíduos em módulo:", "",
   md(tab_mres), "",
@@ -312,7 +303,7 @@ gravar("06_fontes.md", c(
 gravar("07_criterios_da_disciplina.md", c(
   "# Critérios de correção", "",
   "Trabalho de Econometria I (UFPR). O modelo usa apenas métodos da disciplina: MQO, erros-padrão de White, testes t e F, multicolinearidade (FIV), heterocedasticidade (Breusch-Pagan-Godfrey, White e Goldfeld-Quandt), normalidade (Shapiro-Wilk), forma funcional (RESET e LM), quebra estrutural (Chow), autocorrelação por série (Durbin-Watson e Breusch-Godfrey) e previsão matricial.", "",
-  "Hipóteses formais (H0 e Ha) e critério de decisão a 5% em todos os testes. Coeficientes e erros-padrão com quatro casas decimais; estatísticas de teste com duas casas nos resumos e com todas as casas nos arquivos CSV. Memorial de cálculo em `memorial_modelo_2_*.csv`."))
+  "Hipóteses formais (H0 e Ha) e critério de decisão a 5% em todos os testes. Coeficientes e erros-padrão com quatro casas decimais; estatísticas de teste com quatro casas decimais também nos resumos, e com todas as casas nos arquivos CSV. Memorial de cálculo em `memorial_modelo_2_*.csv`."))
 
 # ---- Ambiente e dicionário
 amb <- data.frame(item = c("R", "pacotes principais", "sistema"),

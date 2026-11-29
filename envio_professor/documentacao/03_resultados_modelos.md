@@ -4,12 +4,12 @@
 
 | Variável | Coeficiente | EP (White) | t | p-valor | IC 95% inferior | IC 95% superior |
 |---|---|---|---|---|---|---|
-| X2 escolaridade (proporção com superior completo, %) | 0,0150 | 0,0015 | 10,25 | < 0,0001 | 0,0122 | 0,0179 |
-| X3 industrialização (VAB da indústria / VAB total, %) | 0,0055 | 0,0007 | 8,13 | < 0,0001 | 0,0042 | 0,0069 |
-| X4 Gini setorial (vínculos entre 87 divisões CNAE) | -0,6548 | 0,1678 | -3,90 | 0,0001 | -0,9851 | -0,3244 |
-| X5 Selic real (% a.a.) | 0,0065 | 0,0018 | 3,66 | 0,0003 | 0,0030 | 0,0101 |
-| X6 distância a Curitiba (km) | -0,0016 | 0,0005 | -2,96 | 0,0033 | -0,0026 | -0,0005 |
-| Intercepto | 8,1064 | 0,1533 | 52,87 | < 0,0001 | 7,8046 | 8,4082 |
+| X2 escolaridade (proporção com superior completo, %) | 0,0150 | 0,0015 | 10,2496 | < 0,0001 | 0,0122 | 0,0179 |
+| X3 industrialização (VAB da indústria / VAB total, %) | 0,0055 | 0,0007 | 8,1330 | < 0,0001 | 0,0042 | 0,0069 |
+| X4 Gini setorial (vínculos entre 87 divisões CNAE) | -0,6548 | 0,1678 | -3,9014 | 0,0001 | -0,9851 | -0,3244 |
+| X5 Selic real (% a.a.) | 0,0065 | 0,0018 | 3,6585 | 0,0003 | 0,0030 | 0,0101 |
+| X6 distância a Curitiba (km) | -0,0016 | 0,0005 | -2,9644 | 0,0033 | -0,0026 | -0,0005 |
+| Intercepto | 8,1064 | 0,1533 | 52,8673 | < 0,0001 | 7,8046 | 8,4082 |
 
 ## Coeficientes com erro clássico (comparação)
 
@@ -30,8 +30,8 @@ Cada ponto percentual a mais da Selic real está associado a um salário 0,66% m
 
 | Definição | Coeficiente | p-valor | R2 ajustado | AIC |
 |---|---|---|---|---|
-| 87 divisões (zeros incluídos) | -0,6548 | 0,0001 | 0,6433 | -388,30 |
-| somente divisões com vínculo | -0,6378 | 0,0011 | 0,6356 | -382,07 |
+| 87 divisões (zeros incluídos) | -0,6548 | 0,0001 | 0,6433 | -388,3032 |
+| somente divisões com vínculo | -0,6378 | 0,0011 | 0,6356 | -382,0718 |
 
 ## Robustez adicional: porte do município e VAB da indústria negativo
 

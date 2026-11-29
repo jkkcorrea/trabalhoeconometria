@@ -478,8 +478,7 @@ gravar_legenda_vertical <- function(dados) {
   arquivo
 }
 
-# Mapa individual de uma variável: barra de cor horizontal abaixo do mapa; escala e seta do norte
-# só no primeiro painel.
+# Mapa individual de uma variável: barra de cor horizontal abaixo do mapa; escala e seta do norte# em cada painel.
 mapa_individual <- function(mapa_ano, contorno_curitiba, pontos, variavel, titulo,
                             nome_legenda, rotulos, opcao_viridis, primeiro = FALSE) {
   g <- ggplot(mapa_ano) +
@@ -527,7 +526,7 @@ plotar_mapas_estaticos <- function(dados, mapa_sf) {
     "gini_setorial",          "Concentração setorial do emprego (Gini)",         "Índice (0 a 1)",                      list(fmt_num2),  "G"
   )
 
-  mapas <- purrr::pmap(especificacao |> mutate(primeiro = row_number() == 1),
+  mapas <- purrr::pmap(especificacao |> mutate(primeiro = TRUE),
                        function(variavel, titulo, nome_legenda, rotulos, opcao, primeiro) {
     mapa_individual(mapa_ano, contorno_curitiba, pontos, variavel, titulo, nome_legenda,
                     rotulos[[1]], opcao, primeiro)
@@ -700,7 +699,7 @@ executar_figura <- function(nome, funcao) {
 }
 
 # -----------------------------------------------------------------------------
-# Versão 2 dos mapas: escala e seta do norte em todos os painéis, lista de municípios
+# Mapas: escala e seta do norte em todos os painéis, lista de municípios
 # ao lado do painel e animação com a legenda de cor e a lista na lateral.
 # -----------------------------------------------------------------------------
 ANIM2_LARGURA <- 1100
@@ -869,7 +868,7 @@ gerar_todas_visualizacoes <- function() {
   placar <- purrr::imap(tarefas, \(funcao, nome) executar_figura(nome, funcao)) |>
     purrr::list_rbind()
 
-  message("\nPlacar da script 3:")
+  message("\nPlacar do script 03:")
   print(as.data.frame(placar), row.names = FALSE, right = FALSE)
   n_falhas <- sum(placar$situacao != "ok")
   if (n_falhas > 0) {
