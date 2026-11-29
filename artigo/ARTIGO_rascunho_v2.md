@@ -22,7 +22,9 @@ This paper estimates the association between the average formal real wage and th
 
 Os salários formais variam de forma acentuada entre municípios de uma mesma região metropolitana. Na Região Metropolitana de Curitiba (RMC), essa diferença coexiste com um processo de expansão de atividades industriais e de serviços ao longo da última década. A pergunta deste trabalho é se a estrutura produtiva de cada município, descrita por sua escolaridade, sua participação industrial, sua diversificação setorial e sua localização, está associada ao salário médio real dos vínculos formais.
 
-[revisar: motivação da pergunta e relevância para a RMC, com referências a serem inseridas.]
+Na RMC, o salário médio real formal dos municípios variou de R$ 1.792,70 a R$ 4.501,12 entre 2012 e 2021 (TABELA 2). A região passou por duas fases de industrialização. A primeira, a partir dos anos 1970, organizou-se em torno da Cidade Industrial de Curitiba e do eixo formado por Curitiba, Araucária e Campo Largo; a segunda, nos anos 1990, trouxe as montadoras de veículos leves e seus fornecedores, sobretudo para São José dos Pinhais, e transformou o núcleo metropolitano em uma cidade-região (BITTENCOURT, 2003). Os municípios da região continuam muito dependentes da dinâmica econômica de Curitiba, e a desigualdade intrarregional nos setores industrial e terciário permaneceu elevada entre 2005 e 2015 (LIMA; BIDARRA, 2019).
+
+Cinco variáveis entram no modelo, cada uma com respaldo na literatura da seção 2. A escolaridade (X2) entra porque a teoria do capital humano associa mais estudo a maior produtividade, e porque graduados no mercado local podem elevar os salários de todos (BECKER, 1964; MORETTI, 2004). A indústria (X3) entra porque os diferenciais de salário entre ramos de atividade são persistentes e ligados ao valor adicionado (ARBACHE; DE NEGRI, 2004). A concentração setorial (X4) entra porque a variedade de atividades pode favorecer o desempenho local (GLAESER et al., 1992). A Selic real (X5) entra como variável macroeconômica comum a todos os municípios, com efeito de sinal ambíguo (BANCO CENTRAL DO BRASIL, 1999; SOLON; BARSKY; PARKER, 1994). A distância a Curitiba (X6) entra porque o acesso ao mercado e a proximidade do centro se associam a salários mais altos (KRUGMAN, 1991; FALLY; PAILLACAR; TERRA, 2010).
 
 O objetivo é estimar a associação entre o salário médio real formal dos municípios da RMC e cinco características do município: escolaridade, estrutura industrial, diversificação setorial do emprego, Selic real e distância a Curitiba, no período de 2012 a 2021. O trabalho testa a hipótese nula de que o salário não depende dessas características, contra a hipótese de que ao menos uma delas está associada ao salário. Para cada variável, os sinais esperados são: positivo para escolaridade e industrialização; negativo para o Gini setorial, isto é, positivo para a diversificação; exploratório para a Selic; e negativo para a distância a Curitiba.
 
@@ -180,7 +182,7 @@ A aplicação do Gini às divisões setoriais segue a fórmula discreta apresent
 
 ### 3.5 Procedimento de tratamento dos dados
 
-O procedimento é executado por scripts em R, em ordem, com cache dos dados baixados. Os passos são os seguintes.
+O procedimento é executado por scripts em R, em ordem, com cache dos dados baixados (R CORE TEAM, 2026). Os testes usam os pacotes lmtest (ZEILEIS; HOTHORN, 2002), sandwich (ZEILEIS, 2004) e car (FOX; WEISBERG, 2019). Os passos são os seguintes.
 
 1. **Coleta.** RAIS: microdados públicos do Ministério do Trabalho, baixados e processados localmente, de 2012 a 2021. VAB e PIB: SIDRA, tabela 5938. Selic e IPCA: séries 4390 e 433 do Banco Central. Malha municipal e composição da RMC: IBGE. Cada fonte é gravada uma vez e reutilizada nas execuções seguintes.
 2. **Unidades.** A RMC é a composição oficial do IBGE (código 05501), com 29 municípios. O script compara o código e o nome de cada município com a lista canônica da RMC e interrompe a execução se houver divergência.
@@ -209,23 +211,23 @@ O modelo principal não inclui variáveis binárias de município nem métodos d
 Em cada teste, H0 e Ha são explicitadas e a decisão é tomada a 5%:
 
 - **Multicolinearidade:** fator de inflação da variância (FIV), com limite de 10 (GUJARATI; PORTER, 2011 apud HASEGAWA, 2016a; conferido em GUJARATI, 2003, p. 390 do PDF). Objetivo: verificar se as regressoras são tão correlacionadas que inflacionam os erros-padrão.
-- **Heterocedasticidade:** Breusch-Pagan-Godfrey (GUJARATI; PORTER, 2011 apud HASEGAWA, 2016b), na versão estudentizada (n·R²; a versão ESS/2 de GUJARATI, 2003, p. 439 do PDF, dá 44,74, p < 0,0001, com a mesma decisão), com H0 de variância constante e Ha de variância que depende das regressoras, o teste geral de White (regressão auxiliar com os regressores, seus quadrados e produtos cruzados) e Goldfeld-Quandt (GUJARATI; PORTER, 2011 apud HASEGAWA, 2016b), com a amostra ordenada pela distância e, como verificação, por cada regressor, e fração central de 0,25 omitida (HASEGAWA, 2026b).
-- **Normalidade dos resíduos:** Shapiro-Wilk, com H0 de normalidade e Ha de não normalidade, complementado pelo gráfico quantil-quantil (Q-Q). Quando a normalidade é rejeitada, a assimetria e a curtose são examinadas em conjunto pelo teste de Jarque-Bera (HASEGAWA, 2026a), que testa assimetria igual a zero e curtose igual a 3. A transformação logarítmica de Y, já adotada, é a correção indicada para assimetria à direita. Em amostras grandes, a rejeição pode refletir desvios sem importância prática (HASEGAWA, 2026a); por isso a não normalidade é tratada como limitação, e a inferência t e F é apoiada na aproximação de amostras grandes (seção 5.3).
-- **Forma funcional:** RESET de Ramsey (HASEGAWA, 2022; GUJARATI, 2003, cap. 13), com potências 2 e 3 dos valores ajustados, com H0 de forma linear correta. Como o RESET rejeita, o modelo é reestimado com os quadrados de X2 e X3 (centrados na média) e com o logaritmo dos vínculos ativos como controle de porte, e o RESET é repetido (TABELA 6); os resíduos são examinados contra cada regressor (FIGURA 6). Conforme a aula de especificação, a rejeição do RESET é tratada revisando a especificação, com termos quadráticos e variáveis omitidas (HASEGAWA, 2022). Esses ajustes são testados na TABELA 6; o modelo principal mantém a especificação definida antes dos resultados, e a rejeição é declarada como limitação (seção 5.3).
-- **Estabilidade:** teste de Chow para quebra estrutural (HASEGAWA, 2024), com o corte em 2017 escolhido a partir do gráfico das médias anuais (FIGURA 1), e em 2016 para comparação; teste LM de acréscimo da tendência linear do ano, que trata a tendência omitida como acréscimo de variável (HASEGAWA, 2022). O corte de 2017 foi escolhido pelo gráfico das médias anuais (FIGURA 1); o corte de 2016 é apresentado para comparação.
-- **Autocorrelação:** Durbin-Watson (GUJARATI; PORTER, 2011 apud HASEGAWA, 2017), com dL = 0,243 e dU = 2,822 da tabela D.5A de Gujarati (2003) (n = 10, k = 5, 5%), e Breusch-Godfrey de ordem 1 (GUJARATI; PORTER, 2011 apud HASEGAWA, 2017), com o primeiro resíduo defasado preenchido com zero no teste principal, aplicados à série de cada município (APÊNDICE A). Como verificação, o Durbin-Watson também é calculado com os resíduos centrados na média de cada município, para separar a dependência de um ano para o seguinte da diferença persistente entre municípios.
+- **Heterocedasticidade:** Breusch-Pagan-Godfrey (BREUSCH; PAGAN, 1979; KOENKER, 1981; GUJARATI; PORTER, 2011 apud HASEGAWA, 2016b), na versão estudentizada (n·R²; a versão ESS/2 de GUJARATI, 2003, p. 439 do PDF, dá 44,74, p < 0,0001, com a mesma decisão), com H0 de variância constante e Ha de variância que depende das regressoras, o teste geral de White (regressão auxiliar com os regressores, seus quadrados e produtos cruzados) e Goldfeld-Quandt (GUJARATI; PORTER, 2011 apud HASEGAWA, 2016b), com a amostra ordenada pela distância e, como verificação, por cada regressor, e fração central de 0,25 omitida (HASEGAWA, 2026b).
+- **Normalidade dos resíduos:** Shapiro-Wilk (SHAPIRO; WILK, 1965), com H0 de normalidade e Ha de não normalidade, complementado pelo gráfico quantil-quantil (Q-Q). Quando a normalidade é rejeitada, a assimetria e a curtose são examinadas em conjunto pelo teste de Jarque-Bera (HASEGAWA, 2026a), que testa assimetria igual a zero e curtose igual a 3. A transformação logarítmica de Y, já adotada, é a correção indicada para assimetria à direita. Em amostras grandes, a rejeição pode refletir desvios sem importância prática (HASEGAWA, 2026a); por isso a não normalidade é tratada como limitação, e a inferência t e F é apoiada na aproximação de amostras grandes (seção 5.3).
+- **Forma funcional:** RESET de Ramsey (RAMSEY, 1969; HASEGAWA, 2022; GUJARATI, 2003, cap. 13), com potências 2 e 3 dos valores ajustados, com H0 de forma linear correta. Como o RESET rejeita, o modelo é reestimado com os quadrados de X2 e X3 (centrados na média) e com o logaritmo dos vínculos ativos como controle de porte, e o RESET é repetido (TABELA 6); os resíduos são examinados contra cada regressor (FIGURA 6). Conforme a aula de especificação, a rejeição do RESET é tratada revisando a especificação, com termos quadráticos e variáveis omitidas (HASEGAWA, 2022). Esses ajustes são testados na TABELA 6; o modelo principal mantém a especificação definida antes dos resultados, e a rejeição é declarada como limitação (seção 5.3).
+- **Estabilidade:** teste de Chow para quebra estrutural (CHOW, 1960; HASEGAWA, 2024), com o corte em 2017 escolhido a partir do gráfico das médias anuais (FIGURA 1), e em 2016 para comparação; teste LM de acréscimo da tendência linear do ano, que trata a tendência omitida como acréscimo de variável (HASEGAWA, 2022). O corte de 2017 foi escolhido pelo gráfico das médias anuais (FIGURA 1); o corte de 2016 é apresentado para comparação.
+- **Autocorrelação:** Durbin-Watson (DURBIN; WATSON, 1950; 1951; GUJARATI; PORTER, 2011 apud HASEGAWA, 2017), com dL = 0,243 e dU = 2,822 da tabela D.5A de Gujarati (2003) (n = 10, k = 5, 5%), e Breusch-Godfrey de ordem 1 (BREUSCH, 1978; GODFREY, 1978; GUJARATI; PORTER, 2011 apud HASEGAWA, 2017), com o primeiro resíduo defasado preenchido com zero no teste principal, aplicados à série de cada município (APÊNDICE A). Como verificação, o Durbin-Watson também é calculado com os resíduos centrados na média de cada município, para separar a dependência de um ano para o seguinte da diferença persistente entre municípios.
 
 As estatísticas e as regras de decisão de cada teste são as seguintes (n = 290, k = 6, salvo indicação):
 
 - **FIV:** FIV_j = 1 / (1 − R²_j), em que R²_j vem da regressão da variável j sobre as demais. Decisão: FIV acima de 10 indica multicolinearidade.
 - **Breusch-Pagan-Godfrey:** LM = n·R² da regressão auxiliar do quadrado dos resíduos sobre as regressoras (versão estudentizada), com distribuição qui-quadrado de 5 graus de liberdade. Rejeita H0 se o p-valor for menor que 5%.
-- **Goldfeld-Quandt:** F = (SQR₂ / gl₂) / (SQR₁ / gl₁) entre as duas pontas da amostra ordenada por uma variável, em que gl = n_i − k de cada segmento (103 e 102 com a fração central de 0,25 omitida; HASEGAWA, 2026b); para a distância, Ha é que a variância cresce com ela; o mesmo teste unilateral, com Ha de variância crescente, é aplicado às demais ordenações (X2 a X5).
+- **Goldfeld-Quandt** (GOLDFELD; QUANDT, 1965): F = (SQR₂ / gl₂) / (SQR₁ / gl₁) entre as duas pontas da amostra ordenada por uma variável, em que gl = n_i − k de cada segmento (103 e 102 com a fração central de 0,25 omitida; HASEGAWA, 2026b); para a distância, Ha é que a variância cresce com ela; o mesmo teste unilateral, com Ha de variância crescente, é aplicado às demais ordenações (X2 a X5).
 - **Shapiro-Wilk:** estatística W calculada sobre os resíduos (HASEGAWA, 2026a); rejeita a normalidade se o p-valor for menor que 5%. O gráfico Q-Q compara os quantis dos resíduos com os da normal.
 - **RESET:** F do acréscimo das potências 2 e 3 dos valores ajustados ao modelo, com 2 e 282 graus de liberdade. Rejeita H0 (forma linear correta) se o p-valor for menor que 5%.
 - **Chow:** F = [(SQR_R − SQR₁ − SQR₂) / k] / [(SQR₁ + SQR₂) / (n − 2k)], com SQR_R do modelo para todo o período e SQR₁ e SQR₂ dos modelos de 2012 a 2017 e de 2018 a 2021 (corte em 2017; o corte de 2016 compara 2012 a 2016 com 2017 a 2021); graus de liberdade 6 e 278. H0: os coeficientes são iguais nos dois períodos.
 - **Durbin-Watson:** d = Σ_{t=2}^{10} (û_t − û_{t−1})² / Σ_{t=1}^{10} û_t², calculado com os resíduos de cada município. Zonas de decisão: d < dL, autocorrelação positiva; d > 4 − dL, autocorrelação negativa; dU < d < 4 − dU, não se rejeita a ausência de autocorrelação; nas demais, o teste é inconclusivo. Como dU = 2,822 é maior que 2, a zona de não rejeição é vazia para n = 10 e k' = 5. A tabela supõe uma regressão com 10 observações e 5 regressores; aqui os resíduos vêm do modelo de 290 observações, e dL e dU são aproximações. Pela relação aproximada d ≈ 2(1 − ρ), a mediana de 0,25 corresponde a ρ ≈ 0,87, enquanto a ρ auxiliar mediana é 0,73 (Apêndice A).
 - **Breusch-Godfrey de ordem 1:** LM da regressão auxiliar do resíduo de cada município sobre uma constante e o resíduo defasado, com o primeiro resíduo defasado preenchido com zero (padrão do `lmtest`, usado no teste principal; HASEGAWA, 2026c), e distribuição qui-quadrado de 1 grau de liberdade. Como sensibilidade, a regressão usa n − p = 9 observações e estatística (n − p)·R², como em GUJARATI (2003, cap. 12). É uma versão reduzida do teste, sem os regressores, porque a série de cada município tem dez anos. Com preenchimento zero, rejeitam 3 municípios; com n − p, rejeitam 5, o que mostra a sensibilidade do teste com dez observações. Os resíduos entram centrados na média de cada município (regressão de e sobre uma constante); a centragem remove o nível de cada município e mede a dependência dentro da série, por isso o resultado não é diretamente comparável ao do Durbin-Watson, que usa os resíduos sem centrar.
-- **White:** LM = n·R² da regressão auxiliar de û² sobre os regressores, seus quadrados e produtos cruzados (20 termos), com distribuição qui-quadrado de 20 graus de liberdade.
+- **White:** (WHITE, 1980) LM = n·R² da regressão auxiliar de û² sobre os regressores, seus quadrados e produtos cruzados (20 termos), com distribuição qui-quadrado de 20 graus de liberdade.
 - **F geral com erro de White:** F = b'V⁻¹b / q, com b as q = 5 inclinações e V o bloco correspondente da matriz HC1.
 
 ### 4.3 Previsão
@@ -267,7 +269,7 @@ A decisão de cada hipótese usa o teste t com erro de White, a 5%. Ressalva ger
 
 ### 5.3 Diagnósticos
 
-A TABELA 4 resume os diagnósticos do modelo principal.
+A TABELA 4 resume os diagnósticos do modelo principal; o APÊNDICE D traz o Goldfeld-Quandt para as cinco ordenações.
 
 **TABELA 4 - Diagnósticos do modelo principal, a 5%**
 
@@ -409,17 +411,33 @@ BITTENCOURT, J. T. Perfil produtivo e dinâmica espacial da Região Metropolitan
 
 BRASIL DE FATO. Moradores de Adrianópolis (PR) denunciam Supremo Secil Cimentos por poluição e estragos em casas. Brasil de Fato, 5 out. 2023. Disponível em: https://www.brasildefato.com.br/2023/10/05/moradores-de-adrianopolis-pr-denunciam-supremo-secil-cimentos-por-poluicao-e-estragos-em-casas. Acesso em: [data de acesso a confirmar].
 
+BREUSCH, T. S. Testing for autocorrelation in dynamic linear models. *Australian Economic Papers*, v. 17, n. 31, p. 334-355, 1978.
+
+BREUSCH, T. S.; PAGAN, A. R. A simple test for heteroscedasticity and random coefficient variation. *Econometrica*, v. 47, n. 5, p. 1287-1294, 1979.
+
+CHOW, G. C. Tests of equality between sets of coefficients in two linear regressions. *Econometrica*, v. 28, n. 3, p. 591-605, 1960.
+
 COMBES, Pierre-Philippe; DURANTON, Gilles; GOBILLON, Laurent. Spatial wage disparities: sorting matters! *Journal of Urban Economics*, v. 63, n. 2, p. 723-742, 2008.
 
 DALBERTO, Cassiano Ricardo; STADUTO, Jefferson Andronio Ramundo. Uma análise das economias de aglomeração e seus efeitos sobre os salários industriais brasileiros. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 17, n. 3, p. 539-569, set.-dez. 2013. DOI: 10.1590/s1415-98482013000300007. [leitura parcial da introdução e da metodologia; a tabela de regressão da seção 5 não foi conferida]
 
+DURBIN, J.; WATSON, G. S. Testing for serial correlation in least squares regression: I. *Biometrika*, v. 37, n. 3/4, p. 409-428, 1950.
+
+DURBIN, J.; WATSON, G. S. Testing for serial correlation in least squares regression: II. *Biometrika*, v. 38, n. 1/2, p. 159-178, 1951.
+
 FALLY, Thibault; PAILLACAR, Rodrigo; TERRA, Cristina. Economic geography and wages in Brazil: evidence from micro-data. *Journal of Development Economics*, v. 91, n. 1, p. 155-168, 2010.
+
+FOX, J.; WEISBERG, S. *An R companion to applied regression*. 3. ed. Thousand Oaks: Sage, 2019.
 
 FREGUGLIA, Ricardo da Silva; MENEZES-FILHO, Naercio Aquino; SOUZA, Daniel Barros de. Diferenciais salariais inter-regionais, interindustriais e efeitos fixos individuais: uma análise a partir de Minas Gerais. *Estudos Econômicos*, São Paulo, v. 37, n. 1, p. 129-150, 2007.
 
 GALINARI, Rangel; CROCCO, Marcelo Ananias; LEMOS, Mauro Borges; BASQUES, Maria Fernanda Duarte. O efeito das economias de aglomeração sobre os salários industriais: uma aplicação ao caso brasileiro. *Revista de Economia Contemporânea*, Rio de Janeiro, v. 11, n. 3, p. 391-420, set./dez. 2007. Disponível em: https://revistas.ufrj.br/index.php/rec/article/download/20044/11629/46625. Acesso em: [data de acesso a confirmar].
 
 GLAESER, Edward L. et al. Growth in cities. *Journal of Political Economy*, v. 100, n. 6, p. 1126-1152, 1992.
+
+GODFREY, L. G. Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables. *Econometrica*, v. 46, n. 6, p. 1293-1301, 1978.
+
+GOLDFELD, S. M.; QUANDT, R. E. Some tests for homoscedasticity. *Journal of the American Statistical Association*, v. 60, n. 310, p. 539-547, 1965.
 
 GONÇALVES, Eduardo; CUNHA, Ronan. Intensidade tecnológica industrial, externalidades locais e produtividade urbana: uma análise por cidades brasileiras no período 2000-2010. *Revista Econômica do Nordeste*, Fortaleza, v. 46, n. 3, p. 41-60, jul.-set. 2015. Texto disponível em referencias_baixadas/.
 
@@ -455,6 +473,8 @@ IBGE. *Malhas municipais*. API de malhas. Rio de Janeiro: IBGE, [ano a confirmar
 
 IBGE. *Produto Interno Bruto dos Municípios*: tabela 5938. Sistema IBGE de Recuperação Automática (SIDRA). Rio de Janeiro: IBGE, [ano da última revisão a confirmar]. Disponível em: https://sidra.ibge.gov.br/tabela/5938. Acesso em: [data de acesso a confirmar].
 
+KOENKER, R. A note on studentizing a test for heteroscedasticity. *Journal of Econometrics*, v. 17, n. 1, p. 107-112, 1981.
+
 KRUGMAN, Paul. Increasing returns and economic geography. *Journal of Political Economy*, v. 99, n. 3, p. 483-499, 1991.
 
 LIMA, J. F.; BIDARRA, B. S. Concentração e desigualdade na Região Metropolitana de Curitiba. *urbe. Revista Brasileira de Gestão Urbana*, Curitiba, v. 11, e20170137, 2019.
@@ -463,16 +483,29 @@ MINCER, Jacob. *Schooling, experience, and earnings*. New York: National Bureau 
 
 MINISTÉRIO DO TRABALHO. *Relação Anual de Informações Sociais (RAIS)*: microdados públicos, 2012 a 2021. Brasília: MTE, [ano a confirmar]. Disponível em: ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/. Acesso em: [data de acesso a confirmar].
 
+MORETTI, Enrico. Estimating the social return to higher education: evidence from longitudinal and repeated cross-sectional data. *Journal of Econometrics*, v. 121, n. 1-2, p. 175-212, 2004.
+
 MOULTON, Brent R. An illustration of a pitfall in estimating the effects of aggregate variables on micro units. *The Review of Economics and Statistics*, v. 72, n. 2, p. 334-338, 1990.
 
-MORETTI, Enrico. Estimating the social return to higher education: evidence from longitudinal and repeated cross-sectional data. *Journal of Econometrics*, v. 121, n. 1-2, p. 175-212, 2004.
+NEWEY, W. K.; WEST, K. D. A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. *Econometrica*, v. 55, n. 3, p. 703-708, 1987.
 
 OLIVEIRA, A. S. A.; HASEGAWA, M. M.; THOMAZ, R. A. Gastos públicos e crescimento econômico: uma análise para os municípios paranaenses. *Revista Brasileira de Estudos Regionais e Urbanos*, v. 12, n. 4, p. 397-416, 2018.
 
+R CORE TEAM. *R: a language and environment for statistical computing*. Vienna: R Foundation for Statistical Computing, 2026. Disponível em: https://www.R-project.org/. Acesso em: [data de acesso a confirmar].
+
+RAMSEY, J. B. Tests for specification errors in classical linear least-squares regression analysis. *Journal of the Royal Statistical Society: Series B*, v. 31, n. 2, p. 350-371, 1969.
+
+SHAPIRO, S. S.; WILK, M. B. An analysis of variance test for normality (complete samples). *Biometrika*, v. 52, n. 3/4, p. 591-611, 1965.
+
 SOLON, Gary; BARSKY, Robert; PARKER, Jonathan A. Measuring the cyclicality of real wages: how important is composition bias? *The Quarterly Journal of Economics*, v. 109, n. 1, p. 1-25, 1994.
+
+WHITE, H. A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. *Econometrica*, v. 48, n. 4, p. 817-838, 1980.
 
 WOOLDRIDGE, Jeffrey M. *Introductory econometrics*: a modern approach. 7. ed. Boston: Cengage Learning, 2020.
 
+ZEILEIS, A. Econometric computing with HC and HAC covariance matrix estimators. *Journal of Statistical Software*, v. 11, n. 10, p. 1-17, 2004.
+
+ZEILEIS, A.; HOTHORN, T. Diagnostic checking in regression relationships. *R News*, v. 2, n. 3, p. 7-10, 2002.
 
 ## APÊNDICE A - Autocorrelação por município (Durbin-Watson e Breusch-Godfrey)
 
@@ -582,3 +615,20 @@ A matriz de White é V = [n/(n − k)] (X'X)⁻¹ (Σ û_i² x_i x_i') (X'X)⁻�
 | X6 distância | 0,00046 | 0,00053 | 1,1526 |
 
 FONTE: O autor (2026), a partir de `resultados_econometricos/memorial_modelo_2_*.csv` e `f_incremental_robusto.csv` (quadros C.1 a C.3) e de `coeficientes_modelos.csv` (quadro C.4). Erros clássicos, salvo indicação; o quadro C.4 traz cinco casas decimais para mostrar a diferença entre as matrizes.
+
+## APÊNDICE D - Teste de Goldfeld-Quandt por ordenação
+
+Objetivo: verificar se a variância dos resíduos cresce com cada regressor, com a amostra ordenada pela variável e a fração central de 0,25 omitida. H0: variâncias iguais nos dois segmentos; Ha: variância maior no segmento de maior valor da variável de ordenação. Teste unilateral a 5%.
+
+**QUADRO D.1 - Goldfeld-Quandt por variável de ordenação**
+
+| Ordenação | F | gl (segmentos) | p-valor | Decisão |
+|---|---|---|---|---|
+| X2 escolaridade | 0,8484 | 103; 102 | 0,7968 | não rejeita H0 |
+| X3 industrialização | 1,6365 | 103; 102 | 0,0067 | rejeita H0 |
+| X4 Gini setorial | 1,1020 | 103; 102 | 0,3120 | não rejeita H0 |
+| X5 Selic real | 1,1046 | 103; 102 | 0,3079 | não rejeita H0 |
+| X6 distância | 1,1596 | 103; 102 | 0,2275 | não rejeita H0 |
+
+FONTE: O autor (2026), a partir de `resultados_econometricos/testes_heterocedasticidade_complementares.csv`.
+
