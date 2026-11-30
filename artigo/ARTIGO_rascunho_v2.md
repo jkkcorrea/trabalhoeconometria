@@ -1,9 +1,5 @@
 # Salário médio real formal e estrutura produtiva nos municípios da Região Metropolitana de Curitiba, 2012 a 2021
 
-**Autores:** CORREA, João Kleber Kleis; FERNANDES, Lucas Gabriel da Silva; MARTINS, Guilherme Vieira; OLIVEIRA, Vitor José da Silva; RODRIGUES, Marcos Felipe Lopes
-
-**GRR:** João Kleber Kleis Correa (20231134); Lucas Gabriel da Silva Fernandes (20231143); Guilherme Vieira Martins (20231093); Vitor José da Silva Oliveira (20245416); Marcos Felipe Lopes Rodrigues (20242677).
-
 
 ## Resumo
 
@@ -375,7 +371,7 @@ Os valores da TABELA 7 são médias das 29 previsões municipais, em reais, e n�
 
 **Concentração setorial do emprego (H3).** No modelo principal, municípios com emprego mais concentrado em poucas divisões da CNAE pagam salários médios menores, em linha com a visão de que a variedade de atividades favorece o desempenho local (GLAESER et al., 1992) e com estudos brasileiros que relacionaram diversificação industrial e salários (GALINARI et al., 2007; DALBERTO; STADUTO, 2013). Esse resultado não resiste ao controle de porte. O Gini setorial tem correlação de −0,9497 com o número de divisões com vínculo e de −0,8843 com o logaritmo do número de vínculos, de modo que, na RMC, ele mede principalmente o tamanho do mercado de trabalho de cada município. Quando o porte entra na regressão, o coeficiente do Gini perde significância. Dalberto e Staduto (2013), que controlam o tamanho populacional, mantêm o índice de especialização com sinal negativo; a diferença de medida e de amostra impede comparar diretamente esse resultado com o Gini. A conclusão sobre H3 é, portanto, condicional: os dados mostram que municípios maiores e mais diversificados pagam mais, mas não permitem atribuir essa diferença à diversificação, e não ao porte.
 
-**Taxa Selic real (H4).** O coeficiente da Selic real é positivo e significativo em todas as especificações. O sinal é contrário ao que o canal da atividade sugere (BANCO CENTRAL DO BRASIL, 1999), mas é o previsto pelo efeito composição: nos anos de juros reais altos, que se seguiram à recessão de 2015 e 2016, os vínculos de menor remuneração tendem a ser os primeiros a desaparecer, e o salário médio dos que permanecem sobe (SOLON; BARSKY; PARKER, 1994). Na RMC, 2021 é o ano de menor Selic real (−5,11%) e de queda do salário médio (FIGURA 2). A evidência sobre H4 é, contudo, mais frágil do que o valor-p sugere. A Selic real assume apenas dez valores, um por ano, e o coeficiente reflete a comparação entre anos, e não entre municípios. Variáveis agregadas incluídas em regressões com unidades menores tendem a ter erros-padrão de MQO subestimados, porque os erros das unidades observadas no mesmo período não são independentes (MOULTON, 1990). E a autocorrelação positiva dos resíduos dentro dos municípios agrava essa subestimação. O resultado é lido, portanto, como associação compatível com o efeito composição, e não como efeito dos juros sobre os salários. Há uma evidência descritiva compatível com essa leitura: o total de vínculos ativos da RMC cai de 1.306.882 em 2014 para 1.205.742 em 2017 (−7,7%), período em que a Selic real sobe, e a média simples do salário real dos municípios passa de R$ 2.682,77 para R$ 2.740,91. A base não separa os vínculos por faixa de remuneração, de modo que a hipótese de composição não é testada diretamente.
+**Taxa Selic real (H4).** O coeficiente da Selic real é positivo e significativo em todas as especificações. O sinal é contrário ao que o canal da atividade sugere (BANCO CENTRAL DO BRASIL, 1999), mas é compatível com o efeito composição, que pode dominar o canal da atividade (seção 2.4): nos anos de juros reais altos, que se seguiram à recessão de 2015 e 2016, os vínculos de menor remuneração tendem a ser os primeiros a desaparecer, e o salário médio dos que permanecem sobe (SOLON; BARSKY; PARKER, 1994). Na RMC, 2021 é o ano de menor Selic real (−5,11%) e de queda do salário médio (FIGURA 2). A evidência sobre H4 é, contudo, mais frágil do que o valor-p sugere. A Selic real assume apenas dez valores, um por ano, e o coeficiente reflete a comparação entre anos, e não entre municípios. Variáveis agregadas incluídas em regressões com unidades menores tendem a ter erros-padrão de MQO subestimados, porque os erros das unidades observadas no mesmo período não são independentes (MOULTON, 1990). E a autocorrelação positiva dos resíduos dentro dos municípios agrava essa subestimação. O resultado é lido, portanto, como associação compatível com o efeito composição, e não como efeito dos juros sobre os salários. Há uma evidência descritiva compatível com essa leitura: o total de vínculos ativos da RMC cai de 1.306.882 em 2014 para 1.205.742 em 2017 (−7,7%), período em que a Selic real sobe, e a média simples do salário real dos municípios passa de R$ 2.682,77 para R$ 2.740,91. A base não separa os vínculos por faixa de remuneração, de modo que a hipótese de composição não é testada diretamente.
 
 **Distância a Curitiba (H5).** A distância ao polo associa-se negativamente ao salário médio no modelo principal, como preveem os modelos de centro e periferia (KRUGMAN, 1991) e a evidência de que o acesso ao mercado explica parte dos diferenciais salariais entre estados brasileiros (FALLY; PAILLACAR; TERRA, 2010). Assim como o Gini, a distância perde significância quando o porte entra no modelo, porque os municípios mais distantes de Curitiba são também os menores. Por isso a distância é tratada como resultado instável. O resultado concorda com Combes, Duranton e Gobillon (2008), para quem o que sobra das diferenças espaciais depois do controle pela qualificação se deve sobretudo à densidade do emprego. Há ainda uma limitação de medida: a RAIS registra o vínculo no município do estabelecimento, e não no de residência; trabalhadores que moram no entorno e trabalham em Curitiba entram no salário médio de Curitiba. A distância capta, assim, a geografia dos empregos, e não a dos trabalhadores.
 
@@ -506,6 +502,16 @@ WOOLDRIDGE, Jeffrey M. *Introductory econometrics*: a modern approach. 7. ed. Bo
 ZEILEIS, A. Econometric computing with HC and HAC covariance matrix estimators. *Journal of Statistical Software*, v. 11, n. 10, p. 1-17, 2004.
 
 ZEILEIS, A.; HOTHORN, T. Diagnostic checking in regression relationships. *R News*, v. 2, n. 3, p. 7-10, 2002.
+
+CORREA, João Kleber Kleis (GRR 20231134)
+
+FERNANDES, Lucas Gabriel da Silva (GRR 20231143)
+
+MARTINS, Guilherme Vieira (GRR 20231093)
+
+OLIVEIRA, Vitor José da Silva (GRR 20245416)
+
+RODRIGUES, Marcos Felipe Lopes (GRR 20242677)
 
 ## APÊNDICE A - Autocorrelação por município (Durbin-Watson e Breusch-Godfrey)
 
